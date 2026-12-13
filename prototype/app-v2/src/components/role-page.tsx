@@ -2,7 +2,7 @@
 import { type Role } from "@/demo/accounts";
 import { Shell, AccountPage } from "./shell";
 import { Dashboard } from "./dashboards";
-import { NewOffer, Offers, DonorDeliveries } from "./donor";
+import { NewOffer, Offers, DonorDeliveries, DonorDeliveryDetails } from "./donor";
 import { Runs } from "./volunteer";
 import { Browse, FoodDetails, Delivery } from "./recipient";
 import { Impact, Activity } from "./impact";
@@ -26,7 +26,7 @@ export function RolePage({ role, screen, listingId }: {
     screen: string;
     listingId?: string;
 }) {
-    const [title, subtitle] = screen === "home" ? role === "recipient" ? ["Food available near you", "Choose what works for your household."] : role === "donor" ? ["Published offers", "Manage the food you’ve shared and its availability."] : ["Your deliveries", "Choose a delivery that fits your time and carrying capacity."] : headings[screen];
+    const [title, subtitle] = screen === "home" ? role === "recipient" ? ["Food available near you", "Choose what works for your household."] : role === "donor" ? ["Published offers", "Manage the food you’ve shared and its availability."] : ["Your deliveries", "Choose a delivery that fits your time and carrying capacity."] : role === "donor" && screen === "delivery" ? ["Delivery details", "Pickup information and the next step for this handoff."] : headings[screen];
     let content: React.ReactNode = null;
     if (screen === "home")
         content = <Dashboard role={role}/>;
@@ -37,7 +37,7 @@ export function RolePage({ role, screen, listingId }: {
     else if (screen === "activity")
         content = <Activity />;
     else if (role === "donor")
-        content = screen === "new" ? <NewOffer /> : screen === "deliveries" ? <DonorDeliveries /> : <Offers />;
+        content = screen === "new" ? <NewOffer /> : screen === "deliveries" ? <DonorDeliveries /> : screen === "delivery" ? <DonorDeliveryDetails key={listingId} deliveryId={listingId} /> : <Offers />;
     else if (role === "volunteer")
         content = <Runs />;
     else

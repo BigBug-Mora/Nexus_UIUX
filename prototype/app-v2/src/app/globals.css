@@ -2407,3 +2407,8 @@ details label {
 .delivery-choice span { font-size: .9rem; }
 
 @media (max-width: 760px) { .bottom-nav.donor-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.donor-delivery-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; }
+.donor-delivery-link > div { display: grid; gap: 6px; min-width: 0; }
+.donor-delivery-link > svg { flex-shrink: 0; }
+.donor-delivery-link:hover { border-color: var(--teal); background: var(--sage); }

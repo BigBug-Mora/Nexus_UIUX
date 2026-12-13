@@ -2,11 +2,11 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Plus } from "lucide-react";
-import { DeliveryList } from "./delivery-list";
+import Link from "next/link";
 import { VolunteerTrackingMap } from "./volunteer-tracking-map";
 import { useDemo } from "@/demo/provider";
-import { activeDelivery, currentListing, matches, seed, time, totals, validListing, type Listing } from "@/demo/model";
-import { ButtonLink, Empty, Progress, Status, Tag } from "./ui";
+import { activeDelivery, currentListing, matches, reduce, seed, time, totals, validListing, type Action, type Listing } from "@/demo/model";
+import { ButtonLink, Empty, Progress, Status, Tag, statusNames } from "./ui";
 const minutes = (value: string) => { const [h, m] = value.split(":").map(Number); return h * 60 + m; };
 export function NewOffer() {
     const { state: s, account, act } = useDemo();
@@ -43,21 +43,29 @@ export function NewOffer() {
     {review && <button type="button" className="button text" onClick={() => setReview(false)}>Edit offer</button>}
   </form>;
 }
-function DeliveryNotes() {
-    const { state: s, act } = useDemo();
+export function DonorDeliveryDetails({ deliveryId }: { deliveryId?: string }) {
+    const { state, act: dispatch } = useDemo();
+    const delivery = state.deliveries.find(d => d.id === deliveryId);
+    const s = delivery ? reduce(state, { type: "select-delivery", id: delivery.id }) : state;
+    const act = (action: Action) => {
+        if (!delivery) return;
+        dispatch({ type: "select-delivery", id: delivery.id });
+        dispatch(action);
+    };
     const [checked, setChecked] = useState(false);
+    if (!delivery) return <Empty title="Delivery unavailable">This delivery may have been cleared. Return to Deliveries to choose an existing record.</Empty>;
     const selected = currentListing(s), fit = matches(s)[0];
     return <div className="browse-content">
-    <VolunteerTrackingMap state={s} audience="donor" />
-    {selected && <section className="card pickup-panel"><div className="card-heading"><h2>{s.status === "assigned" ? "Pickup needs your check" : "Current handoff"}</h2><Status state={s}/></div><h3>{selected.name} · {s.request.quantity} packs</h3>
+    {selected && <section className="card pickup-panel"><div className="card-heading"><h2>{s.status === "assigned" ? "Pickup needs your check" : s.status === "received" ? "Receipt outcome" : ["closed", "rejected"].includes(s.status) ? "Delivery outcome" : "Current handoff"}</h2><Status state={s}/></div><h3>{selected.name} · {s.request.quantity} packs</h3><p>{delivery.id} · {selected.donor}<br />Pickup {time(selected.pickupStart)}–{time(selected.pickupEnd)} · {selected.pickupPoint}</p>
       {s.status === "reserved" && <p>Food reserved. Finding a volunteer; delivery is not confirmed yet.</p>}
-      {s.status === "assigned" && <><p>Nimali · {fit.vehicle}. Estimated pickup {time(fit.pickup)} at {selected.pickupPoint}.</p><label className="checkbox-label"><input type="checkbox" checked={checked} onChange={e => setChecked(e.target.checked)}/>I checked the packaging, labels and agreed {s.request.confirmed}-pack quantity with the volunteer.</label><button className="button primary" disabled={!checked} onClick={() => act({ type: "handover" })}>Confirm pickup handover <Check size={18}/></button></>}
+      {s.status === "assigned" && <><p>{fit.name} · {fit.vehicle}. Estimated pickup {time(fit.pickup)} at {selected.pickupPoint}.</p><label className="checkbox-label"><input type="checkbox" checked={checked} onChange={e => setChecked(e.target.checked)}/>I checked the packaging, labels and agreed {s.request.confirmed}-pack quantity with the volunteer.</label><button className="button primary" disabled={!checked} onClick={() => act({ type: "handover" })}>Confirm pickup handover <Check size={18}/></button></>}
       {s.status === "ready" && <p>Your pickup check is recorded. The volunteer must separately confirm collection.</p>}
       {["transit", "arrived"].includes(s.status) && <p>{s.picked} packs collected. Recipient receipt remains unconfirmed.</p>}
       {s.status === "received" && <><p>{s.received} packs confirmed received. {(s.picked - s.received) > 0 && `${(s.picked - s.received)} collected pack(s) remain unconfirmed.`}</p><button className="button secondary" disabled={s.feedback.includes("Donor")} onClick={() => act({ type: "feedback", role: "Donor" })}>{s.feedback.includes("Donor") ? "Feedback recorded" : "Confirm handoff details were clear"}</button></>}
       {["closed", "rejected"].includes(s.status) && <p className="alert error" role="status">{s.issue} {s.picked > 0 && "Collected food remains unconfirmed; follow-up is unresolved."}</p>}
       {activeDelivery(s) && <details><summary>Delivery progress</summary><Progress state={s}/></details>}
     </section>}
+    <VolunteerTrackingMap state={s} audience="donor" />
   </div>;
 }
 
@@ -77,8 +85,20 @@ export function Offers() {
 
 export function DonorDeliveries() {
     const { state: s } = useDemo();
+    const groups = [
+      { title: "Active", deliveries: s.deliveries.filter(d => activeDelivery({ ...s, ...d })) },
+      { title: "Past", deliveries: s.deliveries.filter(d => !activeDelivery({ ...s, ...d })) },
+    ];
     return <div className="browse-content">
-      <p className="fine-print">Select a delivery to check the handover, track progress and review the outcome. Delivery is not confirmed until a volunteer accepts.</p>
-      {s.deliveries.length ? <><DeliveryList recipient={false}/><DeliveryNotes key={s.deliveryId}/></> : <Empty title="No deliveries yet">When a recipient reserves your food, the delivery record and pickup updates will appear here. Find your published food in Offers.</Empty>}
+      <p className="fine-print">Choose a delivery to view its details and next step.</p>
+      {s.deliveries.length ? groups.map(group => <section className="browse-content" key={group.title} aria-label={group.title + " deliveries"}>
+        <div className="list-heading"><h2>{group.title}</h2><span>{group.deliveries.length} deliveries</span></div>
+        {group.deliveries.length ? <div className="delivery-list">{group.deliveries.map(d => {
+          const food = s.listings.find(l => l.id === d.selectedId);
+          return <Link className="delivery-choice donor-delivery-link" key={d.id} href={"/donor/delivery?id=" + encodeURIComponent(d.id)}>
+            <div><strong>{food?.name || "Food delivery"}</strong><span>{d.request.quantity} packs · {statusNames[d.status]}</span><span>{food ? "Pickup " + time(food.pickupStart) + "–" + time(food.pickupEnd) : "Pickup details unavailable"} · {d.id}</span></div><ArrowRight size={20} aria-hidden="true" />
+          </Link>;
+        })}</div> : <p className="fine-print">{group.title === "Active" ? "No active deliveries. New reservations will appear here." : "No past deliveries yet."}</p>}
+      </section>) : <Empty title="No deliveries yet">When a recipient reserves your food, the delivery record and pickup updates will appear here. Find your published food in Offers.</Empty>}
     </div>;
 }

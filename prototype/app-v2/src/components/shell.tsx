@@ -81,7 +81,7 @@ export function Shell({
     );
   const nav = navigation[role];
   const activeScreen =
-    ["new", "offers", "runs", "food", "request"].includes(screen) ? "home" : screen === "activity" ? "account" : screen;
+    role === "donor" && screen === "delivery" ? "deliveries" : ["new", "offers", "runs", "food", "request"].includes(screen) ? "home" : screen === "activity" ? "account" : screen;
   return (
     <>
       <a className="skip-link" href="#content">
@@ -146,8 +146,8 @@ export function Shell({
           </header>
           <main id="content" className="product-main">
             {screen !== "home" && (
-              <Link href={url(role)} className="back-link">
-                <ArrowLeft size={15} /> Back to {role === "recipient" ? "Browse" : role === "donor" ? "Offers" : "Deliveries"}
+              <Link href={url(role, role === "donor" && screen === "delivery" ? "deliveries" : "home")} className="back-link">
+                <ArrowLeft size={15} /> Back to {role === "donor" && screen === "delivery" ? "Deliveries" : role === "recipient" ? "Browse" : role === "donor" ? "Offers" : "Deliveries"}
               </Link>
             )}
             <div className="screen-heading">

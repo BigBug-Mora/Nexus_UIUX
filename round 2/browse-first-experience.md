@@ -34,7 +34,7 @@ Prioritise active offers, pickups requiring attention and **Share food**. Captur
 
 Show **available, reserved, collected and received** quantities as separate meanings. Replace “outside this run” in product copy with meaningful availability. At pickup, show assigned volunteer and agreed amount; preserve donor handover confirmation before volunteer collection. Recipient directions stay private.
 
-Implemented navigation: **Offers · Deliveries · Impact · Account**, with Share food prominent in Offers. Offers shows published food and stock; /donor/deliveries holds reservation records, pickup checks, tracking and outcomes.
+Implemented navigation: **Offers · Deliveries · Impact · Account**, with Share food prominent in Offers. Offers shows published food and stock; /donor/deliveries shows an Active/Past list of reservation records. Selecting a card opens /donor/delivery?id=<delivery-id> for that handoff’s pickup checks, tracking and outcome, with Back to Deliveries. Keep the list separate from the selected delivery’s details.
 
 ## Volunteer: choose a feasible delivery, then focus on the current stop
 
