@@ -2,9 +2,10 @@
 import { useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { DeliveryList } from "./delivery-list";
+import { VolunteerMap } from "./volunteer-map";
 import { useDemo } from "@/demo/provider";
 import { currentListing, handoffPoint, matches, time } from "@/demo/model";
-import { ButtonLink, CareNote, Empty, RouteArt, RunSummary, Status } from "./ui";
+import { ButtonLink, CareNote, Empty, RunSummary, Status } from "./ui";
 function RunsDetails() {
     const { state: s, act } = useDemo();
     const dialog = useRef<HTMLDialogElement>(null);
@@ -16,6 +17,7 @@ function RunsDetails() {
     const assigned = ["assigned", "ready", "transit", "arrived"].includes(s.status), closed = ["closed", "rejected"].includes(s.status);
     return <div className="detail-grid">
     <div className="delivery-main">
+      {(s.status === "reserved" || assigned) && <VolunteerMap state={s} />}
       {assigned && <section className="current-stop"><span className="eyebrow">{["assigned", "ready"].includes(s.status) ? "CURRENT STOP · PICKUP" : "CURRENT STOP · HANDOFF"}</span><h2>{["assigned", "ready"].includes(s.status) ? food.donor : point.name}</h2><p>{["assigned", "ready"].includes(s.status) ? `${food.area} · ${food.pickupPoint} · ${time(food.pickupStart)}–${time(food.pickupEnd)}` : `${point.area} · ${point.directions} · ${time(s.request.start)}–${time(s.request.end)}`}</p>
         {s.status === "assigned" && <p>Ask the donor to check the agreed {s.request.confirmed} packs and confirm handover before you collect.</p>}
         {s.status === "ready" && <><label className="checkbox-label"><input type="checkbox" checked={checked} onChange={e => setChecked(e.target.checked)}/>The agreed quantity, packaging and labels match the donor’s handover.</label><button className="button primary" disabled={!checked} onClick={() => act({ type: "pickup" })}>Confirm pickup <Check size={18}/></button></>}
@@ -31,7 +33,6 @@ function RunsDetails() {
         {s.status === "received" && <><p className="alert">Recipient confirmed {s.received} packs received. {s.received < s.picked && `${s.picked - s.received} pack(s) remain unconfirmed.`}</p><ButtonLink href="/volunteer/impact">See your impact</ButtonLink><button className="button secondary" disabled={s.feedback.includes("Volunteer")} onClick={() => act({ type: "feedback", role: "Volunteer" })}>{s.feedback.includes("Volunteer") ? "Feedback recorded" : "Confirm handoff details were clear"}</button></>}
         {closed && <p className="alert error" role="status">{s.issue} No recipient receipt or success credit recorded. {s.picked > 0 && `${s.picked} collected packs remain unconfirmed; follow-up is unresolved.`}</p>}
       </section>
-      {assigned && <RouteArt />}
     </div>
     <section className="card delivery-details"><h2>Delivery support</h2><p>Stop if the food, packaging or delivery conditions are unsuitable.</p>
       {assigned ? <><label>Report a problem<select value={reason} onChange={e => setReason(e.target.value)}><option>Food or packaging is unsuitable</option><option>Recipient could not be reached at the agreed point</option><option>Delivery cannot be completed safely</option></select></label><button className="button secondary danger" onClick={() => act({ type: "issue", reason })}>Stop and report this handoff</button><p className="fine-print">This records an incomplete delivery. Collected food is not recorded as received; follow-up remains unresolved.</p></> : <p>Accept only a delivery you can safely complete.</p>}

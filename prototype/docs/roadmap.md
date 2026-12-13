@@ -10,6 +10,7 @@
 - [x] Multiple independent recipient reservations with ongoing/past delivery selection across roles, aggregate finite stock, individual cancellation/receipt and migration of saved single-delivery state. TypeScript, lint and production build passed for this change; browser review was stopped at user request and interaction validation remains open.
 - [x] Donor publishing and per-listing available/reserved/collected/received quantities.
 - [x] Volunteer fit explanation, private directions after assignment, current stop, pickup and arrival actions.
+- [x] Volunteer map UI with pickup/handoff markers, illustrative route, estimated trip time and stop summary; approximate areas before acceptance and private stop details afterward. One active delivery remains enforced. Lint and production build (including TypeScript) passed; browser visual/responsive review remains open because local preview connections timed out.
 - [x] Donor handover check and recipient-controlled actual receipt, including partial/failed delivery and duplicate-action guards.
 - [x] Browser-local accounts/session/state, any-valid-email registration, refresh/reset and no-registration reviewer access.
 - [x] Missions, points, badges and impact based on actual recipient receipt. Teams/leaderboards removed by user decision.
