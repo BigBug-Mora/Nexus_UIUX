@@ -11,7 +11,7 @@ Use prototype/app-v2 as the only application. Keep prototype/docs/roadmap.md as 
 ## Working rules
 
 - Exactly Donor, Volunteer and Recipient; text-only food cards with no food images.
-- One selected listing, reservation and direct delivery per reset. Quantity, food identity and public handoff details remain consistent across roles.
+- One listing per reservation and direct delivery; recipients may keep multiple independent reservations and delivery records. Quantity, food identity and public handoff details remain consistent across roles.
 - Donor checks handover before volunteer collection; volunteer records arrival before recipient confirms actual receipt. Only actual positive receipt awards completion/impact once.
 - Keep stock finite, partial actual receipt explicit, cancellation release correct and carried-but-unreceived food unconfirmed. No false stock return or completion credit.
 - No receiving-partner distribution, public recipient list, home address or hardship ranking.

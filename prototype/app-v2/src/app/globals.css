@@ -2358,3 +2358,8 @@ details label {
 @media (max-width: 350px) { .filter-grid, .field-pair { grid-template-columns: minmax(0,1fr); } .food-card { padding: 20px; } }
 /* Hide the skip link fully until keyboard focus, including full-page captures. */
 .skip-link:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; padding: 0; overflow: hidden; }
+
+.delivery-list { display: grid; gap: 12px; }
+.delivery-choice { display: grid; gap: 6px; width: 100%; text-align: left; padding: 16px; border: 2px solid #DEDED1; border-radius: 16px; background: #FDF9F3; color: #282F24; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.delivery-choice[aria-pressed="true"] { border-color: #174D45; background: #E6ECDE; }
+.delivery-choice span { font-size: .9rem; }

@@ -1,16 +1,18 @@
 "use client";
 import { useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
+import { DeliveryList } from "./delivery-list";
 import { useDemo } from "@/demo/provider";
 import { currentListing, handoffPoint, matches, time } from "@/demo/model";
 import { ButtonLink, CareNote, Empty, RouteArt, RunSummary, Status } from "./ui";
-export function Runs() {
+function RunsDetails() {
     const { state: s, act } = useDemo();
     const dialog = useRef<HTMLDialogElement>(null);
     const [checked, setChecked] = useState(false), [reason, setReason] = useState("Food or packaging is unsuitable");
     const food = currentListing(s), fit = matches(s)[0], point = handoffPoint(s);
     if (!food)
         return <section className="card narrow-content"><Empty title="No deliveries to accept yet">When a recipient reserves food, a suitable delivery will appear here.</Empty><CareNote /></section>;
+    const busy = s.deliveries.some(d => d.id !== s.deliveryId && ["assigned", "ready", "transit", "arrived"].includes(d.status));
     const assigned = ["assigned", "ready", "transit", "arrived"].includes(s.status), closed = ["closed", "rejected"].includes(s.status);
     return <div className="detail-grid">
     <div className="delivery-main">
@@ -24,7 +26,8 @@ export function Runs() {
         <p>{food.contents}</p><h3>Ingredients & allergens</h3><p>{food.ingredients}</p><h3>Packaging & storage</h3><p>{food.storage}</p>
         {!closed && <details><summary>Why this delivery fits</summary><p>{fit.eligible ? `The ${s.request.quantity}-pack load fits your ${fit.load}-pack insulated carrier and both time windows. Estimated handoff is ${fit.buffer} minutes before the recipient’s cutoff.` : fit.reasons.join(". ")}</p><p>Estimated travel from pickup to handoff: {fit.arrival - fit.pickup} minutes. Arrival times are estimates.</p></details>}
         {assigned && <details><summary>Private handoff directions</summary><p>Pickup: {food.donor}, {food.area}, {food.pickupPoint}. Handoff: {point.name}, {point.area}, {point.directions}.</p></details>}
-        {s.status === "reserved" && <button className="button primary" disabled={!fit.eligible} onClick={() => act({ type: "accept" })}>Accept delivery <ArrowRight size={18}/></button>}
+        {s.status === "reserved" && busy && <p role="status">Finish or close your current delivery before accepting another. This reservation will keep waiting for a volunteer.</p>}
+        {s.status === "reserved" && <button className="button primary" disabled={!fit.eligible || busy} onClick={() => act({ type: "accept" })}>Accept delivery <ArrowRight size={18}/></button>}
         {s.status === "received" && <><p className="alert">Recipient confirmed {s.received} packs received. {s.received < s.picked && `${s.picked - s.received} pack(s) remain unconfirmed.`}</p><ButtonLink href="/volunteer/impact">See your impact</ButtonLink><button className="button secondary" disabled={s.feedback.includes("Volunteer")} onClick={() => act({ type: "feedback", role: "Volunteer" })}>{s.feedback.includes("Volunteer") ? "Feedback recorded" : "Confirm handoff details were clear"}</button></>}
         {closed && <p className="alert error" role="status">{s.issue} No recipient receipt or success credit recorded. {s.picked > 0 && `${s.picked} collected packs remain unconfirmed; follow-up is unresolved.`}</p>}
       </section>
@@ -36,4 +39,9 @@ export function Runs() {
     </section>
     <dialog ref={dialog} className="reset-dialog"><h2>Cancel this delivery?</h2><p>This closes the delivery at pickup deadline {time(food.pickupEnd)}. The reservation will be released, but no replacement can reach pickup in time. The recipient will see that they should not travel.</p><button autoFocus className="button primary" onClick={() => { act({ type: "cancel" }); dialog.current?.close(); }}>Confirm cancellation</button><button className="button secondary" onClick={() => dialog.current?.close()}>Keep my delivery</button></dialog>
   </div>;
+}
+
+export function Runs() {
+    const { state: s } = useDemo();
+    return <div className="browse-content"><DeliveryList recipient={false}/><RunsDetails key={s.deliveryId}/></div>;
 }

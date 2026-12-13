@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Plus } from "lucide-react";
+import { DeliveryList } from "./delivery-list";
 import { useDemo } from "@/demo/provider";
 import { activeDelivery, currentListing, matches, seed, time, totals, validListing, type Listing } from "@/demo/model";
 import { ButtonLink, Progress, Status, Tag } from "./ui";
@@ -41,7 +42,7 @@ export function NewOffer() {
     {review && <button type="button" className="button text" onClick={() => setReview(false)}>Edit offer</button>}
   </form>;
 }
-export function Offers() {
+function OffersDetails() {
     const { state: s, act } = useDemo();
     const [checked, setChecked] = useState(false);
     const selected = currentListing(s), fit = matches(s)[0];
@@ -52,10 +53,15 @@ export function Offers() {
       {s.status === "assigned" && <><p>Nimali · {fit.vehicle}. Estimated pickup {time(fit.pickup)} at {selected.pickupPoint}.</p><label className="checkbox-label"><input type="checkbox" checked={checked} onChange={e => setChecked(e.target.checked)}/>I checked the packaging, labels and agreed {s.request.confirmed}-pack quantity with the volunteer.</label><button className="button primary" disabled={!checked} onClick={() => act({ type: "handover" })}>Confirm pickup handover <Check size={18}/></button></>}
       {s.status === "ready" && <p>Your pickup check is recorded. The volunteer must separately confirm collection.</p>}
       {["transit", "arrived"].includes(s.status) && <p>{s.picked} packs collected. Recipient receipt remains unconfirmed.</p>}
-      {s.status === "received" && <><p>{s.received} packs confirmed received. {totals(s).unconfirmed > 0 && `${totals(s).unconfirmed} collected pack(s) remain unconfirmed.`}</p><button className="button secondary" disabled={s.feedback.includes("Donor")} onClick={() => act({ type: "feedback", role: "Donor" })}>{s.feedback.includes("Donor") ? "Feedback recorded" : "Confirm handoff details were clear"}</button></>}
+      {s.status === "received" && <><p>{s.received} packs confirmed received. {(s.picked - s.received) > 0 && `${(s.picked - s.received)} collected pack(s) remain unconfirmed.`}</p><button className="button secondary" disabled={s.feedback.includes("Donor")} onClick={() => act({ type: "feedback", role: "Donor" })}>{s.feedback.includes("Donor") ? "Feedback recorded" : "Confirm handoff details were clear"}</button></>}
       {["closed", "rejected"].includes(s.status) && <p className="alert error" role="status">{s.issue} {s.picked > 0 && "Collected food remains unconfirmed; follow-up is unresolved."}</p>}
       {activeDelivery(s) && <details><summary>Delivery progress</summary><Progress state={s}/></details>}
     </section>}
     <div className="food-grid">{s.listings.map(food => { const n = totals(s, food.id); return <article className="food-card" key={food.id}><div className="food-card-top"><Tag>{food.category}</Tag><span>{food.pickupEnd <= s.now ? "Pickup closed" : "Published"}</span></div><h2>{food.name}</h2><p>{food.contents}</p><div className="stock-grid"><div><strong>{n.remaining}</strong><small>Available{food.pickupEnd <= s.now ? " · expired" : ""}</small></div><div><strong>{n.reserved}</strong><small>Reserved</small></div><div><strong>{n.picked}</strong><small>Collected</small></div><div><strong>{n.delivered}</strong><small>Received</small></div></div><p>{food.donor} · {food.area}<br />Pickup {time(food.pickupStart)}–{time(food.pickupEnd)}</p><details><summary>Food details</summary><h3>Ingredients & allergens</h3><p>{food.ingredients}</p><h3>Packaging & storage</h3><p>{food.storage}</p></details></article>; })}</div>
   </div>;
+}
+
+export function Offers() {
+    const { state: s } = useDemo();
+    return <div className="browse-content"><DeliveryList recipient={false}/><OffersDetails key={s.deliveryId}/></div>;
 }

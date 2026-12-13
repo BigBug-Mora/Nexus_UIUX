@@ -5,17 +5,13 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Clock, MapPin } from "lucide-react";
 import { useDemo } from "@/demo/provider";
 import { activeDelivery, currentListing, deliveryFit, handoffPoint, handoffPoints, matches, time, totals, type Listing, type PointId } from "@/demo/model";
-import { ButtonLink, Empty, Progress, RouteArt, Status, Tag } from "./ui";
+import { DeliveryList } from "./delivery-list";
+import { ButtonLink, Empty, Progress, RouteArt, Tag } from "./ui";
 export function ActiveDeliveryCard() {
     const { state: s } = useDemo();
-    const food = currentListing(s);
-    if (!food)
-        return null;
-    return <Link href="/recipient/delivery" className="active-delivery">
-    <div><span className="eyebrow">{activeDelivery(s) ? "YOUR ACTIVE DELIVERY" : "YOUR LAST DELIVERY"}</span>
-      <strong>{food.name}</strong><small>{s.request.quantity} packs · <Status state={s}/></small></div>
-    <ArrowRight size={22} aria-hidden="true"/>
-  </Link>;
+    const active = s.deliveries.filter(d => activeDelivery({ ...s, ...d }));
+    if (!s.deliveries.length) return null;
+    return <Link href="/recipient/delivery" className="active-delivery"><div><span className="eyebrow">MY DELIVERIES</span><strong>{active.length ? `${active.length} ongoing ${active.length === 1 ? "delivery" : "deliveries"}` : "View delivery history"}</strong><small>You can keep browsing and reserve more food.</small></div><ArrowRight size={22} aria-hidden="true"/></Link>;
 }
 export function Browse() {
     const { state: s } = useDemo();
@@ -56,6 +52,7 @@ export function FoodDetails({ listingId }: {
     const router = useRouter();
     const food = s.listings.find(l => l.id === listingId);
     const [quantity, setQuantity] = useState(() => Math.max(1, Math.min(4, food ? totals(s, food.id).remaining : 4))), [pointId, setPointId] = useState<PointId>("library"), [end, setEnd] = useState(1100), [review, setReview] = useState(false), [error, setError] = useState("");
+    const [reservationKey] = useState(() => `${Date.now()}-${Math.random()}`);
     const reviewHeading = useRef<HTMLHeadingElement>(null);
     if (!food)
         return <section className="card narrow-content"><Empty title="This food listing is unavailable.">Return to Browse to choose available food.</Empty><ButtonLink href="/recipient">Browse food</ButtonLink></section>;
@@ -67,7 +64,7 @@ export function FoodDetails({ listingId }: {
       <h3>Ingredients & allergens</h3><p>{food.ingredients}</p><h3>Packaging & storage</h3><p>{food.storage}</p><p className="fine-print">Review the details for your household. A dietary label does not guarantee food is free of allergens.</p>
     </section>
     <section className="card reservation-panel">
-      {s.selectedId ? <><h2>{activeDelivery(s) ? "You already have a reservation" : "Your delivery record"}</h2><p>One food selection is handled per delivery. Review your existing delivery before making further plans.</p><ButtonLink href="/recipient/delivery">View my delivery</ButtonLink></> : unavailable ? <><h2>Pickup is no longer available</h2><p>This offer cannot be reserved. Choose another available listing.</p><ButtonLink href="/recipient">Browse food</ButtonLink></> : <form onSubmit={e => {
+      {unavailable ? <><h2>Pickup is no longer available</h2><p>This offer cannot be reserved. Choose another available listing.</p><ButtonLink href="/recipient">Browse food</ButtonLink></> : <form onSubmit={e => {
                 e.preventDefault();
                 if (!fit.eligible) {
                     setError(fit.reasons.join(". "));
@@ -79,7 +76,7 @@ export function FoodDetails({ listingId }: {
                     requestAnimationFrame(() => reviewHeading.current?.focus());
                     return;
                 }
-                act({ type: "reserve", listingId: food.id, quantity, pointId, start: 1070, end, reviewed: true });
+                act({ type: "reserve", listingId: food.id, quantity, pointId, start: 1070, end, reviewed: true, reservationKey });
                 router.push("/recipient/delivery");
             }}>
         <span className="eyebrow">{review ? "2 OF 2 · REVIEW" : "1 OF 2 · YOUR SELECTION"}</span>
@@ -99,7 +96,7 @@ export function FoodDetails({ listingId }: {
     </section>
   </div>;
 }
-export function Delivery() {
+export function DeliveryDetails() {
     const { state: s, act } = useDemo();
     const food = currentListing(s), fit = matches(s)[0], point = handoffPoint(s);
     const [checked, setChecked] = useState(false), [quantity, setQuantity] = useState(s.picked || s.request.quantity), [cancel, setCancel] = useState(false);
@@ -109,7 +106,7 @@ export function Delivery() {
     const titles: Record<string, string> = { reserved: "Finding a volunteer", assigned: "Your volunteer is assigned", ready: "Pickup checked", transit: "Your food is on the way", arrived: "Your volunteer has arrived", received: `${s.received} packs received`, closed: "Delivery cancelled", rejected: "Delivery could not be completed" };
     return <div className="detail-grid">
     <div className="delivery-main">
-      <section className={`delivery-summary ${closed ? "delivery-closed" : ""}`} aria-live="polite"><span className="eyebrow">YOUR DELIVERY · FR-041</span><h2>{titles[s.status]}</h2><p>{food.name} · {closed ? s.request.quantity : s.request.confirmed} packs {s.status === "received" ? "selected" : closed ? "originally selected" : "reserved"}</p>
+      <section className={`delivery-summary ${closed ? "delivery-closed" : ""}`} aria-live="polite"><span className="eyebrow">YOUR DELIVERY · {s.deliveryId}</span><h2>{titles[s.status]}</h2><p>{food.name} · {closed ? s.request.quantity : s.request.confirmed} packs {s.status === "received" ? "selected" : closed ? "originally selected" : "reserved"}</p>
         {s.status === "reserved" && <p>Your food is reserved. No volunteer has accepted yet; delivery is not confirmed. Please wait.</p>}
         {["assigned", "ready", "transit", "arrived"].includes(s.status) && <div className="volunteer-summary"><strong>Nimali</strong><span>{fit.vehicle}</span><span>Estimated arrival {time(fit.arrival)}</span></div>}
         {closed && <p>{s.issue} {s.picked ? `${s.picked} collected packs remain unconfirmed. Follow-up is unresolved.` : "No food was recorded as received."}</p>}
@@ -131,4 +128,9 @@ export function Delivery() {
       <details><summary>Need help with the handoff?</summary><p>Someone you trust can help review these details. Wait for the arrival update before travelling to your agreed public point.</p></details>
     </section>
   </div>;
+}
+
+export function Delivery() {
+    const { state: s } = useDemo();
+    return <div className="browse-content"><DeliveryList /><DeliveryDetails key={s.deliveryId}/></div>;
 }

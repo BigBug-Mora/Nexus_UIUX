@@ -7,6 +7,7 @@
 - [x] One Next.js frontend at prototype/app-v2 with Donor, Volunteer and Recipient.
 - [x] Text-only catalogue with distinct foods, filters, contents/ingredient/storage details and unavailable states; no food images.
 - [x] Exact quantity/public-point/window selection, review and one-step reservation; volunteer assignment is separate from reservation.
+- [x] Multiple independent recipient reservations with ongoing/past delivery selection across roles, aggregate finite stock, individual cancellation/receipt and migration of saved single-delivery state. TypeScript, lint and production build passed for this change; browser review was stopped at user request and interaction validation remains open.
 - [x] Donor publishing and per-listing available/reserved/collected/received quantities.
 - [x] Volunteer fit explanation, private directions after assignment, current stop, pickup and arrival actions.
 - [x] Donor handover check and recipient-controlled actual receipt, including partial/failed delivery and duplicate-action guards.

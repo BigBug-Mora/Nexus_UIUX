@@ -65,7 +65,7 @@ export default function Page() {
             Matching uses rules and illustrative route estimates. No live AI,
             routing, calls, messages or real donations are connected. Impact
             figures are sample results, not measured community outcomes.
-            The interface is currently available in English. The catalogue supports one reservation and one delivery per reset; publishing does not create independent donor accounts. The food scenario has no real-time clock.
+            The interface is currently available in English. The catalogue supports separate reservations and delivery records; the sample volunteer handles one assigned delivery at a time; publishing does not create independent donor accounts. The food scenario has no real-time clock.
           </p>
         </details>
       </main>

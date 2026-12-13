@@ -10,11 +10,11 @@ Recipients browse available food as **text-only cards**, open a listing, choose 
 
 This supersedes the generic request-first / suggested-quantity acceptance journey in active design guidance. The original proposal, V1 and centre-based documents are historical references, not constraints on this redesign. Retain exactly Donor, Volunteer and Recipient, direct handoff, privacy, finite quantities, food checks and recipient-confirmed impact. Missions, points, badges and impact remain; teams and leaderboards remain removed.
 
-V2 now implements three distinct seed listings plus donor-published offers, text-only browsing/filters, details/review, listing-specific reservation and the revised role workspaces. One reservation/delivery is supported per reset. Earlier development evidence is available in Git history; current progress is recorded in the roadmap. Translations, real-person validation and current hosting verification are not claimed.
+V2 now implements three distinct seed listings plus donor-published offers, text-only browsing/filters, details/review, listing-specific reservation and the revised role workspaces. Multiple independent reservations/deliveries are supported, with one listing per reservation. Earlier development evidence is available in Git history; current progress is recorded in the roadmap. Translations, real-person validation and current hosting verification are not claimed.
 
 ## Recipient: browse, choose, reserve and receive
 
-1. **Browse:** make the recipient home the food catalogue. Show the handoff area with manual selection; location permission must not block browsing. Keep any active reservation/delivery easy to reopen through a compact card.
+1. **Browse:** make the recipient home the food catalogue. Show the handoff area with manual selection; location permission must not block browsing. Keep ongoing reservations/deliveries easy to reopen through a compact card; reserving additional food does not replace existing deliveries.
 2. **Food cards:** show name, pack contents/unit, available quantity, approximate donor area, relevant handoff window and key dietary/allergen information. Distinguish donor pickup windows from recipient arrival estimates; do not promise arrival before assignment.
 3. **Food details:** show full donor-provided contents, ingredients/allergens, packaging/storage details, available amount and pickup window. Missing allergen information remains explicit; preference filters do not certify allergy safety.
 4. **Selection:** choose a whole quantity within actual availability, a fictional public handoff point and recipient availability. A trusted person may assist in the same flow; no fourth role or hardship application.
@@ -49,7 +49,7 @@ Target navigation: **Deliveries · Impact · Account**.
 - Recipient choice selects the food. Matching checks listing completeness, stated suitability, exact quantity, carrier capacity and both windows. Explain concrete reasons; no unexplained AI scores or automatic food substitutions.
 - One listing per reservation and direct delivery; no multi-donor cart, multi-stop redistribution or receiving partner. Use a small set of distinct synthetic listings with selection-dependent state, not several cards opening the same bakery run.
 - Keep the illustrative normal case: 12 offered, 4 selected/reserved, 8 available; pickup 17:45 within 17:35–17:55; estimated arrival 18:03 within 17:50–18:20. Chosen listing ID and quantity carry consistently through all roles.
-- Reservation cannot exceed available stock; guard duplicate actions. Remaining quantities stay consistent without implying a second delivery is implemented.
+- Reservation cannot exceed available stock; guard duplicate actions. Remaining quantities aggregate all reservations and collected stock. My deliveries lists ongoing and past records; cancellation and receipt affect only the selected delivery. The sample volunteer can accept one assigned delivery at a time.
 - Reservation and volunteer assignment are distinct. Reject known infeasible combinations before reservation; estimated feasibility does not promise volunteer acceptance.
 - Before-pickup cancellation releases the reservation. The existing 17:55 no-backup scenario closes delivery and says not to travel. An expired listing does not become selectable merely because stock is released; no automatic reassignment promise.
 - After-pickup failure leaves carried food unconfirmed without automatic stock return or success credit. Do not imply a real recovery/disposal/support operation.

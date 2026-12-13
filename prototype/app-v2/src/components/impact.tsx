@@ -1,12 +1,12 @@
 "use client";
 import { Check, Heart, ShieldCheck, Users, Wheat } from "lucide-react";
 import { useDemo } from "@/demo/provider";
-import { totals, currentListing } from "@/demo/model";
+import { totals } from "@/demo/model";
 import { type Role } from "@/demo/accounts";
 import { Metric } from "./ui";
 export function Impact({ role }: { role: Role }) {
   const { state: s } = useDemo();
-  const n = totals(s);
+  const n = s.listings.reduce((sum, l) => { const t = totals(s, l.id); return { handoffs: sum.handoffs + t.handoffs, delivered: sum.delivered + t.delivered }; }, { handoffs: 0, delivered: 0 });
   return (
     <div className="dashboard-grid">
       {role !== "recipient" && (
@@ -23,9 +23,9 @@ export function Impact({ role }: { role: Role }) {
               never speed or load.
             </p>
             <div className="progress-track">
-              <span style={{ width: n.handoffs * 100 + "%" }} />
+              <span style={{ width: Math.min(n.handoffs, 1) * 100 + "%" }} />
             </div>
-            <small>{n.handoffs} of 1 confirmed handoff</small>
+            <small>{Math.min(n.handoffs, 1)} of 1 confirmed handoff</small>
           </div>
           <div className="quantity-ticket">
             <Heart size={24} />
@@ -36,10 +36,10 @@ export function Impact({ role }: { role: Role }) {
       )}
       <div className="metric-grid three">
         <Metric
-          value={currentListing(s)?.quantity || 0}
-          label="Packs in selected offer"
+          value={s.listings.reduce((sum, l) => sum + l.quantity, 0)}
+          label="Packs offered"
         />
-        <Metric value={s.received} label="Packs received" icon={Check} />
+        <Metric value={n.delivered} label="Packs received" icon={Check} />
         <Metric value={n.handoffs} label="Confirmed handoffs" icon={Users} />
       </div>
 
@@ -87,7 +87,7 @@ export function Activity() {
     <section className="card narrow-content">
       <h2>The evening, as it happened</h2>
       <ol className="activity-list">
-        {[...s.events].reverse().map((event, i) => (
+        {[...s.deliveries.flatMap(d => d.events.map(e => ({ ...e, text: `${d.id}: ${e.text}` })))].sort((a, b) => b.time.localeCompare(a.time)).map((event, i) => (
           <li key={i}>
             <time>{event.time}</time>
             <p>
