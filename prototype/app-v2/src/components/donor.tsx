@@ -16,9 +16,7 @@ export function NewOffer() {
     return (
       <section className="card narrow-content">
         <h2>You already have an offer this evening.</h2>
-        <p>
-          This demo handles one donor, one volunteer and one recipient per run.
-        </p>
+
         <ButtonLink href="/donor/offers">View my offer</ButtonLink>
       </section>
     );

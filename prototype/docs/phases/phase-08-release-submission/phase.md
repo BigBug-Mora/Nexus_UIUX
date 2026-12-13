@@ -44,4 +44,4 @@ Exactly three roles. No receiving-partner capacity, central stock queue or coord
 
 ## Latest local revision · 13 December 2026
 
-- [ ] Deploy and anonymously verify the latest revision: community teams removed, any valid email domain accepted, and prototype header label removed. The earlier verified deployment predates this revision.
+- [ ] Deploy and anonymously verify the latest revision: community teams removed, any valid email domain accepted, and product wording polished with footer reviewer access. The earlier verified deployment predates this revision.

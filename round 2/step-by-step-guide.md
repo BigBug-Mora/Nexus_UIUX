@@ -6,7 +6,7 @@ Follow the [approved direct-handoff decision](direct-handoff-decision.md), [road
 
 Use exactly **Donor, Volunteer and Recipient**. There is no receiving partner, coordinator dashboard, central stock, receiving-capacity reservation or distribution queue. Keep one fictional donor, volunteer and recipient per run, with sealed/labelled bakery packs in one Colombo catchment.
 
-Welcome offers demo registration/sign-in and no-registration account shortcuts. Registration accepts any valid email domain, with matching saved-account validation, case-insensitive sign-in and duplicate checks. No verification email is sent. The role-page header shows Demo controls without the “FICTIONAL PROTOTYPE · V2” label. Accounts are frontend simulation; browser role gates are not secure authentication. Reviewer switching/reset belongs on a separate Demo controls page. English V2 still needs a translated-label/message pass and fluent review. A native mobile app is not required: responsive Next.js satisfies the browser-prototype route in the brief.
+Welcome offers demo registration/sign-in and no-registration account shortcuts. Registration accepts any valid email domain, with matching saved-account validation, case-insensitive sign-in and duplicate checks. No verification email is sent. The header shows product navigation only; Reviewer tools is available in the footer. Accounts are frontend simulation; browser role gates are not secure authentication. Reviewer switching/reset belongs on a separate Reviewer tools page. English V2 still needs a translated-label/message pass and fluent review. A native mobile app is not required: responsive Next.js satisfies the browser-prototype route in the brief.
 
 ## 2. The complete fixed story
 
@@ -68,3 +68,7 @@ The brief deadline is 14 December 2026 at 11:59 PM, timezone unstated. Plan in A
 The user explicitly requested removing the team feature entirely. Active V2 has no team membership, comparison scores, standings, leaderboard, opt-in checkbox or team scoring state. Donor and volunteer Impact pages retain the mission, 20 care points once per recipient-confirmed run, badge and actual impact counts. There is no replacement ranking. Existing valid local runs are preserved while the retired team preference is discarded.
 
 This is an intentional departure from the official brief’s leaderboard requirement, not a change to that requirement. Describe the omission honestly in the report and video. Historical V1 code and prior audit artifacts remain records of the previous version. This simplification follows the user’s feedback, not completed real-person testing.
+
+## Submission copy and reviewer entry
+
+Welcome → Explore without signing up expands the three role choices. Sign-in uses normal email/password fields and offers the same exploration link. Use the footer Reviewer tools link to switch role or reset activity; Reset activity → Load cancellation case starts the failure scenario. Prototype information on Reviewer tools and the README carry implementation limits. Main screens use direct task wording and keep food suitability, quantity, receipt, privacy and cancellation information. No production backend, notification service, live AI/routing or real impact is implied.

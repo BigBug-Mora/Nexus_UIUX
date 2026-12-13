@@ -144,9 +144,7 @@ export function Dashboard({ role }: { role: Role }) {
                     : "The recipient must accept the actual amount before a volunteer can take the run."}
                 </p>
               </div>
-              <Link className="row-link" href="/demo">
-                Review the full demo story <ArrowRight size={17} />
-              </Link>
+
             </>
           ) : (
             <>
@@ -228,7 +226,7 @@ export function Dashboard({ role }: { role: Role }) {
             ? s.issue
             : !r.confirmed
               ? "A request is not a delivery promise. Wait for a feasible run and the volunteer’s arrival update."
-              : "Your agreed point is public and fictional. Your home address is never requested."}
+              : "Meet at your agreed public point. Your home address stays private."}
         </p>
         <Link href="/recipient/delivery" className="row-link">
           See my delivery update <ArrowRight size={17} />
@@ -239,8 +237,7 @@ export function Dashboard({ role }: { role: Role }) {
         <div>
           <h3>Your choice stays yours.</h3>
           <p>
-            Accept only a suitable amount. Decline or report a problem without a
-            score penalty.
+            Choose a suitable amount. You can decline an offer or report a problem.
           </p>
         </div>
       </section>

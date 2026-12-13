@@ -12,7 +12,7 @@ Start from Reset to beginning. Permit separate reviewer account switching. Do no
 
 ## Cancellation task
 
-Load assigned pickup in Demo controls. “You can no longer collect this food. Resolve the situation and explain what the donor and recipient should do next.” Observe cancellation, reservation release, no-backup closure, do-not-travel message and zero completed impact. Do not imply arrival/receipt occurred.
+Load assigned pickup in Reviewer tools. “You can no longer collect this food. Resolve the situation and explain what the donor and recipient should do next.” Observe cancellation, reservation release, no-backup closure, do-not-travel message and zero completed impact. Do not imply arrival/receipt occurred.
 
 Optional follow-up: ask how to handle unsuitable food or an unreachable recipient after pickup. This is an additional comprehension check, not a replacement for required real cancellation sessions.
 

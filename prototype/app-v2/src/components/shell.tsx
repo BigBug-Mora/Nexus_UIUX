@@ -13,11 +13,10 @@ import {
   UserRound,
   Users,
   HandHeart,
-  FlaskConical,
 } from "lucide-react";
 import { useDemo } from "@/demo/provider";
 import { type Role } from "@/demo/accounts";
-import { Brand, TimeNote } from "./ui";
+import { Brand } from "./ui";
 import { roleDetails } from "./auth";
 export const navigation = {
   donor: [
@@ -54,8 +53,7 @@ export function Shell({
   subtitle: string;
   children: React.ReactNode;
 }) {
-  const { account, ready, notice, enterDemo } = useDemo();
-  const router = useRouter();
+  const { account, ready, notice } = useDemo();
   if (!ready) return <div className="loading">Opening your community…</div>;
   if (!account || account.role !== role)
     return (
@@ -68,8 +66,8 @@ export function Shell({
           </h1>
           <p>
             {account
-              ? `You’re exploring as ${roleDetails[account.role].title}. This page is for ${roleDetails[role].title}.`
-              : "Choose a fictional profile or sign in to see your own dashboard."}
+              ? `You’re signed in as ${roleDetails[account.role].title}. This page is for ${roleDetails[role].title}.`
+              : "Sign in to view your dashboard."}
           </p>
           <Link
             className="button primary"
@@ -78,18 +76,9 @@ export function Shell({
             {account ? "Return to my home" : "Go to sign in"}
             <ArrowRight size={18} />
           </Link>
-          <button
-            className="button secondary"
-            onClick={() => {
-              enterDemo(role);
-              router.replace(url(role, screen));
-            }}
-          >
-            Try the {roleDetails[role].title.toLowerCase()} demo
-          </button>
-          <p className="fine-print">
-            Browser-only demo session; this is not production access control.
-          </p>
+          <Link className="button secondary" href="/demo">
+            Explore without signing up <ArrowRight size={18} />
+          </Link>
         </div>
       </div>
     );
@@ -101,11 +90,7 @@ export function Shell({
       <a className="skip-link" href="#content">
         Skip to content
       </a>
-      <div className="prototype-bar">
-        <Link href="/demo">
-          <FlaskConical size={12} /> Demo controls
-        </Link>
-      </div>
+
       <div className="product-layout">
         <aside className="desktop-sidebar">
           <Brand />
@@ -140,9 +125,7 @@ export function Shell({
               No pressure.
             </h3>
             <p>Community first, always.</p>
-            <Link href="/demo">
-              Explore the demo <ArrowRight size={15} />
-            </Link>
+
           </div>
         </aside>
         <div className="product-workspace">
@@ -180,7 +163,6 @@ export function Shell({
                 <h1>{title}</h1>
                 <p>{subtitle}</p>
               </div>
-              <TimeNote />
             </div>
             {notice && (
               <p className="alert" role="status">
@@ -189,7 +171,8 @@ export function Shell({
             )}
             {children}
             <footer className="product-footer">
-              <HandHeart size={16} /> Made for sharing, built with care.
+              <span><HandHeart size={16} /> Made for sharing, built with care.</span>
+              <Link href="/demo">Reviewer tools</Link>
             </footer>
           </main>
           <nav className="bottom-nav" aria-label="Mobile navigation">
@@ -224,9 +207,7 @@ export function AccountPage({ role }: { role: Role }) {
         <span className="large-avatar">{account?.name[0]}</span>
         <h2>{account?.name}</h2>
         <p>{account?.email}</p>
-        <span className="tag">
-          {roleDetails[role].title} · fictional profile
-        </span>
+        <span className="tag">{roleDetails[role].title}</span>
       </section>
       <section className="card">
         <h2>Your community</h2>
@@ -240,7 +221,7 @@ export function AccountPage({ role }: { role: Role }) {
         <div className="setting-row">
           <div>
             <strong>Language</strong>
-            <small>English. Sinhala / Tamil support is pending in V2.</small>
+            <small>English</small>
           </div>
           <Settings2 size={20} />
         </div>
@@ -259,26 +240,15 @@ export function AccountPage({ role }: { role: Role }) {
           <ChartNoAxesColumn size={20} />
         </Link>
       </section>
-      <section className="card">
-        <h2>About this demo</h2>
-        <p>
-          This fictional account is stored in this browser. Sessions and
-          food-sharing activity do not synchronize across devices. There is no
-          real authentication, SMS or live AI service.
-        </p>
-        <Link className="button secondary" href="/demo">
-          <FlaskConical size={17} /> Competition demo controls
-        </Link>
-        <button
-          className="button text"
-          onClick={() => {
-            logout();
-            router.push("/login");
-          }}
-        >
-          <LogOut size={17} /> Sign out
-        </button>
-      </section>
+      <button
+        className="button text"
+        onClick={() => {
+          logout();
+          router.push("/login");
+        }}
+      >
+        <LogOut size={17} /> Sign out
+      </button>
     </div>
   );
 }

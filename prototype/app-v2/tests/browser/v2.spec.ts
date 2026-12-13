@@ -1,23 +1,23 @@
 import { test, expect, type Page } from "@playwright/test";
 async function switchRole(page: Page, role: string) {
-  await page.getByRole("link", { name: "Demo controls", exact: true }).click();
+  await page.getByRole("link", { name: "Reviewer tools", exact: true }).click();
   await page.getByRole("button", { name: new RegExp("^" + role) }).click();
 }
 test("three-role direct handoff and cancellation on mobile", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("button", { name: /^Donor/ })).toBeEnabled();
+  await expect(page.getByText("Explore without signing up", { exact: true })).toBeVisible();
   await expect(
     page.getByRole("button", { name: /Receiving partner/ }),
   ).toHaveCount(0);
   await page.screenshot({
-    path: "../docs/account-ui-revision/welcome-mobile.png",
+    path: "../docs/submission-ui/welcome-mobile.png",
     fullPage: true,
   });
   await page.getByRole("link", { name: "Sign in", exact: true }).click();
-  await page.getByRole("button", { name: "Donor", exact: true }).click();
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.getByRole("link", { name: "Explore without signing up", exact: true }).click();
+  await page.getByRole("button", { name: /^Donor/ }).click();
   await page.getByRole("link", { name: "Share surplus", exact: true }).click();
   await page.getByLabel("The packs are sealed").check();
   await page.getByRole("button", { name: "Publish offer" }).click();
@@ -71,7 +71,7 @@ test("three-role direct handoff and cancellation on mobile", async ({
     .getByRole("link", { name: "View my delivery", exact: true })
     .click();
   await page.screenshot({
-    path: "../docs/account-ui-revision/recipient-delivery-mobile.png",
+    path: "../docs/submission-ui/recipient-delivery-mobile.png",
     fullPage: true,
   });
   await page.getByLabel("I received and checked").check();
@@ -88,10 +88,10 @@ test("three-role direct handoff and cancellation on mobile", async ({
   await expect(
     page.getByRole("heading", { name: "Care in motion · earned" }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Demo controls", exact: true }).click();
-  await page.getByRole("button", { name: "Reset / load cancellation" }).click();
+  await page.getByRole("link", { name: "Reviewer tools", exact: true }).click();
+  await page.getByRole("button", { name: "Reset activity" }).click();
   await page
-    .getByRole("button", { name: "Load assigned pickup · cancellation test" })
+    .getByRole("button", { name: "Load cancellation case" })
     .click();
   await page
     .getByRole("button", { name: "Cancel pickup · no penalty" })
@@ -114,17 +114,17 @@ test("registration, sign-in, session restore and retired partner route", async (
   await expect(
     page.getByRole("button", { name: "Receiving partner", exact: true }),
   ).toHaveCount(0);
-  await page.getByLabel("Fictional display name").fill("Demo Neighbour");
+  await page.getByLabel("Display name").fill("Demo Neighbour");
   await page.getByRole("button", { name: "Recipient", exact: true }).click();
-  await page.screenshot({ path: "../docs/account-ui-revision/registration-mobile.png", fullPage: true });
+  await page.screenshot({ path: "../docs/submission-ui/registration-mobile.png", fullPage: true });
   await page.getByLabel("Email address", { exact: true }).fill("not-an-email");
-  await page.getByLabel("Demo password", { exact: true }).fill("Fictional123!");
-  await page.getByRole("button", { name: "Create demo account" }).click();
+  await page.getByLabel("Password", { exact: true }).fill("Fictional123!");
+  await page.getByRole("button", { name: "Create account" }).click();
   await expect(page).toHaveURL(/\/register$/);
   expect(await page.getByLabel("Email address", { exact: true }).evaluate((input: HTMLInputElement) => input.validity.typeMismatch)).toBe(true);
   await page.getByLabel("Email address", { exact: true }).fill("Neighbour+Evening@Example.org");
-  await page.getByLabel("Demo password", { exact: true }).fill("Fictional123!");
-  await page.getByRole("button", { name: "Create demo account" }).click();
+  await page.getByLabel("Password", { exact: true }).fill("Fictional123!");
+  await page.getByRole("button", { name: "Create account" }).click();
   await expect(page).toHaveURL(/\/recipient$/);
   await expect(page.getByText("FICTIONAL PROTOTYPE · V2", { exact: true })).toHaveCount(0);
   await page.reload();
@@ -140,9 +140,20 @@ test("registration, sign-in, session restore and retired partner route", async (
     .getByRole("navigation", { name: "Mobile navigation" })
     .getByRole("link", { name: "Account", exact: true })
     .click();
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(page.locator("#content")).not.toContainText(/fictional|simulated|browser-only|no real|prototype/i);
+    await expect(page.getByRole("link", { name: "Reviewer tools", exact: true })).toBeVisible();
+    await page.screenshot({ path: "../docs/submission-ui/account-" + width + ".png", fullPage: true });
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await page.screenshot({ path: "../docs/submission-ui/sign-in-mobile.png", fullPage: true });
   await page.getByLabel("Email address", { exact: true }).fill("neighbour+evening@example.org");
-  await page.getByLabel("Demo password", { exact: true }).fill("Fictional123!");
+  await page.getByLabel("Password", { exact: true }).fill("WrongPassword");
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page.locator("form").getByRole("alert")).toHaveText("Email or password is incorrect.");
+  await page.getByLabel("Password", { exact: true }).fill("Fictional123!");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page).toHaveURL(/\/recipient$/);
   await page.reload();
@@ -154,7 +165,7 @@ test("direct-delivery pages remain responsive and old scenario data is isolated"
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("button", { name: /^Donor/ })).toBeEnabled();
+  await expect(page.getByText("Explore without signing up", { exact: true })).toBeVisible();
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     expect(
@@ -163,9 +174,10 @@ test("direct-delivery pages remain responsive and old scenario data is isolated"
       ),
     ).toBeTruthy();
   }
+  await page.getByText("Explore without signing up", { exact: true }).click();
   await page.getByRole("button", { name: /^Donor/ }).click();
   await page.screenshot({
-    path: "../docs/account-ui-revision/donor-home-desktop.png",
+    path: "../docs/submission-ui/donor-home-desktop.png",
     fullPage: true,
   });
   for (const [role, routes] of [
@@ -197,8 +209,11 @@ test("direct-delivery pages remain responsive and old scenario data is isolated"
       }
     }
   }
-  await page.getByRole("link", { name: "Demo controls", exact: true }).click();
-  await page.getByRole("button", { name: "Reset / load cancellation" }).click();
+  await page.getByRole("link", { name: "Reviewer tools", exact: true }).click();
+  await page.getByText("Prototype information", { exact: true }).click();
+  await expect(page.getByText("Accounts and activity are saved only in this browser", { exact: false })).toBeVisible();
+  await page.screenshot({ path: "../docs/submission-ui/reviewer-tools.png", fullPage: true });
+  await page.getByRole("button", { name: "Reset activity" }).click();
   await expect(
     page.getByRole("button", { name: "Start from the beginning" }),
   ).toBeFocused();
@@ -218,4 +233,13 @@ test("direct-delivery pages remain responsive and old scenario data is isolated"
           .received,
     ),
   ).toBe(0);
+  await page.evaluate(() => {
+    const key = "food-relay-v2-direct-state";
+    const saved = JSON.parse(localStorage.getItem(key)!);
+    saved.events[0].text = "Direct handoff evening opened · fictional scenario";
+    localStorage.setItem(key, JSON.stringify(saved));
+  });
+  await page.goto("/recipient/activity");
+  await expect(page.getByText("Direct handoff evening opened", { exact: true })).toBeVisible();
+  await expect(page.locator("#content")).not.toContainText(/fictional|simulated|browser-only|prototype/i);
 });

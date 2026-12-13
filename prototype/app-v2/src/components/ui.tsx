@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   Check,
-  Clock,
   Heart,
   MapPin,
   Package,
@@ -186,7 +185,7 @@ export function RunSummary({ state }: { state: State }) {
           <p>
             {state.request.confirmed ||
               Math.min(state.quantity, state.request.quantity)}{" "}
-            packs for one recipient · 5 km simulated
+            packs for one recipient · Approx. 5 km
           </p>
         </div>
       </div>
@@ -204,7 +203,7 @@ export function RunSummary({ state }: { state: State }) {
           <strong>Recipient handoff · Maradana</strong>
           <small>
             {privateDetails
-              ? "Agreed public point: fictional library forecourt"
+              ? "Agreed public point: library forecourt"
               : "Agreed public point revealed to the assigned volunteer"}{" "}
             · 17:50–{time(state.cutoff)}
           </small>
@@ -224,20 +223,13 @@ export function CareNote() {
     </p>
   );
 }
-export function TimeNote() {
-  return (
-    <span className="time-note">
-      <Clock size={13} /> Simulated evening · 12 Dec
-    </span>
-  );
-}
 export function RouteArt() {
   return (
     <div className="route-art">
       <svg
         viewBox="0 0 600 230"
         role="img"
-        aria-label="Fictional five-kilometre route from Pettah bakery to a recipient handoff area in Maradana"
+        aria-label="Illustrative route from Pettah bakery to the handoff area in Maradana"
       >
         <rect width="600" height="230" fill="#e6ecde" />
         <path d="M0 0h140q90 110-50 180H0" fill="#c6dcd6" />

@@ -2,6 +2,10 @@
 
 We are in **Round 2 of the NEXUS 2026 UI/UX competition: build and test the prototype**. Round 1 is completed background work. Do not treat the old proposal, old project scaffold or Round 1 deadlines as the current task specification.
 
+## Current submission wording
+
+Use product-focused account and delivery copy. Repeated prototype disclosures belong in Reviewer tools (/demo) and submission documentation. Remove the top reviewer bar; use footer access. Keep no-registration exploration, reset/role switching, food checks, quantities and recipient-confirmed receipt. The [approved copy decision](round%202/direct-handoff-decision.md) supersedes earlier header/disclosure placement. Latest local polish is not yet pushed or verified on hosting. The user deleted the old Vercel project and began a new Git import; earlier deployment records are historical.
+
 ## Start here
 
 1. Open the [round 2 folder](round%202/) and read [Round 2 agent instructions](round%202/agent.md).
@@ -27,7 +31,7 @@ The user removed community teams and leaderboards entirely from active V2. Keep 
 
 ## Registration and header decision · 13 December 2026
 
-Allow any valid email domain for local registration and account restoration. Remove the “FICTIONAL PROTOTYPE · V2” header label; retain the Demo controls link. See the [approved decision](round%202/direct-handoff-decision.md). The latest local revision still awaits deployment.
+Allow any valid email domain for local registration and account restoration. Remove the “FICTIONAL PROTOTYPE · V2” header label; move the Reviewer tools link to the footer. See the [approved decision](round%202/direct-handoff-decision.md). The latest local revision still awaits deployment.
 
 ## Current work state
 

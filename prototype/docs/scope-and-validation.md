@@ -16,11 +16,11 @@ Fixed pickup 17:45 within 17:35–17:55; recipient arrival 18:03 within 17:50–
 
 Cancel at 17:55 before pickup: no feasible backup, reservation released, recipient told not to travel, no success credit. Safety/unreachable-recipient failure after pickup leaves carried food unconfirmed and excluded from received impact; no automatic return to donor availability. No speed/volume bonuses, refusal penalties or recipient rankings.
 
-Local registration accepts any valid email address with no domain restriction; email ownership is not verified. The shared header retains Demo controls and omits the prototype/version label.
+Local registration accepts any valid email address with no domain restriction; email ownership is not verified. The top reviewer bar is removed; Reviewer tools is available in the footer.
 
 ## Pages and architecture
 
-Active app: prototype/app-v2; preserved V1: prototype/app. Welcome /login /register, three role homes, focused offers/pickup/request/delivery/impact/account/activity routes and separate /demo controls. Root context, local demo accounts/session and versioned direct-handoff state; no backend or secure production authentication. V2 resets incompatible centre-based scenario state while retaining valid three-role custom accounts. No device/tab synchronization, live messaging/routing/AI or offline claim. English-only V2 needs language integration and fluent review.
+Active app: prototype/app-v2; preserved V1: prototype/app. Welcome /login /register, three role homes, focused offers/pickup/request/delivery/impact/account/activity routes and separate /reviewer tools. Root context, local demo accounts/session and versioned direct-handoff state; no backend or secure production authentication. V2 resets incompatible centre-based scenario state while retaining valid three-role custom accounts. No device/tab synchronization, live messaging/routing/AI or offline claim. English-only V2 needs language integration and fluent review.
 
 ## Three pre-test KPIs
 

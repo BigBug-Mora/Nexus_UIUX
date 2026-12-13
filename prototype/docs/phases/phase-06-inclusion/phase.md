@@ -15,10 +15,11 @@ Make the direct flow clear, private and usable on phones. Active app: prototype/
 - [ ] Integrate English/Sinhala/Tamil critical labels and messages in V2 and obtain fluent review.
 - [ ] Complete keyboard, screen-reader, contrast, error and enlarged-text checks.
 - [x] Verify responsive layouts across the current role/task pages at 320/390/768/1440px.
-- [x] Keep lightweight illustrative routes with text equivalents and visible simulated timestamps.
+- [x] Keep lightweight illustrative routes with text equivalents and relevant update times and estimated arrival labels.
 - [x] Allow a trusted person to assist through the same recipient request form; no fourth account.
 - [x] Keep the exact fictional public point private to the recipient and assigned volunteer; no home addresses.
 - [x] Make partial suggestions, explicit acceptance, safe decline, unsuccessful delivery and help understandable.
+- [x] Apply the user-approved submission copy cleanup; centralize reviewer information and controls, retain safety/status guidance, and remove the top reviewer bar.
 - [ ] Record actual low-end-device and slow-network checks without claiming offline support.
 
 ## Acceptance and verification

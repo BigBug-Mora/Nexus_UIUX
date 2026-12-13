@@ -20,23 +20,18 @@ export default function Page() {
       </header>
       <main className="demo-content">
         <span className="eyebrow">
-          REVIEWER TOOLS · SEPARATE FROM THE PRODUCT
+          FOOD RELAY
         </span>
-        <h1>
-          One story.
-          <br />
-          Every perspective.
-        </h1>
+        <h1>Reviewer tools</h1>
         <p>
-          Switch fictional accounts to follow the same handoff. Food-sharing
-          state stays connected when you change accounts in this browser.
+          Follow the same handoff as a donor, volunteer or recipient.
         </p>
         <section className="card">
           <h2>
             <FlaskConical size={21} /> Explore as a different role
           </h2>
           <fieldset disabled={!ready}>
-            <legend className="sr-only">Demo accounts</legend>
+            <legend className="sr-only">Choose a role</legend>
             <RoleChoices
               selected={account?.role}
               onChoose={(role) => {
@@ -47,29 +42,38 @@ export default function Page() {
           </fieldset>
         </section>
         <section className="card">
-          <h2>Start a fresh scenario</h2>
+          <h2>Start over</h2>
           <p>
-            A reset replaces food-sharing activity, requests and points. Custom
-            demo accounts are kept. The first prototype has separate storage.
+            Clear offers, requests, deliveries and points. Saved accounts are kept.
           </p>
           <button
             className="button secondary"
             onClick={() => dialog.current?.showModal()}
             disabled={!ready}
           >
-            <RotateCcw size={17} /> Reset / load cancellation
+            <RotateCcw size={17} /> Reset activity
           </button>
         </section>
-        <p className="fine-print">
-          No production account security. Matching and routes use rules and
-          fictional estimates. Another device or browser has its own state.
-        </p>
+        <details className="card reviewer-info">
+          <summary>Prototype information</summary>
+          <p>
+            This submission uses sample people, food, locations and activity.
+            Accounts and activity are saved only in this browser, with no
+            cross-device synchronization or production authentication.
+          </p>
+          <p>
+            Matching uses rules and illustrative route estimates. No live AI,
+            routing, calls, messages or real donations are connected. Impact
+            figures are sample results, not measured community outcomes.
+            The interface is currently available in English.
+          </p>
+        </details>
       </main>
       <dialog ref={dialog} className="reset-dialog">
         <h2>Replace this evening’s activity?</h2>
         <p>
           This clears the current offers, requests, delivery records and points
-          in V2.
+          for this session.
         </p>
         <button
           autoFocus
@@ -90,7 +94,7 @@ export default function Page() {
             router.push("/volunteer/runs");
           }}
         >
-          Load assigned pickup · cancellation test
+          Load cancellation case
         </button>
         <button className="button text" onClick={() => dialog.current?.close()}>
           Keep this evening

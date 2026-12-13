@@ -59,8 +59,7 @@ export function HouseholdRequest() {
             <div>
               <strong>Agreed public handoff area · Maradana</strong>
               <small>
-                Fictional library forecourt · 17:50–{time(s.cutoff)}. No home
-                address is requested.
+                Library forecourt · 17:50–{time(s.cutoff)}
               </small>
             </div>
           </div>
@@ -73,8 +72,7 @@ export function HouseholdRequest() {
             Save my request <ArrowRight size={18} />
           </button>
           <p className="fine-print">
-            FR-041 is the one recipient request in this demo. A trusted person
-            can help complete the same form.
+            Someone you trust can help complete this request.
           </p>
         </form>
       ) : (
@@ -169,7 +167,7 @@ export function Delivery() {
               <div>
                 <strong>Your agreed public point</strong>
                 <small>
-                  Fictional library forecourt, Maradana · beside the noticeboard
+                  Library forecourt, Maradana · beside the noticeboard
                   · 17:50–{time(s.cutoff)}
                 </small>
               </div>
@@ -228,8 +226,7 @@ export function Delivery() {
             {s.status === "transit" && (
               <p className="alert">
                 {s.picked} packs are on the way. Estimated arrival{" "}
-                {time(match.arrival)}; this is a simulated estimate. Wait for
-                the arrival update.
+                {time(match.arrival)}. Wait for the arrival update.
               </p>
             )}
             {s.status === "arrived" && (
@@ -285,9 +282,9 @@ export function Delivery() {
             {s.status === "received" && (
               <>
                 <p className="alert">
-                  {s.received} packs recorded as received, once.{" "}
+                  {s.received} packs received.{" "}
                   {s.received < s.picked
-                    ? `${s.picked - s.received} pack(s) remain unconfirmed and excluded from impact. Follow-up is unresolved in this demo.`
+                    ? `${s.picked - s.received} pack(s) have not been confirmed as received.`
                     : ""}
                 </p>
                 <button
@@ -310,7 +307,7 @@ export function Delivery() {
               </button>
             )}
             <small className="muted">
-              Last update {s.events.at(-1)?.time} · simulated evening
+              Last update {s.events.at(-1)?.time}
             </small>
           </>
         )}
@@ -323,9 +320,8 @@ export function Delivery() {
         </button>
         {help && (
           <p className="alert">
-            Ask a trusted person to help review the details. After assignment,
-            use the agreed public handoff information. This demo sends no calls
-            or messages; do not enter a real home address.
+            Someone you trust can help review the details. Check the agreed
+            public point and wait for the volunteer’s arrival update.
           </p>
         )}
       </section>

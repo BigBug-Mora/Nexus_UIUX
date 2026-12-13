@@ -2,6 +2,10 @@
 
 We are working on **NEXUS 2026 UI/UX Round 2: DEVELOP - Build & Test Your Prototype**. This file provides the context, intended folder structure and reading order needed to continue independently. Return to [repository guidance](../agent.md) when working outside this folder.
 
+## Current submission wording
+
+Use product-focused account and delivery copy. Repeated prototype disclosures belong in Reviewer tools (/demo) and submission documentation. Remove the top reviewer bar; use footer access. Keep no-registration exploration, reset/role switching, food checks, quantities and recipient-confirmed receipt. The [approved copy decision](direct-handoff-decision.md) supersedes earlier header/disclosure placement. Latest local polish is not yet pushed or verified on hosting. The user deleted the old Vercel project and began a new Git import; earlier deployment records are historical.
+
 ## Read these linked documents
 
 | Document | Purpose |
@@ -59,8 +63,8 @@ All file references should be clickable relative Markdown links when targets exi
 - Follow the [approved direct-handoff decision](direct-handoff-decision.md). Exactly three roles: **Donor, Volunteer and Recipient**. No receiving-partner account, community-centre stock, coordinator allocation or receipt gate.
 - Core journey: donor offer → recipient reviews and accepts actual suggested quantity → reservation → volunteer accepts feasible run → donor confirms pickup handover → volunteer confirms pickup and arrival → recipient checks and confirms actual receipt → impact/feedback.
 - One fictional Colombo run links one donor, volunteer and recipient. Default: 12 offered, 4 requested/accepted/reserved, 4 carried and received, 8 remain outside the run. Pickup 17:45 within 17:35–17:55; arrival 18:03 within recipient window 17:50–18:20. A partial suggestion needs explicit recipient acceptance.
-- Active app: prototype/app-v2. Preserve prototype/app and historical engineering evidence. V2 has role home pages and separate task routes; demo controls are separate from ordinary product navigation.
-- Local registration accepts any valid email address, without an @foodrelay.demo restriction; saved accounts must retain that support after refresh. The shared header omits “FICTIONAL PROTOTYPE · V2” while retaining Demo controls.
+- Active app: prototype/app-v2. Preserve prototype/app and historical engineering evidence. V2 has role home pages and separate task routes; reviewer tools are separate from ordinary product navigation.
+- Local registration accepts any valid email address, without an @foodrelay.demo restriction; saved accounts must retain that support after refresh. The shared header omits “FICTIONAL PROTOTYPE · V2” with Reviewer tools in the footer.
 - Next.js/TypeScript, mobile-first, fictional data, local demo accounts and versioned localStorage. No production backend/authentication, SMS, live routing or model API. No-account entry must remain available to reviewers. Different browsers/devices do not synchronize.
 - Recipient acceptance reserves only the agreed amount. Volunteer assignment and arrival do not count as delivered food. Only actual recipient receipt creates completed-handoff points, badge/mission progress and received-pack counts, once.
 - Before-pickup cancellation releases reserved food; the 17:55 no-backup case closes and tells the recipient not to travel. After-pickup failure leaves carried food unconfirmed; never automatically put it back into donor availability or award success.

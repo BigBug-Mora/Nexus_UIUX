@@ -30,12 +30,12 @@ const headings: Record<string, [string, string]> = {
   ],
   impact: [
     "Small acts. Shared impact.",
-    "Only recipient-confirmed receipt earns completion credit.",
+    "See the difference your completed handoffs make.",
   ],
   account: ["Your account", "Your place in the Colombo community."],
   activity: [
     "Evening activity",
-    "Updates from this shared fictional direct-delivery scenario.",
+    "Your offers, pickups and deliveries.",
   ],
 };
 export function RolePage({ role, screen }: { role: Role; screen: string }) {

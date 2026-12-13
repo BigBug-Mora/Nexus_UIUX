@@ -96,12 +96,12 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   ) {
     email = email.trim().toLowerCase();
     if (!name.trim() || name.trim().length > 50)
-      return "Use a fictional name of 1–50 characters.";
+      return "Enter a display name of 1–50 characters.";
     if (!isEmail(email)) return "Enter a valid email address.";
     if (password.length < 8)
-      return "Use a demo password with at least 8 characters.";
+      return "Use at least 8 characters for your password.";
     if ([...demoAccounts, ...accounts].some((a) => a.email === email))
-      return "That demo address already exists. Sign in or choose another.";
+      return "An account with this email already exists. Sign in.";
     const next = {
       name: name.trim(),
       email,

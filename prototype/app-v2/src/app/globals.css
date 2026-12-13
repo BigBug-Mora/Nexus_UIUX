@@ -363,9 +363,6 @@ textarea:focus-visible {
   background: var(--line);
   flex: 1;
 }
-.demo-explanation {
-  font-size: 12px !important;
-}
 .role-choices {
   display: grid;
   gap: 10px;
@@ -524,27 +521,6 @@ textarea {
   background: var(--sage);
   border-color: var(--teal);
 }
-.demo-fill {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.demo-fill button {
-  min-height: 44px;
-  border-radius: 9px;
-  background: var(--panel);
-  font-size: 12px;
-}
-.credentials {
-  text-align: center;
-  font-size: 11px;
-  margin: 15px 0;
-}
-.credentials code {
-  background: var(--sage);
-  padding: 3px 6px;
-  border-radius: 5px;
-}
 .auth-switch {
   font-size: 12px;
   text-align: center;
@@ -553,14 +529,6 @@ textarea {
 .auth-switch a {
   text-decoration: underline;
   font-weight: bold;
-}
-.auth-disclosure {
-  font-size: 10px;
-  padding: 14px;
-  background: var(--panel);
-  border-radius: 10px;
-  color: var(--muted);
-  line-height: 1.7;
 }
 .alert {
   background: var(--sage);
@@ -595,35 +563,11 @@ textarea {
 .skip-link:focus {
   top: 10px;
 }
-.prototype-bar {
-  height: 34px;
-  background: var(--ink);
-  color: var(--paper);
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 0 26px;
-  gap: 8px;
-  font-size: 9px;
-  letter-spacing: 1px;
-}
-.prototype-bar a {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 30px;
-  letter-spacing: 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.prototype-bar a:focus-visible {
-  outline-color: var(--lime);
-}
 .product-layout {
   display: flex;
   max-width: 1600px;
   margin: auto;
-  min-height: calc(100vh - 34px);
+  min-height: 100vh;
 }
 .desktop-sidebar {
   width: 250px;
@@ -632,7 +576,7 @@ textarea {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 34px);
+  height: 100vh;
   position: sticky;
   top: 0;
   min-height: 700px;
@@ -750,18 +694,6 @@ textarea {
 }
 .screen-heading .eyebrow {
   font-size: 9px;
-}
-.time-note {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  white-space: nowrap;
-  font-size: 10px;
-  color: var(--muted);
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  margin-top: 24px;
 }
 .back-link {
   display: flex;
@@ -1661,9 +1593,6 @@ details label {
   .feature-card h2 {
     font-size: 31px;
   }
-  .time-note {
-    display: none;
-  }
   .screen-heading h1 {
     font-size: 32px;
   }
@@ -1801,19 +1730,9 @@ details label {
   .auth-card .eyebrow {
     font-size: 9px;
   }
-  .prototype-bar {
-    padding: 0 18px;
-    height: 32px;
-    font-size: 8px;
-    letter-spacing: 0.8px;
-  }
-  .prototype-bar a {
-    font-size: 9px;
-    gap: 5px;
-  }
   .product-layout {
     display: block;
-    min-height: calc(100vh - 32px);
+    min-height: 100vh;
   }
   .desktop-sidebar {
     display: none;
@@ -2325,4 +2244,36 @@ details label {
   .welcome-actions > .button.primary {
     display: none;
   }
+}
+
+/* Keep reviewer access quiet and separate from food-sharing tasks. */
+.explore-entry {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.explore-entry > summary,
+.reviewer-info > summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+  font-size: 13px;
+  font-weight: bold;
+}
+.explore-entry[open] > summary { margin-bottom: 12px; }
+.product-footer,
+.public-footer { flex-wrap: wrap; }
+.product-footer > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.product-footer > a,
+.public-footer > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

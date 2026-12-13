@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { Brand } from "./ui";
 import { useDemo } from "@/demo/provider";
-import { roles, demoAccounts, demoPassword, type Role } from "@/demo/accounts";
+import { roles, type Role } from "@/demo/accounts";
 export const roleDetails = {
   donor: {
     title: "Donor",
@@ -142,24 +142,18 @@ export function Welcome() {
           <Link href="/login" className="button secondary">
             I already have an account <ArrowRight size={18} />
           </Link>
-          <div className="divider">
-            <span>or explore the competition demo</span>
-          </div>
-          <p className="demo-explanation">
-            No account needed. Choose a fictional profile to try the experience.
-          </p>
-          <fieldset disabled={!ready}>
-            <legend className="sr-only">Choose a demo profile</legend>
-            <RoleChoices onChoose={start} />
-          </fieldset>
-          <p className="fine-print">
-            Fictional food, people and matching. No real messages or donations.
-            Version 2 · browser-only prototype.
-          </p>
+          <details className="explore-entry">
+            <summary>Explore without signing up</summary>
+            <fieldset disabled={!ready}>
+              <legend className="sr-only">Choose a role</legend>
+              <RoleChoices onChoose={start} />
+            </fieldset>
+          </details>
         </div>
       </main>
       <footer className="public-footer">
-        Made for sharing, built with care. <Heart size={14} />
+        <span>Made for sharing, built with care.</span> <Heart size={14} />
+        <Link href="/demo">Reviewer tools</Link>
       </footer>
     </div>
   );
@@ -174,12 +168,6 @@ export function AuthForm({ register = false }: { register?: boolean }) {
     [show, setShow] = useState(false),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
-  function fill(r: Role) {
-    setRole(r);
-    setEmail(demoAccounts.find((a) => a.role === r)!.email);
-    setPassword(demoPassword);
-    setError("");
-  }
   return (
     <div className="auth-page">
       <header className="public-header">
@@ -218,12 +206,8 @@ export function AuthForm({ register = false }: { register?: boolean }) {
           <span className="eyebrow">
             {register ? "LET’S GET ACQUAINTED" : "YOUR NEXT SMALL ACT"}
           </span>
-          <h2>{register ? "Create a demo account" : "Sign in"}</h2>
-          <p>
-            {register
-              ? "Use any valid email address. Your profile stays in this browser."
-              : "Enter your account details, or choose a demo profile below."}
-          </p>
+          <h2>{register ? "Create an account" : "Sign in"}</h2>
+          {!register && <p>Enter your email and password to continue.</p>}
           <form
             onSubmit={async (e) => {
               e.preventDefault();
@@ -239,12 +223,14 @@ export function AuthForm({ register = false }: { register?: boolean }) {
                   if (user) router.push("/" + user.role);
                   else
                     setError(
-                      "Those demo details do not match. Choose a profile below or check your details.",
+                      "Email or password is incorrect.",
                     );
                 }
               } catch {
                 setError(
-                  "The demo could not complete sign-in. Use the no-account demo from the welcome page.",
+                  register
+                    ? "We couldn’t create your account. Please try again."
+                    : "We couldn’t complete sign-in. Please try again.",
                 );
               } finally {
                 setBusy(false);
@@ -254,7 +240,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
             {register && (
               <>
                 <label>
-                  Fictional display name
+                  Display name
                   <input
                     autoComplete="off"
                     value={name}
@@ -296,7 +282,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
               />
             </label>
             <label>
-              Demo password
+              Password
               <div className="password-field">
                 <input
                   type={show ? "text" : "password"}
@@ -315,6 +301,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
                 </button>
               </div>
             </label>
+            {register && <p className="fine-print">Use a password you don’t use elsewhere.</p>}
             {error && (
               <p className="alert error" role="alert">
                 {error}
@@ -324,39 +311,23 @@ export function AuthForm({ register = false }: { register?: boolean }) {
               {busy
                 ? "Please wait…"
                 : register
-                  ? "Create demo account"
+                  ? "Create account"
                   : "Sign in"}
               <ArrowRight size={18} />
             </button>
           </form>
           {!register && (
-            <>
-              <div className="divider">
-                <span>Fill a fictional account</span>
-              </div>
-              <div className="demo-fill">
-                {roles.map((r) => (
-                  <button type="button" key={r} onClick={() => fill(r)}>
-                    {roleDetails[r].title}
-                  </button>
-                ))}
-              </div>
-              <p className="credentials">
-                All sample accounts use <code>{demoPassword}</code>
-              </p>
-            </>
+            <Link href="/demo" className="button secondary">
+              Explore without signing up <ArrowRight size={18} />
+            </Link>
           )}
           <p className="auth-switch">
             {register ? "Already joined?" : "New to the community?"}{" "}
             <Link href={register ? "/login" : "/register"}>
-              {register ? "Sign in" : "Create a demo account"}
+              {register ? "Sign in" : "Create an account"}
             </Link>
           </p>
-          <div className="auth-disclosure">
-            Demo sign-in only. No secure authentication or cross-device
-            accounts. Use a fictional display name and a password you don’t use
-            elsewhere.
-          </div>
+
         </section>
       </main>
     </div>

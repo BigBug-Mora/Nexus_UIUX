@@ -41,10 +41,10 @@ export function Runs() {
           <details>
             <summary>Why this match?</summary>
             <p>
-              Simulated matching checks seals, ingredient details, recipient
-              suitability, the agreed quantity, carrier load and both time
-              windows. Eligible candidates rank by largest handoff buffer. No
-              live AI or route service is used.
+              {match.eligible
+                ? "This pickup fits your carrying capacity and both handoff windows."
+                : "This pickup cannot be completed within the current requirements."}{" "}
+              Matches also consider the recipient’s food preferences and ingredient details.
             </p>
             {candidates.map((c) => (
               <div className="candidate" key={c.name}>
@@ -67,10 +67,7 @@ export function Runs() {
               <summary>Private handoff directions</summary>
               <p>
                 Collect at the Pettah bakery front counter. Deliver to the
-                agreed fictional public point: library forecourt in Maradana,
-                beside the noticeboard. These details are shown only inside the
-                assigned volunteer’s run and the recipient’s own view. No home
-                address, real person or actual location is supplied.
+                library forecourt in Maradana, beside the noticeboard.
               </p>
             </details>
           )}
@@ -196,9 +193,8 @@ export function Runs() {
               Stop and report this handoff
             </button>
             <p className="fine-print">
-              No success credit. If food was already picked up, it is not
-              returned to available donor stock automatically. Follow-up remains
-              unresolved in this demo.
+              Stopping records an incomplete delivery. Collected packs are not
+              recorded as received.
             </p>
           </>
         ) : (
@@ -214,9 +210,8 @@ export function Runs() {
       <dialog ref={dialog} className="reset-dialog">
         <h2>Cancel this pickup?</h2>
         <p>
-          The cancellation scenario advances to 17:55. No replacement can reach
-          the bakery before its pickup window ends. The reservation releases and
-          the recipient is told not to travel.
+          Cancelling will release the reserved food. No replacement is available
+          before pickup closes. The recipient will see that delivery is unavailable.
         </p>
         <button
           autoFocus

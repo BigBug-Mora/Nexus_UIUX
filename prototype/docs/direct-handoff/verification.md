@@ -73,3 +73,21 @@ Registration now accepts any syntactically valid email address, with the same va
 Evidence: [registration phone](../account-ui-revision/registration-mobile.png), [donor phone](../account-ui-revision/donor-impact-390.png), [donor desktop](../account-ui-revision/donor-impact-1440.png), [scenario result](../account-ui-revision/normal-result.json). Previous evidence remains separate.
 
 Related README, current agent/UI/build guidance, product decision, roadmap, scope and phase checklists are updated. Documentation links were checked before this entry: 54 Markdown documents, 382 local links, no missing targets. This revision is verified locally and still awaits deployment and anonymous hosted checks.
+
+## Submission wording and reviewer access · 13 December 2026
+
+Applied the user-approved copy inventory to active V2. Removed repeated demo/fictional/browser-only explanations from normal screens, the About this demo account card, the entire top reviewer bar, the simulated-date chip, and sample-account fill controls. Normal account labels and validation errors replace demo labels. Welcome uses collapsible Explore without signing up; sign-in offers the same review entry. Role switching/reset remains at /demo, linked as Reviewer tools in the footer. Prototype information there and the README retain the actual implementation limits. The metadata description also uses product-focused wording.
+
+Food suitability, quantity acceptance, timing, private directions, actual recipient receipt, failure accounting and fair scoring are preserved. Matching explanations respond correctly when a run is no longer eligible. Distances are approximate; ETAs and update times remain. Existing saved activity displays without retired demo wording. No backend, production authentication, real notification service or live AI/routing has been added.
+
+Checks after final source changes:
+
+- npm test: 10 passed; unchanged quantity, receipt, cancellation and account invariants.
+- npm run build: passed, including TypeScript.
+- npm run lint: passed.
+- npm run test:browser: all 4 Edge cases passed in 33.2 seconds. Covers no-registration access through welcome and sign-in, footer role switching, full direct handoff and feedback, no-backup cancellation, unrestricted-domain registration, invalid email/wrong-password errors, sign-out/sign-in/refresh, retired role gate, reset-dialog keyboard behavior, 320/390/768/1440px layouts, sample-state isolation and old activity copy after restore.
+- Initial test runs exposed selectors tied to removed login shortcuts, hidden welcome role choices and Next.js route announcements. The selectors were adapted to the actual new UI, and the complete suite then passed; no product flow workaround was added.
+
+Screenshots visually inspected: [welcome](../submission-ui/welcome-mobile.png), [registration](../submission-ui/registration-mobile.png), [sign-in](../submission-ui/sign-in-mobile.png), [account phone](../submission-ui/account-390.png), [account desktop](../submission-ui/account-1440.png), [donor impact phone](../submission-ui/donor-impact-390.png), [donor impact desktop](../submission-ui/donor-impact-1440.png), [recipient impact](../submission-ui/final-recipient-impact.png) and [reviewer information](../submission-ui/reviewer-tools.png). [Scenario milestones/results](../submission-ui/normal-result.json) are recorded separately from previous audits.
+
+Current decisions, README, agent/UI/build guidance, roadmap, scope and phase/testing instructions are updated. No real-person usability evidence is claimed. The user deleted the earlier Vercel project and began a new Git import. This latest polish is local, not yet pushed or verified on hosting; final public access, report/video and portal submission remain open.

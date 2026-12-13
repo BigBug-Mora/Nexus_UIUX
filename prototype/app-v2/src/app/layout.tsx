@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Food Relay · A little surplus, a shared evening",
   description:
-    "Food Relay version two: a mobile-first food-sharing prototype with demo sign-in and focused role journeys.",
+    "Share surplus food, arrange a pickup and follow each handoff with Food Relay.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

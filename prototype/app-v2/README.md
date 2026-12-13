@@ -2,9 +2,11 @@
 
 Mobile-first Next.js / TypeScript prototype with exactly **Donor, Volunteer and Recipient**, direct volunteer delivery, recipient-controlled receipt, local demo sign-in and focused task pages. Follow the [approved three-role decision](../../round%202/direct-handoff-decision.md). Requested as a separate version so the original [prototype 1](../app/README.md) stays available for comparison.
 
-## Public prototype
+## Submission build and hosting
 
-**[Open Food Relay V2](https://food-relay-nexus-v2.vercel.app)** · no Vercel login or registration required. Choose a fictional profile on the welcome page or use the demo sign-in shortcuts. Each browser starts its own scenario. This link serves the 12 December release; the locally verified 13 December removal of teams/leaderboards still awaits deployment.
+The latest local UI uses normal account/task wording and a footer **Reviewer tools** link. On welcome, expand **Explore without signing up** and select a role; sign-in also offers that exploration link. No registration is needed to review the full flow.
+
+The user deleted the earlier Vercel project and began importing this Git repository. The previous address was [Food Relay V2](https://food-relay-nexus-v2.vercel.app); a current deployment of this latest polish has not been verified. Use main, Next.js and Root Directory **prototype/app-v2** for the new Git import. Record the actual URL and anonymous checks once the latest changes are pushed and deployed.
 
 ## Open with CMD
 
@@ -21,7 +23,7 @@ Production: `npm run build` then `npm start` (port 3002). Checks: `npm run lint`
 
 ## Sign-in and registration
 
-The welcome screen has **Get started**, **Sign in**, and one-tap demo profiles. Reviewers do not need to register or provide real credentials. The sign-in screen has buttons to fill the fictional credentials below.
+The welcome screen has **Get started**, **Sign in**, and a collapsible **Explore without signing up** role selector. Sign-in uses email/password fields without sample-account fill controls; its exploration link opens Reviewer tools. The sample credentials below can still be entered manually. Reviewer tools in the footer provides role switching and reset.
 
 | Role | Demo email | Demo password |
 | --- | --- | --- |
@@ -29,7 +31,7 @@ The welcome screen has **Get started**, **Sign in**, and one-tap demo profiles. 
 | Volunteer | volunteer@foodrelay.demo | Relay123! |
 | Recipient | recipient@foodrelay.demo | Relay123! |
 
-Registration accepts a fictional display name, any valid email address (no domain restriction), a demo password of at least eight characters, and a role. Email is trimmed and compared without case; duplicate accounts are rejected. Existing sample addresses still work. Email ownership is not verified and no email is sent. Use a password you do not use elsewhere. Custom account verifiers are stored in localStorage; the active session uses sessionStorage. Password hashing here is a demo mechanism, **not secure production authentication**. Browser code and storage are editable. Direct role pages show a demo role gate, not server authorization. Web Crypto registration needs localhost or HTTPS; use the deployed HTTPS site for phone registration rather than a plain HTTP LAN address.
+Registration accepts a display name, any valid email address (no domain restriction), a demo password of at least eight characters, and a role. Email is trimmed and compared without case; duplicate accounts are rejected. Existing sample addresses still work. Email ownership is not verified and no email is sent. Use a password you do not use elsewhere. Custom account verifiers are stored in localStorage; the active session uses sessionStorage. Password hashing here is a demo mechanism, **not secure production authentication**. Browser code and storage are editable. Direct role pages show a demo role gate, not server authorization. Web Crypto registration needs localhost or HTTPS; use the deployed HTTPS site for phone registration rather than a plain HTTP LAN address.
 
 ## Focused pages
 
@@ -44,12 +46,12 @@ Mobile screens use bottom navigation; desktop has a sidebar. Dashboards prioriti
 ## Complete the three-role demo
 
 1. Donor: share 12 packs, confirm sealed/labelled food and publish.
-2. Demo controls → Recipient: open Delivery, review 4 of 4 suggested packs and ingredients, check suitability and accept. Four packs reserve once; eight stay outside the run.
-3. Demo controls → Volunteer: review the four-pack pickup, both windows and matching reasons; accept. Detailed fictional public-point directions now appear in this assigned run.
-4. Demo controls → Donor: My offers → check labels, seals and agreed quantity → Confirm pickup handover.
-5. Demo controls → Volunteer: check the handover, confirm pickup, then record arrival. There are still no completed-handoff points.
-6. Demo controls → Recipient: Delivery → check food and actual quantity → Confirm food received. Impact shows 12 offered, 4 received and one completed handoff; 20 care points and badge are awarded once.
-7. Demo controls → Reset / load cancellation → load assigned pickup. Cancel before pickup and confirm. Reservation releases, run closes, recipient is told not to travel and no success credit is created.
+2. Reviewer tools → Recipient: open Delivery, review 4 of 4 suggested packs and ingredients, check suitability and accept. Four packs reserve once; eight stay outside the run.
+3. Reviewer tools → Volunteer: review the four-pack pickup, both windows and matching reasons; accept. Detailed fictional public-point directions now appear in this assigned run.
+4. Reviewer tools → Donor: My offers → check labels, seals and agreed quantity → Confirm pickup handover.
+5. Reviewer tools → Volunteer: check the handover, confirm pickup, then record arrival. There are still no completed-handoff points.
+6. Reviewer tools → Recipient: Delivery → check food and actual quantity → Confirm food received. Impact shows 12 offered, 4 received and one completed handoff; 20 care points and badge are awarded once.
+7. Reviewer tools → Reset activity → Load cancellation case. Cancel before pickup and confirm. Reservation releases, run closes, recipient is told not to travel and no success credit is created.
 
 A smaller offer creates a partial suggestion for explicit recipient choice. Receipt can record fewer packs than pickup; only the actual amount counts, with the rest left unconfirmed. Volunteers can stop/report unsuitable food, unreachable recipient or unsafe delivery. Recipients can refuse unsuitable delivered food. Carried food is never automatically returned to donor availability; operational follow-up is unresolved in this small demo.
 
@@ -73,7 +75,7 @@ All food, people, routes, matching and points are fictional. One synthetic direc
 
 No backend, real authentication, database, notifications, live routing or model API. English only in V2; draft Sinhala/Tamil labels remain in V1 and need future integration/review. No claim of offline support, native-app functionality or completed real-person usability testing. The competition permits a responsive browser prototype; a native mobile app is not required. A production service would need secure authentication, server authorization, shared storage and validated food-handling and direct-delivery operations.
 
-Public production deployment verified on 12 December 2026: **https://food-relay-nexus-v2.vercel.app**. Vercel project: food-relay-nexus-v2. This CLI deployment uploads prototype/app-v2 as its source root, so the remote Root Directory is `.`. For a future Git integration from the repository root, use **`prototype/app-v2`** instead. Keep the no-account demo entry available to reviewers. Submission, report/video and real-person testing remain open in the [roadmap](../docs/roadmap.md).
+Historical deployment verified on 12 December 2026 (the user subsequently deleted that Vercel project): **https://food-relay-nexus-v2.vercel.app**. Vercel project: food-relay-nexus-v2. This CLI deployment uploads prototype/app-v2 as its source root, so the remote Root Directory is `.`. For a future Git integration from the repository root, use **`prototype/app-v2`** instead. Keep the no-account demo entry available to reviewers. Submission, report/video and real-person testing remain open in the [roadmap](../docs/roadmap.md).
 
 Original implementation assisted by OpenAI Codex. Design follows the repository’s Food Relay proposal and Round 2 guidance. Third-party packages: Next.js, React, TypeScript, Lucide, ESLint, tsx and Playwright (see lockfile). System fonts only; original code-drawn SVG illustrations; no external images/fonts or real personal data.
 
@@ -86,3 +88,11 @@ This is an intentional departure from the official brief’s leaderboard require
 Deployment status: this 13 December revision is verified locally; the public release has not yet been updated.
 
 13 December local update: any valid email domain is accepted for registration; the “FICTIONAL PROTOTYPE · V2” header label is removed. This update is not yet deployed.
+
+## Submission UI polish · 13 December 2026
+
+Main screens use Create an account, Display name and Password, with concise errors and an ordinary Sign out action. Repeated demo/fictional/browser-only copy, the account disclaimer card, the top reviewer bar and the simulated-date chip are removed. The normal flow keeps food checks, quantities, pickup windows, estimated arrivals, recipient receipt, privacy and cancellation consequences. Distances are approximate and the route illustration is not a live map.
+
+Reviewer tools at /demo centralizes sample role switching, Reset activity, Load cancellation case and a Prototype information disclosure. Account/activity storage is browser-local, account security is not production authentication, matching uses rules with illustrative estimates, and no real donation/messaging service is connected. Impact counts are sample scenario results. Keep these limits in the report/video; removing repetitive screen copy does not change the implementation or establish real-world outcomes.
+
+Human usability testing, fluent translations/accessibility work, report/video and portal submission remain open in the [roadmap](../docs/roadmap.md). This UI polish is not yet pushed or verified on hosting.

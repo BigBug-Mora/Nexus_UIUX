@@ -41,3 +41,6 @@ See [verification](verification.md). Product decision is a user-approved simplif
 - [ ] Real-person scenarios completed separately under Phase 07.
 
 - [ ] Deploy and anonymously verify the latest revision (team removal, unrestricted email domains and header-label removal); the earlier deployment evidence is not proof of this update.
+
+- [x] Apply submission wording cleanup, footer Reviewer tools, collapsible no-registration access and concise account/task copy.
+- [ ] Verify the latest polished revision on the newly imported Vercel project before submission.

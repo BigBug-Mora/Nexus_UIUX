@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 async function role(page: Page, name: string) {
-  await page.getByRole("link", { name: "Demo controls", exact: true }).click();
+  await page.getByRole("link", { name: "Reviewer tools", exact: true }).click();
   await page.getByRole("button", { name: new RegExp("^" + name) }).click();
 }
 async function state(page: Page) {
@@ -19,13 +19,14 @@ function metric(page: Page, label: string) {
 }
 
 async function checkImpactLayout(page: Page, roleName: string) {
-  const directory = resolve("../docs/account-ui-revision");
+  const directory = resolve("../docs/submission-ui");
   mkdirSync(directory, { recursive: true });
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await expect(page.getByText("FICTIONAL PROTOTYPE · V2", { exact: true })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Community teams" })).toHaveCount(0);
     await expect(page.getByRole("checkbox")).toHaveCount(0);
+    await expect(page.locator("#content")).not.toContainText(/fictional|simulated|browser-only|no real|prototype/i);
     await expect(page.getByRole("heading", { name: "A little recognition" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: resolve(directory, roleName + "-impact-" + width + ".png"), fullPage: true });
@@ -60,6 +61,7 @@ test("full audited evening: 12 offered, 4 delivered, feedback and all recognitio
 
   await test.step("Donor publishes 12 sealed labelled packs", async () => {
     await page.goto("/");
+    await page.getByText("Explore without signing up", { exact: true }).click();
     await page.getByRole("button", { name: /^Donor/ }).click();
     await page
       .getByRole("link", { name: "Share surplus", exact: true })
@@ -248,7 +250,7 @@ test("full audited evening: 12 offered, 4 delivered, feedback and all recognitio
     ),
   ).toHaveLength(1);
   expect(errors).toEqual([]);
-  const directory = resolve("../docs/account-ui-revision");
+  const directory = resolve("../docs/submission-ui");
   mkdirSync(directory, { recursive: true });
   writeFileSync(
     resolve(directory, "normal-result.json"),

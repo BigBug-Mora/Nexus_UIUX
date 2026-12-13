@@ -53,7 +53,7 @@ export const seed = (): State => ({
   events: [
     {
       time: "17:30",
-      text: "Direct handoff evening opened · fictional scenario",
+      text: "Evening activity started",
     },
   ],
 });
@@ -188,7 +188,7 @@ export function reduce(s: State, a: Action): State {
     a.cutoff <= 1140
   ) {
     next = { ...s, vehicle: a.vehicle, late: a.late, cutoff: a.cutoff };
-    text = "Fictional matching inputs updated";
+    text = "Delivery preferences updated";
   }
   if (
     a.type === "respond" &&
@@ -287,7 +287,7 @@ export function reduce(s: State, a: Action): State {
     text =
       "Handoff stopped: " +
       a.reason.trim() +
-      ". No receipt or success credit; follow-up is unresolved in this demo";
+      ". No receipt recorded";
     stamp =
       s.status === "arrived"
         ? time(matches(s)[0].arrival)

@@ -4,6 +4,10 @@ This is the main implementation plan. Follow the [Round 2 instructions](../../ro
 
 Current app: [prototype/app-v2](../app-v2/README.md). It has welcome/demo registration/sign-in, three role dashboards and focused task routes. Preserve [V1](../app/README.md) as the centre-based historical reference. This second version was explicitly requested by the user; do not create separate app copies for each phase.
 
+## Current submission wording
+
+Use product-focused account and delivery copy. Repeated prototype disclosures belong in Reviewer tools (/demo) and submission documentation. Remove the top reviewer bar; use footer access. Keep no-registration exploration, reset/role switching, food checks, quantities and recipient-confirmed receipt. The [approved copy decision](../../round%202/direct-handoff-decision.md) supersedes earlier header/disclosure placement. Latest local polish is not yet pushed or verified on hosting. The user deleted the old Vercel project and began a new Git import; earlier deployment records are historical.
+
 ## Current decision and fixed story
 
 Exactly **Donor → Volunteer → Recipient**. The recipient accepts the actual suggested quantity before reservation and volunteer assignment. Donor confirms the pickup check, volunteer confirms collection/arrival, and recipient checks and confirms actual receipt. No receiving partner, centre capacity, distribution queue or automatic allocation.
@@ -14,7 +18,7 @@ Default fictional story: 12 offered, 4 requested, 4 explicitly accepted and rese
 
 Community teams and leaderboards are removed entirely by explicit user request. Keep missions, points, badges and impact. This intentionally departs from the brief’s leaderboard requirement; report it honestly. The removal is local until a new deployment is verified. See [current verification](direct-handoff/verification.md).
 
-The same local revision also accepts any valid email domain for registration/restoration and removes the “FICTIONAL PROTOTYPE · V2” header label while retaining Demo controls.
+The same local revision also accepts any valid email domain for registration/restoration and removes the “FICTIONAL PROTOTYPE · V2” header label with Reviewer tools in the footer.
 
 ## Status and evidence
 
@@ -101,10 +105,11 @@ Make the direct flow clear, private and usable on phones. [Detailed checklist](p
 - [ ] Integrate English/Sinhala/Tamil critical labels and messages in V2 and obtain fluent review.
 - [ ] Complete keyboard, screen-reader, contrast, error and enlarged-text checks.
 - [x] Verify responsive layouts across the current role/task pages at 320/390/768/1440px.
-- [x] Keep lightweight illustrative routes with text equivalents and visible simulated timestamps.
+- [x] Keep lightweight illustrative routes with text equivalents and relevant update times and estimated arrival labels.
 - [x] Allow a trusted person to assist through the same recipient request form; no fourth account.
 - [x] Keep the exact fictional public point private to the recipient and assigned volunteer; no home addresses.
 - [x] Make partial suggestions, explicit acceptance, safe decline, unsuccessful delivery and help understandable.
+- [x] Apply the user-approved submission copy cleanup; centralize reviewer information and controls, retain safety/status guidance, and remove the top reviewer bar.
 - [ ] Record actual low-end-device and slow-network checks without claiming offline support.
 
 ### Phase 07: Real testing and iteration
@@ -143,4 +148,4 @@ Reports/videos must describe the current direct-delivery design, not the old par
 
 ## Latest local revision · 13 December 2026
 
-- [ ] Deploy and anonymously verify the latest revision: community teams removed, any valid email domain accepted, and prototype header label removed. The earlier verified deployment predates this revision.
+- [ ] Deploy and anonymously verify the latest revision: community teams removed, any valid email domain accepted, and product wording polished with footer reviewer access. The earlier verified deployment predates this revision.

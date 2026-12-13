@@ -42,38 +42,29 @@ export function Impact({ role }: { role: Role }) {
         <Metric value={s.received} label="Packs received" icon={Check} />
         <Metric value={n.handoffs} label="Confirmed handoffs" icon={Users} />
       </div>
-      <p className="fine-print">
-        These are fictional scenario counts, not real-world impact. Offered
-        packs and recipient-confirmed packs are deliberately separate. No meal
-        or carbon conversions.
-      </p>
-      {role !== "recipient" && (
-        <>
-          <section className="card">
-            <div className="card-heading">
-              <h2>A little recognition</h2>
-              <ShieldCheck size={21} />
-            </div>
-            <div className={n.handoffs ? "badge earned" : "badge"}>
-              <span>
-                <Wheat size={35} />
-              </span>
-              <div>
-                <h3>Care in motion{n.handoffs ? " · earned" : ""}</h3>
-                <p>
-                  One positive recipient-confirmed receipt earns this badge and
-                  20 care points, once per run.
-                </p>
-              </div>
-              {!!n.handoffs && <Check size={21} />}
-            </div>
-            <p className="fine-print">
-              Cancelling, rejecting or stopping for safety never creates false
-              credit and never earns a penalty.
-            </p>
-          </section>
 
-        </>
+      {role !== "recipient" && (
+        <section className="card">
+          <div className="card-heading">
+            <h2>A little recognition</h2>
+            <ShieldCheck size={21} />
+          </div>
+          <div className={n.handoffs ? "badge earned" : "badge"}>
+            <span>
+              <Wheat size={35} />
+            </span>
+            <div>
+              <h3>Care in motion{n.handoffs ? " · earned" : ""}</h3>
+              <p>
+                Complete a confirmed handoff to earn this badge and 20 points.
+              </p>
+            </div>
+            {!!n.handoffs && <Check size={21} />}
+          </div>
+          <p className="fine-print">
+            Safe refusals never reduce your points.
+          </p>
+        </section>
       )}
       {role === "recipient" && (
         <section className="support-card">
@@ -81,8 +72,8 @@ export function Impact({ role }: { role: Role }) {
           <div>
             <h3>Everyone belongs at the table.</h3>
             <p>
-              There are no recipient rankings, hardship scores or rewards for
-              taking more food. Your choice and privacy come first.
+              Choose the food and quantity that work for you. Your choice and
+              privacy come first.
             </p>
           </div>
         </section>
@@ -95,12 +86,16 @@ export function Activity() {
   return (
     <section className="card narrow-content">
       <h2>The evening, as it happened</h2>
-      <p className="muted">Fictional actions and fixed simulated timestamps.</p>
       <ol className="activity-list">
         {[...s.events].reverse().map((event, i) => (
           <li key={i}>
             <time>{event.time}</time>
-            <p>{event.text}</p>
+            <p>
+              {event.text
+                .replace(" · fictional scenario", "")
+                .replace("Fictional matching inputs updated", "Delivery preferences updated")
+                .replace(". No receipt or success credit; follow-up is unresolved in this demo", ". No receipt recorded")}
+            </p>
           </li>
         ))}
       </ol>

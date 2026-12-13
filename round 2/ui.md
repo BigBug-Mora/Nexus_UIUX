@@ -100,7 +100,7 @@ Design phone-first around 360-430px, check down to 320px, and adapt comfortably 
 
 Use semantic controls, visible focus, clear errors, accessible dialog behavior and reduced-motion support. Verify contrast for every actual text/control pairing. Use dark text on lime/peach; pale lime on cream is decorative, not readable text. Subtle panel lines do not replace sufficient control boundaries. Focus on dark surfaces needs a lighter treatment than the light-surface focus token.
 
-Prefer a light local SVG route illustration with equivalent text directions to a heavy live map. Label distances/ETAs as simulated. Decorative bread/spark/ticket art should not interrupt screen-reader reading. Keep the demo role/scenario toolbar visibly separate from the product navigation.
+Prefer a light local SVG route illustration with equivalent text directions to a heavy live map. Label distances as approximate and arrival times as estimates. Centralize the explanation of sample routes on Reviewer tools and in submission documentation. Decorative bread/spark/ticket art should not interrupt screen-reader reading. Keep role switching and reset on Reviewer tools, accessible from a quiet footer link.
 
 ## 6. Content and dignity
 
@@ -125,4 +125,14 @@ Track implementation completion in the roadmap and relevant future `phase.md`; t
 
 By user request, registration accepts any valid email address; it is no longer restricted to `@foodrelay.demo`. Registration and saved-account restoration use the same validation, so accounts with other domains survive refresh and can sign in again. Existing sample accounts remain available. Email is normalized for case-insensitive sign-in and duplicate checks. Accounts remain local to this browser; no verification email or production authentication was added.
 
-Remove the “FICTIONAL PROTOTYPE · V2” label and its status dot from the shared role-page header. Keep the Demo controls link right-aligned. Other scenario disclosures stay in their existing locations. This revision is local until deployed and anonymously verified.
+Remove the “FICTIONAL PROTOTYPE · V2” label and its status dot from the shared role-page header. The later submission-polish decision below supersedes this placement: remove the top bar and move Reviewer tools to the footer, with limitations centralized there. This revision is local until deployed and anonymously verified.
+
+## Submission UI wording · 13 December 2026
+
+Approved by the user after reviewing the copy inventory. Use natural account and task labels: Create an account, Display name, Password and concise validation messages. Remove repeated demo/fictional/browser-only explanations from welcome, account, task, activity and impact screens. Remove the entire top reviewer bar, the global simulated-date chip, sample-account fill controls on sign-in and the About this demo account card. Sign out remains on Account. Welcome provides a collapsible Explore without signing up choice; sign-in also links to that route.
+
+Keep the no-registration review flow, with Reviewer tools in the welcome and role-page footers at /demo. Role switching and reset stay there. Prototype information on that page centralizes sample-data, local-account, no-backend, rule-based matching, illustrative route, no-message and English-only limitations. README/report/video must preserve these facts. Natural product wording is not a claim of production authentication, real coordination or measured community impact.
+
+Keep food suitability checks, ingredients, quantity acceptance, pickup/arrival states, actual recipient receipt, cancellation consequences and privacy. Approximate distances, estimated arrivals and update times remain. Incomplete deliveries and unreceived packs remain explicitly unconfirmed; do not imply a recovery or notification service was added. Existing saved activity is displayed without retired demo wording. No scoring or food-state rules change.
+
+This is a UI revision for the submission prototype. Real-person testing, report, video, translations, final hosting verification and portal submission remain separately tracked work. The user deleted the earlier Vercel project and began a Git import; do not assume the old deployment is current or that this local revision is live.
