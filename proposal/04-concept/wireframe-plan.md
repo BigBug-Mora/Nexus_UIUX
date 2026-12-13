@@ -1,3 +1,5 @@
+> Historical Round 1 concept. Team missions and leaderboards here are earlier ideas, not current V2 requirements. The user removed community teams entirely on 13 December 2026; follow the [current decision](../../round%202/direct-handoff-decision.md).
+
 # Round 1 wireframe prompts
 
 Use these prompts to create original pencil or low-fidelity digital sketches with the registered team. Use fictional data. The final PDF should contain actual rough sketches with short captions connecting the interaction to its evidence or assumption.

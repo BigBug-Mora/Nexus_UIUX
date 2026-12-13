@@ -1,0 +1,155 @@
+"use client";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+import { seed, restore, reduce, type State, type Action } from "./model";
+import {
+  demoAccounts,
+  demoPassword,
+  isEmail,
+  passwordDigest,
+  restoreAccounts,
+  type Account,
+  type Role,
+} from "./accounts";
+type Store = {
+  state: State;
+  account: Account | null;
+  ready: boolean;
+  notice: string;
+  act: (a: Action) => void;
+  login: (email: string, password: string) => Promise<Account | null>;
+  register: (
+    name: string,
+    email: string,
+    password: string,
+    role: Role,
+  ) => Promise<string | null>;
+  enterDemo: (role: Role) => void;
+  logout: () => void;
+  reset: (exception?: boolean) => void;
+};
+const Context = createContext<Store | null>(null);
+export function DemoProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState(seed),
+    [account, setAccount] = useState<Account | null>(null),
+    [accounts, setAccounts] = useState<Account[]>([]),
+    [ready, setReady] = useState(false),
+    [notice, setNotice] = useState("");
+  useEffect(() => {
+    queueMicrotask(() => {
+      try {
+        setState(restore(localStorage.getItem("food-relay-v2-direct-state")));
+        const custom = restoreAccounts(
+          localStorage.getItem("food-relay-v2-accounts"),
+        );
+        setAccounts(custom);
+        const email = sessionStorage.getItem("food-relay-v2-session");
+        setAccount(
+          [...demoAccounts, ...custom].find((a) => a.email === email) || null,
+        );
+      } catch {
+        setNotice(
+          "Browser storage is unavailable. Changes will last only while this page stays open.",
+        );
+      }
+      setReady(true);
+    });
+  }, []);
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      localStorage.setItem("food-relay-v2-direct-state", JSON.stringify(state));
+      localStorage.setItem("food-relay-v2-accounts", JSON.stringify(accounts));
+      if (account)
+        sessionStorage.setItem("food-relay-v2-session", account.email);
+      else sessionStorage.removeItem("food-relay-v2-session");
+    } catch {
+      queueMicrotask(() =>
+        setNotice("Changes could not be saved. Keep this page open."),
+      );
+    }
+  }, [state, accounts, account, ready]);
+  async function login(email: string, password: string) {
+    const canonical = email.trim().toLowerCase();
+    const demo = demoAccounts.find((a) => a.email === canonical);
+    if (demo && password === demoPassword) {
+      setAccount(demo);
+      return demo;
+    }
+    const custom = accounts.find((a) => a.email === canonical);
+    if (custom && custom.digest === (await passwordDigest(password))) {
+      setAccount(custom);
+      return custom;
+    }
+    return null;
+  }
+  async function register(
+    name: string,
+    email: string,
+    password: string,
+    role: Role,
+  ) {
+    email = email.trim().toLowerCase();
+    if (!name.trim() || name.trim().length > 50)
+      return "Use a fictional name of 1–50 characters.";
+    if (!isEmail(email)) return "Enter a valid email address.";
+    if (password.length < 8)
+      return "Use a demo password with at least 8 characters.";
+    if ([...demoAccounts, ...accounts].some((a) => a.email === email))
+      return "That demo address already exists. Sign in or choose another.";
+    const next = {
+      name: name.trim(),
+      email,
+      role,
+      digest: await passwordDigest(password),
+    };
+    setAccounts((current) => [...current, next]);
+    setAccount(next);
+    return null;
+  }
+  function enterDemo(role: Role) {
+    setAccount(demoAccounts.find((a) => a.role === role)!);
+  }
+  function reset(exception = false) {
+    let next = seed();
+    if (exception) {
+      next = reduce(next, {
+        type: "offer",
+        quantity: 12,
+        ingredients: next.ingredients,
+        sealed: true,
+      });
+      next = reduce(next, { type: "respond", accept: true });
+      next = reduce(next, { type: "accept" });
+    }
+    setState(next);
+  }
+  return (
+    <Context.Provider
+      value={{
+        state,
+        account,
+        ready,
+        notice,
+        act: (a) => setState((s) => reduce(s, a)),
+        login,
+        register,
+        enterDemo,
+        logout: () => setAccount(null),
+        reset,
+      }}
+    >
+      {children}
+    </Context.Provider>
+  );
+}
+export function useDemo() {
+  const context = useContext(Context);
+  if (!context) throw new Error("DemoProvider required");
+  return context;
+}

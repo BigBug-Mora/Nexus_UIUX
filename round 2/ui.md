@@ -1,0 +1,128 @@
+# Food Relay: Round 2 UI design guidance
+
+Use this with the [main roadmap](../prototype/docs/roadmap.md), [Round 2 instructions](agent.md) and [detailed build guide](step-by-step-guide.md). Preserve the proposal's recognizable visual direction while improving usability. This is a working product design system, not the competition organiser's branding.
+
+## Impact scope · 13 December 2026
+
+By explicit user request, remove community teams and leaderboards entirely from V2. Impact pages show the mission, care points, earned badge and confirmed food/handoff totals; recipients keep their unranked shared-impact view. Remove the team card and opt-in checkbox without leaving an empty placeholder or adding a replacement ranking. See the [approved decision](direct-handoff-decision.md) for the intentional departure from the brief’s leaderboard requirement.
+
+## Current three-role V2 flow
+
+The [approved direct-handoff decision](direct-handoff-decision.md) removes the receiving-partner concept entirely. Use Donor, Volunteer and Recipient account choices. Rename Community member to Recipient; replace centre collection with a private Delivery page. Keep welcome/demo registration/sign-in and focused task pages, with labelled mobile bottom navigation and desktop sidebar. Dashboards show the next role action; reviewer switching/reset stays in a separate demo page.
+
+Donor offers show offered/reserved/outside-this-run quantities and a pickup-handover check. Volunteer details show only the agreed load, donor pickup and recipient handoff windows; exact public-point directions appear after assignment. Recipient pages show request → suggested amount for explicit acceptance → reservation waiting for volunteer → transit/arrival → actual receipt confirmation. No queue, centre capacity, partner confirmation or automatic 3-pack allocation.
+
+Retain the palette, source-inspired cards and system typography below. Historical proposal images are visual references, not a requirement to retain their distribution-centre workflow. V2 is English-only pending the language pass.
+
+## 1. Visual references reviewed
+
+The following proposal images were visually inspected, together with the styles in [offer.html](../proposal/assets/wireframes/screens/offer.html). Exact hex values below come from the HTML/CSS, rather than estimates from screenshots.
+
+| Image | Design evidence |
+| --- | --- |
+| [Donor offer](../proposal/assets/wireframes/images/01-donor-offer-surplus.png) | Cream canvas, dark olive header, lime full-width buttons, sage fields, bread-mark identity and a quantity ticket. |
+| [Suggested pickup](../proposal/assets/wireframes/images/03-volunteer-suggested-pickup.png) | Muted illustrative map, teal summary card, cream sheet, clear stops/times and expandable explanations. |
+| [Household collection](../proposal/assets/wireframes/images/08-household-collection-update.png) | Teal quantity summary, private partial-suggestion message, timestamp and quiet support action. |
+| [Progress and impact](../proposal/assets/wireframes/images/10-volunteer-progress-and-impact.png) | Olive mission card, lime ticket, soft progress panel, segmented tabs and restrained recognition. |
+| [Proposal handoff composite](../proposal/assets/wireframes/images/section-6-pickup-and-handoff.png) | Consistency across donor/partner/volunteer; peach ticket for receipt and olive/teal variations. |
+
+Other HTML files explore [olive](../proposal/assets/wireframes/food-relay-olive.html), [plum](../proposal/assets/wireframes/food-relay-plum.html) and [slate](../proposal/assets/wireframes/food-relay-slate.html) variants. The inspected proposal images are the default Round 2 reference; do not blend all variants into the app or replace the palette without a stated design reason.
+
+## 2. Palette extracted from the screen source
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| `paper` | `#FDF9F3` | Main warm cream background and bottom navigation. |
+| `ink` | `#282F24` | Primary text, dark header and default summary card. |
+| `lime` | `#DCE992` | Main action fill, quantity tickets, header icon accents. Pair with dark text. |
+| `teal` | `#174D45` | Receiving, route and recipient summary panels; use cream/light text. |
+| `sage` | `#E6ECDE` | Filled inputs and selected navigation backgrounds. |
+| `panel` | `#F0F1E5` | Quiet information cards and expandable details. |
+| `line` | `#DEDED1` | Subtle dividers and panel outlines; not a sufficient input boundary by itself. |
+| `muted-text` | `#53604F` | Secondary descriptions and timestamp text on light surfaces. |
+| `field-border` | `#64745E` | Existing outline-field option; useful when stronger input definition is needed. |
+| `peach` | `#FFBB8C` | Receipt ticket, occasional notification/celebration accent. |
+| `olive-panel` | `#3E4032` | Alternate handoff/operational summary panel. |
+| `issue-panel` | `#57362B` | Existing exception banner background, always with an explicit status label. |
+| `route-end` | `#995634` | Existing drop-off marker and warm route accent. |
+| `focus` | `#276656` | Existing input focus-outline color on light surfaces. |
+| `preview-backdrop` | `#DEDED3` | Old screenshot surroundings; optional desktop page surround, not a mandatory app surface. |
+
+Some older base styles use `#263226` and `#D6EB91`; the later source overrides use `#282F24` and `#DCE992`. Use the latter consistently for new shared tokens. Map imagery has its own muted sage/blue tones; do not use those as unexplained status colors.
+
+Suggested shared CSS foundation:
+
+```css
+:root {
+  --color-paper: #fdf9f3;
+  --color-ink: #282f24;
+  --color-lime: #dce992;
+  --color-teal: #174d45;
+  --color-sage: #e6ecde;
+  --color-panel: #f0f1e5;
+  --color-line: #deded1;
+  --color-muted: #53604f;
+  --color-peach: #ffbb8c;
+  --color-focus: #276656;
+}
+```
+
+## 3. Typography and spacing
+
+Observed: bold, compact sans-serif headings, small uppercase role labels, readable body text and prominent numbers. The inspected screen source selects **Trebuchet MS**, with Arial/sans-serif fallbacks; exploratory serif variants are not the primary image reference.
+
+Proposed Round 2 defaults, to verify during implementation:
+
+- Use `"Trebuchet MS", Arial, sans-serif` for the Latin interface, plus appropriate Sinhala/Tamil fonts or system fallbacks with reliable glyph coverage. Verify real devices; do not assume a Windows font exists everywhere.
+- Body 16px with about 1.5 line height; labels 14-16px; headings 28-32px on phones, wrapping naturally; key quantities 32-44px. Use tabular numerals for quantities and times.
+- Keep tight heading tracking only where the script supports it; do not force Latin letter spacing or uppercase styling onto Sinhala/Tamil.
+- Use a 4/8px spacing rhythm, 16-20px phone gutters and about 16-24px between sections.
+- Proposed radii: 12px controls, 16px panels, 20-24px feature cards/sheets. Shadows should be subtle and optional.
+
+These sizes are implementation recommendations, not extracted competition rules.
+
+## 4. Layout and component direction
+
+- **App shell:** compact dark olive header, Food Relay name/bread mark, optional notification action, readable content and bottom navigation. Add visible navigation labels alongside icons for clarity.
+- **Summary card:** olive or teal background, short title, prominent clipped-corner quantity ticket and optional small spark detail. Use peach sparingly for handoff/receipt emphasis. Essential numbers must remain accessible text, never image-only content.
+- **Primary button:** full-width pale lime fill and dark label, 48-52px minimum height as a working target. Reserve prominence for the next useful action. Secondary actions can be outlined or underlined.
+- **Inputs:** visible labels, sage fill, adequate boundary contrast, explicit units, useful errors and preserved values. Keep help text near the field it explains.
+- **Run detail:** both stops, pickup window, recipient handoff cutoff, ETA/buffer and load before acceptance. Put the matching explanation and text directions near the action.
+- **Status/timeline:** explicit words and timestamps; distinguish awaiting stock, assigned, in transit, recipient accepted, reserved, in transit and received. Pair status colors with text/icons.
+- **Recipient card:** confirmed quantity versus requested quantity, ingredients, agreed handoff window, last update and private help/decline. Never imply a pending request guarantees food.
+- **Impact:** quiet mission/progress cards and optional celebratory ticket after confirmation. Separate offered, reserved, picked-up and actual received quantities; avoid unsupported meal or carbon conversions.
+
+## 5. Responsive behavior and access
+
+The old HTML uses a fixed 390x844 phone canvas, scaling and clipped overflow for previews. **Do not copy those preview constraints into the Next.js app.** Use responsive normal-flow layouts, vertical scrolling and content that survives text enlargement.
+
+Design phone-first around 360-430px, check down to 320px, and adapt comfortably to tablet/desktop. Desktop can use a centered content column or a two-column detail layout. Keep bottom navigation from covering content, support safe-area padding and allow long translations to wrap.
+
+Use semantic controls, visible focus, clear errors, accessible dialog behavior and reduced-motion support. Verify contrast for every actual text/control pairing. Use dark text on lime/peach; pale lime on cream is decorative, not readable text. Subtle panel lines do not replace sufficient control boundaries. Focus on dark surfaces needs a lighter treatment than the light-surface focus token.
+
+Prefer a light local SVG route illustration with equivalent text directions to a heavy live map. Label distances/ETAs as simulated. Decorative bread/spark/ticket art should not interrupt screen-reader reading. Keep the demo role/scenario toolbar visibly separate from the product navigation.
+
+## 6. Content and dignity
+
+Use direct action/status wording such as “Accept pickup,” “Awaiting confirmed stock,” “3 of 4 packs confirmed,” and “Pickup closed: no volunteer can arrive before 18:20.” Explain the next action and consequences. Confirm before destructive demo actions where accidental activation would lose work.
+
+No public recipient names, hardship rankings, guilt messaging or pressure to take unsafe runs. Do not use lime/celebration styling for an unresolved safety concern. Declining, cancelling or stopping for safety must remain available without score penalties. Fictional-data and matching-simulation labels should be visible and unobtrusive.
+
+## 7. UI acceptance checklist for future phases
+
+- [ ] Shared components use the agreed cream/olive/lime/teal tokens consistently.
+- [ ] Core screen layouts retain the proposal's identity without fixed-canvas clipping.
+- [ ] Every role sees a clear current status, meaningful quantity and next action.
+- [ ] Focus, keyboard, labels, contrast, touch targets and text enlargement are checked.
+- [ ] Sinhala/Tamil text, wrapping and critical-message review are checked and limitations recorded.
+- [ ] Map information has a text equivalent and remains lightweight.
+- [ ] Partial suggestions, cancellation and rejection use clear respectful copy.
+- [ ] Decorations and celebrations never obscure safety information or misstate impact.
+
+Track implementation completion in the roadmap and relevant future `phase.md`; this checklist is a design acceptance reference, not a claim that the UI is already built.
+
+## Registration and header update · 13 December 2026
+
+By user request, registration accepts any valid email address; it is no longer restricted to `@foodrelay.demo`. Registration and saved-account restoration use the same validation, so accounts with other domains survive refresh and can sign in again. Existing sample accounts remain available. Email is normalized for case-insensitive sign-in and duplicate checks. Accounts remain local to this browser; no verification email or production authentication was added.
+
+Remove the “FICTIONAL PROTOTYPE · V2” label and its status dot from the shared role-page header. Keep the Demo controls link right-aligned. Other scenario disclosures stay in their existing locations. This revision is local until deployed and anonymously verified.

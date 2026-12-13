@@ -1,3 +1,5 @@
+> Historical Round 1 concept. Team missions and leaderboards here are earlier ideas, not current V2 requirements. The user removed community teams entirely on 13 December 2026; follow the [current decision](../../round%202/direct-handoff-decision.md).
+
 # AI and gamification
 
 ## Matching and what people see

@@ -1,3 +1,5 @@
+> Historical Round 1 working pack, preserved as source material. Its team/leaderboard concepts are superseded for active V2 by the [current product decision](../round%202/direct-handoff-decision.md). Use the [current roadmap](../prototype/docs/roadmap.md) for implementation.
+
 # NEXUS 2026 UI/UX · Round 1 working pack
 
 Start with the [brief analysis](01-brief/round-1-requirements.md). The proposed direction is an evening handoff between food businesses, volunteers and a community food partner in one Colombo catchment. The [local evidence](02-research/sri-lanka-evidence.md) explains why this is worth investigating. The geography, lead user and solution are working choices for the team to test.

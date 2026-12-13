@@ -1,3 +1,5 @@
+> Historical scaffold retained for reference. Active Round 2 work is in [prototype/app-v2](../prototype/app-v2/README.md), governed by the [current roadmap](../prototype/docs/roadmap.md).
+
 # Future project folders
 
 This scaffold keeps the next round ready for design work. The [Round 1 working pack](../proposal/README.md) lives separately at the repository root.
