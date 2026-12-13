@@ -11,6 +11,7 @@
 - [x] Donor publishing and per-listing available/reserved/collected/received quantities.
 - [x] Volunteer fit explanation, private directions after assignment, current stop, pickup and arrival actions.
 - [x] Volunteer map UI with pickup/handoff markers, illustrative route, estimated trip time and stop summary; approximate areas before acceptance and private stop details afterward. One active delivery remains enforced. Lint and production build (including TypeScript) passed; browser visual/responsive review remains open because local preview connections timed out.
+- [x] Recipient volunteer-marker map from assignment through arrival, plus donor approach-to-pickup map until collection. Marker positions follow delivery stages and are explicitly illustrative; donor maps omit recipient destinations. Browser visual/responsive review remains open because the local preview still times out.
 - [x] Donor handover check and recipient-controlled actual receipt, including partial/failed delivery and duplicate-action guards.
 - [x] Browser-local accounts/session/state, any-valid-email registration, refresh/reset and no-registration reviewer access.
 - [x] Missions, points, badges and impact based on actual recipient receipt. Teams/leaderboards removed by user decision.

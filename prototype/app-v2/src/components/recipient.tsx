@@ -6,7 +6,8 @@ import { ArrowRight, Check, Clock, MapPin } from "lucide-react";
 import { useDemo } from "@/demo/provider";
 import { activeDelivery, currentListing, deliveryFit, handoffPoint, handoffPoints, matches, time, totals, type Listing, type PointId } from "@/demo/model";
 import { DeliveryList } from "./delivery-list";
-import { ButtonLink, Empty, Progress, RouteArt, Tag } from "./ui";
+import { ButtonLink, Empty, Progress, Tag } from "./ui";
+import { VolunteerTrackingMap } from "./volunteer-tracking-map";
 export function ActiveDeliveryCard() {
     const { state: s } = useDemo();
     const active = s.deliveries.filter(d => activeDelivery({ ...s, ...d }));
@@ -113,7 +114,7 @@ export function DeliveryDetails() {
         {s.status === "received" && <p>Receipt confirmed. {s.picked > s.received ? `${s.picked - s.received} collected pack(s) remain unconfirmed.` : "Thank you for completing the handoff."}</p>}
         <small>Last update {s.events.at(-1)?.time}</small>
       </section>
-      {["transit", "arrived"].includes(s.status) && <RouteArt />}
+      <VolunteerTrackingMap state={s} audience="recipient" />
       {s.status === "arrived" && <section className="card"><h2>Check your food before confirming</h2><p>Check the labels, packaging and actual quantity. Accept only food that works for you.</p>
         <label>Quantity actually received · packs<input type="number" min="1" max={s.picked} value={quantity} onChange={e => setQuantity(Number(e.target.value))}/></label>
         <label className="checkbox-label"><input type="checkbox" checked={checked} onChange={e => setChecked(e.target.checked)}/>I received and checked this quantity; it is suitable to accept.</label>

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Plus } from "lucide-react";
 import { DeliveryList } from "./delivery-list";
+import { VolunteerTrackingMap } from "./volunteer-tracking-map";
 import { useDemo } from "@/demo/provider";
 import { activeDelivery, currentListing, matches, seed, time, totals, validListing, type Listing } from "@/demo/model";
 import { ButtonLink, Progress, Status, Tag } from "./ui";
@@ -48,6 +49,7 @@ function OffersDetails() {
     const selected = currentListing(s), fit = matches(s)[0];
     return <div className="browse-content">
     <div className="section-toolbar"><p>{s.listings.length} food offers · quantity updates follow each handoff.</p><ButtonLink href="/donor/new">Share food <Plus size={17}/></ButtonLink></div>
+    <VolunteerTrackingMap state={s} audience="donor" />
     {selected && <section className="card pickup-panel"><div className="card-heading"><h2>{s.status === "assigned" ? "Pickup needs your check" : "Current handoff"}</h2><Status state={s}/></div><h3>{selected.name} · {s.request.quantity} packs</h3>
       {s.status === "reserved" && <p>Food reserved. Finding a volunteer; delivery is not confirmed yet.</p>}
       {s.status === "assigned" && <><p>Nimali · {fit.vehicle}. Estimated pickup {time(fit.pickup)} at {selected.pickupPoint}.</p><label className="checkbox-label"><input type="checkbox" checked={checked} onChange={e => setChecked(e.target.checked)}/>I checked the packaging, labels and agreed {s.request.confirmed}-pack quantity with the volunteer.</label><button className="button primary" disabled={!checked} onClick={() => act({ type: "handover" })}>Confirm pickup handover <Check size={18}/></button></>}

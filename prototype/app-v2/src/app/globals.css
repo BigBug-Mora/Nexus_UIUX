@@ -2365,6 +2365,12 @@ details label {
 .map-stop-time small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; font-weight: 400; }
 .map-stop-connector { display: flex; width: 26px; justify-content: center; color: var(--muted); margin: 6px 0; }
 .map-trip-note { border-top: 1px solid var(--line); margin: 18px 0 0; padding-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.tracking-map { width: 100%; max-width: 760px; }
+.tracking-vehicle { margin: -8px 0 20px; color: var(--muted); font-size: 13px; }
+.tracking-destination { display: flex; align-items: flex-start; gap: 12px; }
+.tracking-destination > svg { flex-shrink: 0; color: var(--teal); }
+.tracking-destination strong { font-size: 15px; overflow-wrap: anywhere; }
+.tracking-destination p { margin: 4px 0 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
 @media (max-width: 480px) {
   .map-heading { top: 12px; left: 12px; right: 12px; gap: 6px; }
   .map-kicker, .map-estimate { padding: 7px 8px; font-size: 10px; }
