@@ -1,9 +1,5 @@
 .git/
 .next/
 node_modules/
-test-results/
-playwright-report/
-tests/
-playwright.config.ts
 *.tsbuildinfo
 AGENTS.md

@@ -1,8 +1,8 @@
 # Food Relay: browse-first experience
 
-Date: 13 December 2026, Asia/Colombo. Status: implemented locally; engineering checks passed (13 model/account tests, seven Edge cases, lint/types/build); real-person validation and current hosting verification remain open.
+Date: 13 December 2026, Asia/Colombo. Status: implemented frontend; current hosting and real-person validation remain open. Automated suites have been removed by user request.
 
-[Round 2 instructions](agent.md) · [Direct-handoff rules](direct-handoff-decision.md) · [UI guidance](ui.md) · [Build guide](step-by-step-guide.md) · [Roadmap](../prototype/docs/roadmap.md) · [Implementation checklist](../prototype/docs/browse-first/phase.md)
+[Round 2 instructions](agent.md) · [UI guide](ui.md) · [Roadmap](../prototype/docs/roadmap.md) · [App README](../prototype/app-v2/README.md)
 
 ## Decision and precedence
 
@@ -10,7 +10,7 @@ Recipients browse available food as **text-only cards**, open a listing, choose 
 
 This supersedes the generic request-first / suggested-quantity acceptance journey in active design guidance. The original proposal, V1 and centre-based documents are historical references, not constraints on this redesign. Retain exactly Donor, Volunteer and Recipient, direct handoff, privacy, finite quantities, food checks and recipient-confirmed impact. Missions, points, badges and impact remain; teams and leaderboards remain removed.
 
-V2 now implements three distinct seed listings plus donor-published offers, text-only browsing/filters, details/review, listing-specific reservation and the revised role workspaces. One reservation/delivery is supported per reset. Earlier request-first engineering/hosting evidence is historical; current checks are recorded in [browse-first verification](../prototype/docs/browse-first/verification.md). Translations, real-person validation and current hosting verification are not claimed.
+V2 now implements three distinct seed listings plus donor-published offers, text-only browsing/filters, details/review, listing-specific reservation and the revised role workspaces. One reservation/delivery is supported per reset. Earlier development evidence is available in Git history; current progress is recorded in the roadmap. Translations, real-person validation and current hosting verification are not claimed.
 
 ## Recipient: browse, choose, reserve and receive
 
@@ -65,6 +65,6 @@ No public recipient names, home addresses, hardship ranking or recipient ratings
 
 ## Validation and submission
 
-Implement and engineer-check before usability sessions. Test with 3–5 real people per normal/cancellation scenario (same people may do both). Observe unaided food choice, ingredient comprehension, exact reservation, reservation versus delivery confirmation, handover, actual receipt and cancellation. Use the [session sheet](../prototype/docs/phases/phase-07-testing/test-session-sheet.md) and [scope KPIs](../prototype/docs/scope-and-validation.md); baselines are unmeasured.
+Review the working frontend before usability sessions. Do not add/run automated test suites unless the user asks. Test with 3–5 real people per normal/cancellation scenario (same people may do both). Observe unaided food choice, ingredient comprehension, exact reservation, reservation versus delivery confirmation, handover, actual receipt and cancellation. Use the [session sheet](../prototype/docs/phases/phase-07-testing/test-session-sheet.md) and [roadmap KPIs](../prototype/docs/roadmap.md#validation-kpis); baselines are unmeasured.
 
 Update README walkthrough/routes, report, video and deployed evidence to what is actually implemented. Official requirements remain unchanged, including the separately disclosed leaderboard omission. This design is a hypothesis to validate, not a claimed usability result.

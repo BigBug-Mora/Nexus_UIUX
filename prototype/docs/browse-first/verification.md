@@ -1,5 +1,7 @@
 # Browse-first implementation verification
 
+**Test removal · 13 December 2026:** the user requested deleting active V2 automated test files, scripts and Playwright configuration. Prior results below are historical records. Future frontend verification uses browser interaction/visual review, responsive layouts and build checks; do not add or run test suites unless requested. Real-person usability work remains open.
+
 Date: 13 December 2026, Asia/Colombo. Active app: prototype/app-v2. Local engineering evidence only; current hosting and human usability are not verified.
 
 [Roadmap](../roadmap.md) · [Revision checklist](phase.md) · [Experience specification](../../../round%202/browse-first-experience.md) · [App access and walkthrough](../../app-v2/README.md)

@@ -1,8 +1,10 @@
 # Current scope and validation: direct handoff
 
+Current working guidance is consolidated in the [roadmap](roadmap.md). Earlier development observations below are historical; removed artifacts remain accessible through Git history. Automated suites are no longer part of this frontend.
+
 [Roadmap](roadmap.md) · [Approved decision](../../round%202/direct-handoff-decision.md) · [V2 README](../app-v2/README.md)
 
-Date: 12 December 2026, Asia/Colombo. User-approved architecture: Donor, Volunteer and Recipient only. Implementation owner: Codex; team owners and tester recruitment remain to assign. The [old scope](scope-and-validation-centre-history.md) is historical.
+Date: 12 December 2026, Asia/Colombo. User-approved architecture: Donor, Volunteer and Recipient only. Implementation owner: Codex; team owners and tester recruitment remain to assign. The [old scope (Git history)](https://github.com/BigBug-Mora/Nexus_UIUX/blob/5afb2b8/prototype/docs/scope-and-validation-centre-history.md) is historical.
 
 ## Impact scope · 13 December 2026
 
@@ -22,7 +24,7 @@ One listing per reservation/delivery, with distinct synthetic choices and consis
 
 Target navigation: Recipient Browse / My deliveries / Account; Donor Offers / Impact / Account with Share food prominent; Volunteer Deliveries / Impact / Account. The [revision checklist](browse-first/phase.md) tracks implementation, persistence, engineering, usability and release. The [V2 README](../app-v2/README.md) documents actual routes and the browse-first walkthrough for the implemented revision.
 
-Keep prototype/app-v2 active and preserve V1. Retain three-role no-registration entry, any-valid-email local accounts, session/reset and footer Reviewer tools. No production backend/authentication, device/tab sync, messaging, live routing/model API or offline claim. English-only remains a limitation until integration/fluent review. Earlier checks validate the earlier flow, not the catalogue.
+Keep prototype/app-v2 active. V1 was removed by user request; earlier versions remain in Git history. Retain three-role no-registration entry, any-valid-email local accounts, session/reset and footer Reviewer tools. No production backend/authentication, device/tab sync, messaging, live routing/model API or offline claim. English-only remains a limitation until integration/fluent review. Earlier checks validate the earlier flow, not the catalogue.
 
 ## Three pre-test KPIs
 

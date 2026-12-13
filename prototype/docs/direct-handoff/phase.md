@@ -1,5 +1,7 @@
 # Three-role direct-handoff revision
 
+Current working guidance is consolidated in the [roadmap](../roadmap.md). Earlier development observations below are historical; removed artifacts remain accessible through Git history. Automated suites are no longer part of this frontend.
+
 ## New browse-first revision boundary
 
 The [browse-first checklist](../browse-first/phase.md) now tracks the agreed text-only catalogue, selection/reservation and role refinements. No food images. The new revision is now implemented and locally verified in its own checklist; existing tasks below preserve earlier direct-handoff history. Follow the [current experience](../../../round%202/browse-first-experience.md) for new work.

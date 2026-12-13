@@ -1,5 +1,7 @@
 # Phase 02: App foundation and UI
 
+Current working guidance is consolidated in the [roadmap](../../roadmap.md). Earlier development observations below are historical; removed artifacts remain accessible through Git history. Automated suites are no longer part of this frontend.
+
 ## Browse-first revision boundary · 13 December 2026
 
 Follow the [current experience](../../../../round%202/browse-first-experience.md) and [revision checklist](../../browse-first/phase.md) for the next implementation. Recipients browse text-only food cards with no images, choose food/quantity/public point/window, reserve once and then track volunteer delivery. The original proposal and generic request/suggestion journey do not govern the new design. Existing completed engineering tasks below apply to the earlier implementation; they do not certify the catalogue redesign. Its implementation is complete locally; current engineering evidence is tracked in the linked checklist. Real-person validation and current hosting/release tasks remain open.
@@ -12,7 +14,7 @@ Depends on: Previous applicable roadmap phases
 
 ## Goal and scope
 
-Provide the responsive, persistent V2 shell and local demo accounts. Active app: prototype/app-v2. V1 and [earlier phase evidence](centre-history.md) remain historical references.
+Provide the responsive, persistent V2 shell and local demo accounts. Active app: prototype/app-v2. V1 and [earlier phase evidence (Git history)](https://github.com/BigBug-Mora/Nexus_UIUX/blob/5afb2b8/prototype/docs/phases/phase-02-foundation/centre-history.md) remain historical references.
 
 ## Tasks
 

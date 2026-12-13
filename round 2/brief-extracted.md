@@ -1,8 +1,8 @@
 # NEXUS 2026 UI/UX Round 2: extracted requirements
 
-Read the practical plan next: [Step-by-step prototype guide](step-by-step-guide.md).
+Read the practical plan next: [current roadmap](../prototype/docs/roadmap.md).
 
-**Implementation note, 13 December 2026:** this document preserves the official requirements, including leaderboards. The user intentionally removed community teams and all leaderboards from active V2. That product decision does not change the brief; the report/video must disclose the omission. See the [approved decision](direct-handoff-decision.md).
+**Implementation note, 13 December 2026:** this document preserves the official requirements, including leaderboards. The user intentionally removed community teams and all leaderboards from active V2. That product decision does not change the brief; the report/video must disclose the omission. See the [current product specification](browse-first-experience.md).
 
 Source: [Official Round 2 brief](NEXUS-2026-UIUX-Round-2-Brief.pdf), all 10 PDF pages, visually reviewed. This is a structured extraction and paraphrase, not a verbatim transcript. Page references below refer to PDF pages. The separate [Round 2 team notice](NEXUS_UIUX_Round2.pdf) is identified separately so its extra instructions are not confused with the brief.
 

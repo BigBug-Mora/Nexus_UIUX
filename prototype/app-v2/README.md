@@ -2,7 +2,7 @@
 
 Mobile-first Next.js / TypeScript prototype with **Donor, Volunteer and Recipient**. Recipients browse **text-only available-food cards, without food images**, choose an exact quantity and public handoff point/window, reserve, then track volunteer delivery and confirm actual receipt.
 
-Follow the [current experience](../../round%202/browse-first-experience.md), [revision checklist](../docs/browse-first/phase.md) and [roadmap](../docs/roadmap.md). Preserve [V1](../app/README.md) as historical reference. The original proposal does not dictate this version's journey.
+Follow the [current experience](../../round%202/browse-first-experience.md), [roadmap](../docs/roadmap.md). V1 and obsolete development archives were removed; Git history retains earlier versions. The original proposal does not dictate this version's journey.
 
 ## Run and check
 
@@ -15,7 +15,7 @@ npm run dev
 
 Open http://localhost:3002. Developed with Node 24.11.1 / Next.js 16.5.1; Next.js requires Node 20.9+. Production commands: `npm run build` then `npm start`.
 
-Checks: `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`, then `npm run test:browser`. Browser regressions use installed Edge and a production server on port 3200. Windows may require running Edge outside the command sandbox. Set PLAYWRIGHT_BASE_URL only when deliberately checking a deployed copy of this revision; local tests do not prove hosting is current.
+Frontend checks: browser interaction/visual review, responsive layouts, `npm run lint`, `npm run typecheck` and `npm run build`. Automated test files, test scripts and Playwright configuration were removed by user request; do not add or run test suites unless requested.
 
 ## Hosting and reviewer access
 
@@ -70,8 +70,8 @@ Community teams and leaderboards remain removed by explicit user request, an int
 
 ## Implementation and evidence
 
-Main changes: src/demo/model.ts (listing-specific rules, validation and receipt), provider.tsx (shared state/accounts), recipient.tsx (Browse/details/reservation/delivery), donor.tsx (publishing/stock/handover), volunteer.tsx (fit/current-stop workspace), shell.tsx (role navigation) and globals.css. Model/account tests and browser scenarios are in tests/.
+Main changes: src/demo/model.ts (listing-specific rules, validation and receipt), provider.tsx (shared state/accounts), recipient.tsx (Browse/details/reservation/delivery), donor.tsx (publishing/stock/handover), volunteer.tsx (fit/current-stop workspace), shell.tsx (role navigation) and globals.css. Automated test suites have been removed by user request.
 
-Local verification: **13 model/account tests, seven Edge browser scenarios, lint, standalone TypeScript and production build passed**. See [current verification and screenshots](../docs/browse-first/verification.md) and [checklist](../docs/browse-first/phase.md) for evidence and remaining release/human work. Earlier [direct-handoff verification](../docs/direct-handoff/verification.md) is historical evidence for the request-first baseline.
+Use the [roadmap](../docs/roadmap.md) for current progress, frontend checks, real-person validation and release tasks. Earlier automated test files/results and verification archives have been removed by user request.
 
-Implementation assisted by OpenAI Codex. Dependencies: Next.js, React, TypeScript, Lucide, ESLint, tsx and Playwright (lockfile). System fonts and local code-drawn route/decorative SVGs; no food images, external fonts or real personal data. Real-person sessions, fluent translations/comprehensive inclusion validation, report, video, current hosting verification and competition submission remain separately tracked.
+Implementation assisted by OpenAI Codex. Dependencies: Next.js, React, TypeScript, Lucide and ESLint (lockfile). System fonts and local code-drawn route/decorative SVGs; no food images, external fonts or real personal data. Real-person sessions, fluent translations/comprehensive inclusion validation, report, video, current hosting verification and competition submission remain separately tracked.

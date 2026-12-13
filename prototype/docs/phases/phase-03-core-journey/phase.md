@@ -1,5 +1,7 @@
 # Phase 03: Complete core journey
 
+Current working guidance is consolidated in the [roadmap](../../roadmap.md). Earlier development observations below are historical; removed artifacts remain accessible through Git history. Automated suites are no longer part of this frontend.
+
 ## Browse-first revision boundary · 13 December 2026
 
 Follow the [current experience](../../../../round%202/browse-first-experience.md) and [revision checklist](../../browse-first/phase.md) for the next implementation. Recipients browse text-only food cards with no images, choose food/quantity/public point/window, reserve once and then track volunteer delivery. The original proposal and generic request/suggestion journey do not govern the new design. Existing completed engineering tasks below apply to the earlier implementation; they do not certify the catalogue redesign. Its implementation is complete locally; current engineering evidence is tracked in the linked checklist. Real-person validation and current hosting/release tasks remain open.
@@ -12,7 +14,7 @@ Depends on: Previous applicable roadmap phases
 
 ## Goal and scope
 
-Complete one direct handoff with recipient-controlled receipt. Active app: prototype/app-v2. V1 and [earlier phase evidence](centre-history.md) remain historical references.
+Complete one direct handoff with recipient-controlled receipt. Active app: prototype/app-v2. V1 and [earlier phase evidence (Git history)](https://github.com/BigBug-Mora/Nexus_UIUX/blob/5afb2b8/prototype/docs/phases/phase-03-core-journey/centre-history.md) remain historical references.
 
 ## Tasks
 
@@ -50,4 +52,4 @@ Exactly three roles. No receiving-partner capacity, central stock queue or coord
 - [x] Related guidance updated for the approved three-role decision.
 
 
-Additional hosted scenario coverage: [full audit](../../scenario-audit/scenario-report.md), 12 December 2026. These are engineering checks, not real-person sessions.
+Additional hosted scenario coverage: [full audit (Git history)](https://github.com/BigBug-Mora/Nexus_UIUX/blob/5afb2b8/prototype/docs/scenario-audit/scenario-report.md), 12 December 2026. These are engineering checks, not real-person sessions.

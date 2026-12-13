@@ -1,8 +1,8 @@
 # Three-role real-person usability session sheet
 
-[Phase 07](phase.md) · [Roadmap](../../roadmap.md) · [Approved decision](../../../../round%202/direct-handoff-decision.md)
+[Roadmap](../../roadmap.md) · [Current product specification](../../../../round%202/browse-first-experience.md)
 
-Status: prepared for the implemented browse-first flow; no real-person sessions conducted. Check [current engineering evidence](../../browse-first/phase.md) before sessions. Earlier request-first automated results do not validate this journey. Recruit 3–5 people for each scenario; the same people may do both. Record actual roles (or disclose convenience testers role-playing), obtain observation/recording permission and retain identifiable material privately.
+Status: prepared for the implemented browse-first flow; no real-person sessions conducted. Use the current frontend and record what participants actually observe../../browse-first/phase.md) before sessions. Earlier request-first automated results do not validate this journey. Recruit 3–5 people for each scenario; the same people may do both. Record actual roles (or disclose convenience testers role-playing), obtain observation/recording permission and retain identifiable material privately.
 
 ## Normal task
 
@@ -26,4 +26,4 @@ Optional follow-up: test reduced availability before reservation, no suitable fo
 | --- | --- | --- | --- | --- | --- | --- |
 | Pending recruitment | Not conducted | Not recorded | Not measured | Not measured | Pending | Not tested |
 
-Calculate the three [scope KPIs](../../scope-and-validation.md) from actual numerators/denominators. Preserve earlier observations after fixes. Record actual phone/slow-network/enlarged-text and fluent-language checks separately. Browser automation is engineering evidence, not participant feedback. Do not reuse historical centre-queue test tasks as if they validate this new flow.
+Calculate the three [roadmap KPIs](../../roadmap.md#validation-kpis) from actual numerators/denominators. Preserve earlier observations after fixes. Record actual phone/slow-network/enlarged-text and fluent-language checks separately. Browser automation is engineering evidence, not participant feedback. Do not reuse historical centre-queue test tasks as if they validate this new flow.

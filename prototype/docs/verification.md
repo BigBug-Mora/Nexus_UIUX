@@ -1,8 +1,10 @@
 > Historical engineering verification for the earlier centre-based design. It does not validate the current three-role flow. See [current direct-handoff verification](direct-handoff/verification.md).
 
+Current working guidance is consolidated in the [roadmap](roadmap.md). Earlier development observations below are historical; removed artifacts remain accessible through Git history. Automated suites are no longer part of this frontend.
+
 # Local implementation verification
 
-[Roadmap](roadmap.md) · [Scope and KPIs](scope-and-validation.md) · [Run instructions](../app/README.md)
+[Roadmap](roadmap.md) · [Scope and KPIs](scope-and-validation.md) · [Run instructions (Git history)](https://github.com/BigBug-Mora/Nexus_UIUX/blob/5afb2b8/prototype/app/README.md)
 
 Verified on 12 December 2026, Asia/Colombo, with Node 24.11.1 and Next.js 16.5.1. This is engineering evidence, separate from the required real-person usability sessions.
 

@@ -1,5 +1,7 @@
 # Browse-first food selection revision
 
+**Test removal · 13 December 2026:** the user requested deleting active V2 automated test files, scripts and Playwright configuration. Prior results below are historical records. Future frontend verification uses browser interaction/visual review, responsive layouts and build checks; do not add or run test suites unless requested. Real-person usability work remains open.
+
 Status: Engineering complete and locally verified; real-person validation and release/submission remain open.
 Owner: Codex (implementation); team / real-person validation owners to assign.
 Depends on: [Agreed experience](../../../round%202/browse-first-experience.md), existing three-role V2 foundation.

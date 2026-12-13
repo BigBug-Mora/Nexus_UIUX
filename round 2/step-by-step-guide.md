@@ -1,6 +1,6 @@
 # Round 2: build and test the three-role prototype
 
-Follow the [approved direct-handoff decision](direct-handoff-decision.md), [roadmap](../prototype/docs/roadmap.md), [UI guidance](ui.md) and [official requirements](brief-extracted.md). The active app is [prototype/app-v2](../prototype/app-v2/README.md). The [old centre-based plan](step-by-step-guide-centre-history.md) is historical, not the current specification.
+Follow the [approved direct-handoff decision](direct-handoff-decision.md), [roadmap](../prototype/docs/roadmap.md), [UI guidance](ui.md) and [official requirements](brief-extracted.md). The active app is [prototype/app-v2](../prototype/app-v2/README.md). The [old centre-based plan (Git history)](https://github.com/BigBug-Mora/Nexus_UIUX/blob/5afb2b8/round%202/step-by-step-guide-centre-history.md) is historical, not the current specification.
 
 ## 1. Scope and account entry
 
@@ -48,7 +48,7 @@ Volunteers can report unsuitable food, unreachable recipient or unsafe delivery.
 
 From CMD: change directory to C:\Users\ADMIN\Desktop\Nexus_UIUX\prototype\app-v2 and run npm run dev. Open http://localhost:3002. Install on another checkout with npm ci. V2 README has full commands and demo credentials.
 
-Run lint, typecheck, production build, model/account tests and Edge browser tests. Browser tests use the production build on port 3200. Check normal flow, partial quantities, duplicate actions, privacy before/after assignment, cancellation, safety stop, refresh/reset, 320–1440px layouts and retired partner routes. Automated tests are engineering evidence, never real usability validation.
+By user request, V2 automated test files, test scripts and Playwright configuration are removed. Do not recreate or run test suites unless asked. Use lint, TypeScript/build checks and browser interaction/visual review for frontend changes. Review selection, quantities, privacy, cancellation, receipt, refresh and responsive layouts through the interface. Earlier automated evidence remains historical; real-person usability validation is separate.
 
 ## 7. Real testing, report and release
 

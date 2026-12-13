@@ -2,7 +2,7 @@
 
 The active Round 2 **Food Relay** prototype is [prototype/app-v2](prototype/app-v2/README.md). Exactly **Donor, Volunteer and Recipient** share a direct handoff: text-only available-food cards → food/quantity/public-point selection → reservation → volunteer delivery → recipient-confirmed receipt. **No food images.**
 
-The [browse-first specification](round%202/browse-first-experience.md) governs current work. The original proposal and [V1](prototype/app/README.md) are historical references. Read [agent guidance](agent.md), [roadmap](prototype/docs/roadmap.md) and [revision checklist](prototype/docs/browse-first/phase.md) for implementation/evidence and remaining human/release tasks.
+The [browse-first specification](round%202/browse-first-experience.md) governs current work. Original proposal/research sources are background; obsolete app versions and development archives have been removed. Read [agent guidance](agent.md), [roadmap](prototype/docs/roadmap.md) for implementation/evidence and remaining human/release tasks.
 
 ```powershell
 cd prototype/app-v2
