@@ -68,16 +68,17 @@ function PublishedOffers() {
 
 export function Offers() {
     const { state: s } = useDemo();
-    const [view, setView] = useState<"published" | "deliveries">("published");
     return <div className="browse-content">
-      <div className="section-toolbar"><p>Keep your food listings and delivery handoffs organised.</p><ButtonLink href="/donor/new">Share food <Plus size={17}/></ButtonLink></div>
-      <div className="offer-views" role="group" aria-label="Offers view">
-        <button type="button" aria-pressed={view === "published"} aria-controls="offer-view" onClick={() => setView("published")}>Published offers <span>{s.listings.length}</span></button>
-        <button type="button" aria-pressed={view === "deliveries"} aria-controls="offer-view" onClick={() => setView("deliveries")}>Delivery notes <span>{s.deliveries.length}</span></button>
-      </div>
-      <section id="offer-view" className="browse-content" aria-labelledby="offer-view-heading">
-        <div className="offer-view-intro"><h2 id="offer-view-heading">{view === "published" ? "Published offers" : "Delivery notes"}</h2><p>{view === "published" ? "Food you’ve shared, with available, reserved, collected and received quantities. Open Delivery notes for pickup checks and handoff updates." : "Follow each reservation from pickup to receipt. Select a delivery to check the handover, track progress and review the outcome. A reservation is still waiting for delivery until a volunteer accepts."}</p></div>
-        {view === "published" ? <PublishedOffers /> : s.deliveries.length ? <><DeliveryList recipient={false}/><DeliveryNotes key={s.deliveryId}/></> : <Empty title="No delivery notes yet">When a recipient reserves your food, the delivery record and pickup updates will appear here. Your published food stays in Published offers.</Empty>}
-      </section>
+      <div className="section-toolbar"><p>{s.listings.length} published offers · Review food details and stock quantities.</p><ButtonLink href="/donor/new">Share food <Plus size={17}/></ButtonLink></div>
+      <p className="fine-print">Open Deliveries for reservations, pickup checks and handoff updates.</p>
+      <PublishedOffers />
+    </div>;
+}
+
+export function DonorDeliveries() {
+    const { state: s } = useDemo();
+    return <div className="browse-content">
+      <p className="fine-print">Select a delivery to check the handover, track progress and review the outcome. Delivery is not confirmed until a volunteer accepts.</p>
+      {s.deliveries.length ? <><DeliveryList recipient={false}/><DeliveryNotes key={s.deliveryId}/></> : <Empty title="No deliveries yet">When a recipient reserves your food, the delivery record and pickup updates will appear here. Find your published food in Offers.</Empty>}
     </div>;
 }

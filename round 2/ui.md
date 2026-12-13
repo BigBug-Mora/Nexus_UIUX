@@ -6,7 +6,7 @@
 
 Recipient: Browse → food details → quantity/public point/window → review/reserve → delivery tracking → actual receipt. Use text-only food cards without photos, representative images or placeholders. Cards show name, pack contents/unit, availability, area, relevant window and dietary/allergen details. Keep active delivery accessible. Reservation and volunteer assignment are distinct states.
 
-Donor: Offers / Impact / Account, with Share food prominent. Prioritise publishing, stock quantities and pickup checks. Volunteer: Deliveries / Impact / Account, with own feasibility, current stop and next action. Recipient navigation: Browse / My deliveries / Account. No named-volunteer ranking or recipient ranking.
+Donor: Offers / Deliveries / Impact / Account, with Share food prominent. Keep publishing and stock quantities in Offers; put reservation records, pickup checks and handoff outcomes in Deliveries. Volunteer: Deliveries / Impact / Account, with own feasibility, current stop and next action. Recipient navigation: Browse / My deliveries / Account. No named-volunteer ranking or recipient ranking.
 
 ## Palette
 

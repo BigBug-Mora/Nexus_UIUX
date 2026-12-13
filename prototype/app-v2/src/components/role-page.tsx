@@ -2,7 +2,7 @@
 import { type Role } from "@/demo/accounts";
 import { Shell, AccountPage } from "./shell";
 import { Dashboard } from "./dashboards";
-import { NewOffer, Offers } from "./donor";
+import { NewOffer, Offers, DonorDeliveries } from "./donor";
 import { Runs } from "./volunteer";
 import { Browse, FoodDetails, Delivery } from "./recipient";
 import { Impact, Activity } from "./impact";
@@ -11,7 +11,8 @@ const headings: Record<string, [
     string
 ]> = {
     new: ["Share food", "Add the details a recipient needs to choose."],
-    offers: ["Your offers", "Manage available food and upcoming pickups."],
+    offers: ["Published offers", "Manage the food you’ve shared and its availability."],
+    deliveries: ["Your deliveries", "Manage pickup checks and follow each handoff to receipt."],
     runs: ["Your deliveries", "Choose a delivery that fits your time and carrying capacity."],
     request: ["Available food", "Choose food and the quantity that work for you."],
     food: ["Food details", "Review the food, then choose your quantity and public handoff."],
@@ -25,7 +26,7 @@ export function RolePage({ role, screen, listingId }: {
     screen: string;
     listingId?: string;
 }) {
-    const [title, subtitle] = screen === "home" ? role === "recipient" ? ["Food available near you", "Choose what works for your household."] : role === "donor" ? ["Your offers", "Manage available food and upcoming pickups."] : ["Your deliveries", "Choose a delivery that fits your time and carrying capacity."] : headings[screen];
+    const [title, subtitle] = screen === "home" ? role === "recipient" ? ["Food available near you", "Choose what works for your household."] : role === "donor" ? ["Published offers", "Manage the food you’ve shared and its availability."] : ["Your deliveries", "Choose a delivery that fits your time and carrying capacity."] : headings[screen];
     let content: React.ReactNode = null;
     if (screen === "home")
         content = <Dashboard role={role}/>;
@@ -36,7 +37,7 @@ export function RolePage({ role, screen, listingId }: {
     else if (screen === "activity")
         content = <Activity />;
     else if (role === "donor")
-        content = screen === "new" ? <NewOffer /> : <Offers />;
+        content = screen === "new" ? <NewOffer /> : screen === "deliveries" ? <DonorDeliveries /> : <Offers />;
     else if (role === "volunteer")
         content = <Runs />;
     else

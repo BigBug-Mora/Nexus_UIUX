@@ -20,6 +20,7 @@ import { roleDetails } from "./auth";
 export const navigation = {
   donor: [
     { label: "Offers", screen: "home", icon: Package },
+    { label: "Deliveries", screen: "deliveries", icon: Route },
     { label: "Impact", screen: "impact", icon: ChartNoAxesColumn },
     { label: "Account", screen: "account", icon: UserRound },
   ],
@@ -171,7 +172,7 @@ export function Shell({
               <Link href="/demo">Reviewer tools</Link>
             </footer>
           </main>
-          <nav className="bottom-nav" aria-label="Mobile navigation">
+          <nav className={`bottom-nav${role === "donor" ? " donor-nav" : ""}`} aria-label="Mobile navigation">
             {nav.map((item) => {
               const Icon = item.icon;
               return (
