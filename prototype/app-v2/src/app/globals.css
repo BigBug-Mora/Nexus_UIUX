@@ -2412,3 +2412,8 @@ details label {
 .donor-delivery-link > div { display: grid; gap: 6px; min-width: 0; }
 .donor-delivery-link > svg { flex-shrink: 0; }
 .donor-delivery-link:hover { border-color: var(--teal); background: var(--sage); }
+
+.offer-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.offer-actions .button { width: auto; margin: 0; min-height: 44px; }
+.offer-stock-summary { color: var(--teal); }
+.pickup-count { display: inline-grid; place-items: center; min-width: 20px; min-height: 20px; padding: 1px 5px; border-radius: 12px; background: var(--teal); color: var(--paper); font-size: 11px; line-height: 1.2; }

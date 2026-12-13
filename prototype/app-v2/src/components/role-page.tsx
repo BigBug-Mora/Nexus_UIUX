@@ -11,6 +11,7 @@ const headings: Record<string, [
     string
 ]> = {
     new: ["Share food", "Add the details a recipient needs to choose."],
+    edit: ["Edit offer", "Correct food and pickup details before anyone reserves."],
     offers: ["Published offers", "Manage the food you’ve shared and its availability."],
     deliveries: ["Your deliveries", "Manage pickup checks and follow each handoff to receipt."],
     runs: ["Your deliveries", "Choose a delivery that fits your time and carrying capacity."],
@@ -37,7 +38,7 @@ export function RolePage({ role, screen, listingId }: {
     else if (screen === "activity")
         content = <Activity />;
     else if (role === "donor")
-        content = screen === "new" ? <NewOffer /> : screen === "deliveries" ? <DonorDeliveries /> : screen === "delivery" ? <DonorDeliveryDetails key={listingId} deliveryId={listingId} /> : <Offers />;
+        content = screen === "new" ? <NewOffer /> : screen === "edit" ? <NewOffer key={listingId || "missing"} listingId={listingId || ""} /> : screen === "deliveries" ? <DonorDeliveries /> : screen === "delivery" ? <DonorDeliveryDetails key={listingId} deliveryId={listingId} /> : <Offers />;
     else if (role === "volunteer")
         content = <Runs />;
     else

@@ -17,7 +17,7 @@ export function ActiveDeliveryCard() {
 export function Browse() {
     const { state: s } = useDemo();
     const [category, setCategory] = useState("All"), [dietary, setDietary] = useState("All"), [area, setArea] = useState("All"), [window, setWindow] = useState("All");
-    const available = s.listings.filter(l => l.pickupEnd > s.now && totals(s, l.id).remaining > 0);
+    const available = s.listings.filter(l => !l.closed && l.pickupEnd > s.now && totals(s, l.id).remaining > 0);
     const foods = available.filter(l => (category === "All" || l.category === category) && (dietary === "All" || l.dietary === dietary || (dietary === "Vegetarian" && l.dietary === "Vegan")) && (area === "All" || l.area === area) && (window === "All" || l.pickupEnd >= 1080));
     return <div className="browse-content">
     <ActiveDeliveryCard />
@@ -58,10 +58,10 @@ export function FoodDetails({ listingId }: {
     if (!food)
         return <section className="card narrow-content"><Empty title="This food listing is unavailable.">Return to Browse to choose available food.</Empty><ButtonLink href="/recipient">Browse food</ButtonLink></section>;
     const n = totals(s, food.id), fit = deliveryFit(s, food, quantity, pointId, 1070, end), point = handoffPoints.find(p => p.id === pointId)!;
-    const unavailable = food.pickupEnd <= s.now || n.remaining < 1;
+    const unavailable = food.closed || food.pickupEnd <= s.now || n.remaining < 1;
     return <div className="detail-grid food-details">
     <section className="card"><Tag>{food.category}</Tag><h2>{food.name}</h2><p className="pack-contents">{food.contents}</p><p>{food.donor} · {food.area}</p>
-      <dl className="detail-list"><div><dt>Available</dt><dd>{n.remaining} packs</dd></div><div><dt>Donor pickup window</dt><dd>{time(food.pickupStart)}–{time(food.pickupEnd)}</dd></div><div><dt>Dietary preference</dt><dd>{food.dietary} · donor provided</dd></div></dl>
+      <dl className="detail-list"><div><dt>{food.closed ? "Closed offer" : "Available"}</dt><dd>{food.closed ? "Not accepting reservations" : n.remaining + " packs"}</dd></div><div><dt>Donor pickup window</dt><dd>{time(food.pickupStart)}–{time(food.pickupEnd)}</dd></div><div><dt>Dietary preference</dt><dd>{food.dietary} · donor provided</dd></div></dl>
       <h3>Ingredients & allergens</h3><p>{food.ingredients}</p><h3>Packaging & storage</h3><p>{food.storage}</p><p className="fine-print">Review the details for your household. A dietary label does not guarantee food is free of allergens.</p>
     </section>
     <section className="card reservation-panel">

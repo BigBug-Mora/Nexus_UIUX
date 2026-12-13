@@ -36,6 +36,8 @@ Show **available, reserved, collected and received** quantities as separate mean
 
 Implemented navigation: **Offers · Deliveries · Impact · Account**, with Share food prominent in Offers. Offers shows published food and stock; /donor/deliveries shows an Active/Past list of reservation records. Selecting a card opens /donor/delivery?id=<delivery-id> for that handoff’s pickup checks, tracking and outcome, with Back to Deliveries. Keep the list separate from the selected delivery’s details.
 
+Donors may edit open offers only before any reservation history. Closing an offer stops new reservations, including direct listing links, while keeping existing deliveries and their quantities intact. Closed offers stay closed on refresh. Highlight pickups needing the donor’s check and place them first in Deliveries.
+
 ## Volunteer: choose a feasible delivery, then focus on the current stop
 
 Before assignment, show opportunities with approximate pickup/handoff areas, both windows, agreed load and carrying requirements, estimated journey duration and a short fit explanation. Use **Accept delivery**. Show the signed-in volunteer's fit rather than a public comparison of named candidates.

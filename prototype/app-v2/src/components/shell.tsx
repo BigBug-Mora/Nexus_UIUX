@@ -50,7 +50,8 @@ export function Shell({
   subtitle: string;
   children: React.ReactNode;
 }) {
-  const { account, ready, notice } = useDemo();
+  const { account, ready, notice, state } = useDemo();
+  const pickupChecks = role === "donor" ? state.deliveries.filter(d => d.status === "assigned").length : 0;
   if (!ready) return <div className="loading">Opening your community…</div>;
   if (!account || account.role !== role)
     return (
@@ -81,7 +82,7 @@ export function Shell({
     );
   const nav = navigation[role];
   const activeScreen =
-    role === "donor" && screen === "delivery" ? "deliveries" : ["new", "offers", "runs", "food", "request"].includes(screen) ? "home" : screen === "activity" ? "account" : screen;
+    role === "donor" && screen === "delivery" ? "deliveries" : ["new", "edit", "offers", "runs", "food", "request"].includes(screen) ? "home" : screen === "activity" ? "account" : screen;
   return (
     <>
       <a className="skip-link" href="#content">
@@ -110,6 +111,7 @@ export function Shell({
                 >
                   <Icon size={20} />
                   {item.label}
+                  {item.screen === "deliveries" && pickupChecks > 0 && <span className="pickup-count" aria-label={`${pickupChecks} pickups need your check`}>{pickupChecks}</span>}
                 </Link>
               );
             })}
@@ -185,7 +187,7 @@ export function Shell({
                   className={activeScreen === item.screen ? "selected" : ""}
                 >
                   <Icon size={21} />
-                  <span>{item.label}</span>
+                  <span>{item.label}{item.screen === "deliveries" && pickupChecks > 0 && <> <b className="pickup-count" aria-label={`${pickupChecks} pickups need your check`}>{pickupChecks}</b></>}</span>
                 </Link>
               );
             })}

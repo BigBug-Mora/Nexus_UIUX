@@ -14,6 +14,7 @@ export type Listing = {
     pickupStart: number;
     pickupEnd: number;
     sealed: boolean;
+    closed?: boolean;
 };
 export const handoffPoints = [
     { id: "library", area: "Maradana", name: "Library forecourt", directions: "Beside the noticeboard", extraMinutes: 0 },
@@ -110,6 +111,12 @@ export function matches(s: State) {
     return [fit];
 }
 export type Action = { type: "select-delivery"; id: string } | {
+    type: "edit-offer";
+    listing: Listing;
+} | {
+    type: "close-offer";
+    listingId: string;
+} | {
     type: "offer";
     listing: Omit<Listing, "id">;
 } | {
@@ -137,7 +144,7 @@ const integer = (v: unknown, min: number, max: number): v is number => Number.is
 export function validListing(l: Listing) {
     return !!l && [l.id, l.name, l.contents, l.ingredients, l.storage, l.donor, l.pickupPoint].every(v => typeof v === "string" && v.trim().length > 0 && v.length <= 1000)
         && ["Bakery", "Produce", "Prepared food"].includes(l.category) && ["Vegan", "Vegetarian"].includes(l.dietary)
-        && ["Pettah", "Maradana"].includes(l.area) && integer(l.quantity, 1, 40) && l.sealed === true
+        && ["Pettah", "Maradana"].includes(l.area) && integer(l.quantity, 1, 40) && l.sealed === true && (l.closed === undefined || typeof l.closed === "boolean")
         && integer(l.pickupStart, 1050, 1140) && integer(l.pickupEnd, l.pickupStart + 5, 1170);
 }
 function reduceCurrent(s: State, a: Action): State {
@@ -251,12 +258,23 @@ function restoreSingle(raw: string | null): State {
 // Top-level delivery fields project the selected record for the role workspaces.
 // Stock and history always use the independent records.
 export function reduce(s: State, a: Action): State {
+    if (a.type === "edit-offer") {
+        const previous = s.listings.find(l => l.id === a.listing.id);
+        if (!previous || previous.closed || previous.pickupEnd <= s.now || s.deliveries.some(d => d.selectedId === previous.id) || !validListing(a.listing) || a.listing.closed || a.listing.pickupEnd <= s.now) return s;
+        return { ...s, listings: s.listings.map(l => l.id === previous.id ? { ...a.listing } : l) };
+    }
+    if (a.type === "close-offer") {
+        const previous = s.listings.find(l => l.id === a.listingId);
+        if (!previous || previous.closed) return s;
+        return { ...s, listings: s.listings.map(l => l.id === a.listingId ? { ...l, closed: true } : l) };
+    }
     if (a.type === "select-delivery") {
         const delivery = s.deliveries.find(d => d.id === a.id);
         return delivery ? { ...s, ...delivery, deliveryId: delivery.id, now: Math.max(s.now, delivery.now) } : s;
     }
     if (a.type === "accept" && s.deliveries.some(d => d.id !== s.deliveryId && ["assigned", "ready", "transit", "arrived"].includes(d.status))) return s;
     if (a.type === "reserve") {
+        if (s.listings.find(l => l.id === a.listingId)?.closed) return s;
         if (a.reservationKey && s.deliveries.some(d => d.reservationKey === a.reservationKey)) return s;
         const blank = seed();
         const fresh = { ...s, status: blank.status, selectedId: null, request: blank.request, late: false, picked: 0, received: 0, issue: "", feedback: [], events: [] };

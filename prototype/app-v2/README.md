@@ -47,6 +47,8 @@ All roles retain /activity and /impact access from Account. Existing /donor/offe
 
 Donor navigation provides **Offers** for published food details, stock quantities and Share food, and **Deliveries** for a simple Active/Past list. Selecting a card opens /donor/delivery?id=<delivery-id> with that delivery’s status, pickup checks, tracking and receipt outcome. Back to Deliveries returns to the list; refreshing retains the record in the URL. Missing or cleared IDs show an unavailable state. These are separate pages in both the mobile bottom bar and desktop sidebar.
 
+Donors can edit open offers with no reservation history at /donor/edit?id=<listing-id>, using the existing review form. Food and pickup details are locked once a reservation exists. Close offer asks for confirmation, hides the food from new reservations and retains existing deliveries and stock commitments; it does not cancel a delivery or reopen an offer. Closed offers persist on refresh. Deliveries displays the number needing a pickup check, lists those first and gives plain next-step messages. Completed handoffs show the actual received quantity and recorded receipt time.
+
 ## Complete the browse-first journey
 
 1. Enter Recipient without signing up. Browse the three available listings: bread, mixed vegetables and vegetable rice. Category, dietary preference, pickup area and window filters change the list; clear filters from an empty result.
