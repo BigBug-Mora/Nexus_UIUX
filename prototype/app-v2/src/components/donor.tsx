@@ -63,7 +63,7 @@ export function DonorDeliveryDetails({ deliveryId }: { deliveryId?: string }) {
       {["transit", "arrived"].includes(s.status) && <p>{s.picked} packs collected. Recipient receipt remains unconfirmed.</p>}
       {s.status === "received" && <><p>{s.received} packs confirmed received. {(s.picked - s.received) > 0 && `${(s.picked - s.received)} collected pack(s) remain unconfirmed.`}</p><button className="button secondary" disabled={s.feedback.includes("Donor")} onClick={() => act({ type: "feedback", role: "Donor" })}>{s.feedback.includes("Donor") ? "Feedback recorded" : "Confirm handoff details were clear"}</button></>}
       {["closed", "rejected"].includes(s.status) && <p className="alert error" role="status">{s.issue} {s.picked > 0 && "Collected food remains unconfirmed; follow-up is unresolved."}</p>}
-      {activeDelivery(s) && <details><summary>Delivery progress</summary><Progress state={s}/></details>}
+      {activeDelivery(s) && <section aria-label="Delivery progress"><h3>Delivery progress</h3><Progress state={s}/></section>}
     </section>}
     <VolunteerTrackingMap state={s} audience="donor" />
   </div>;
