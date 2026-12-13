@@ -6,7 +6,7 @@ import { DeliveryList } from "./delivery-list";
 import { VolunteerTrackingMap } from "./volunteer-tracking-map";
 import { useDemo } from "@/demo/provider";
 import { activeDelivery, currentListing, matches, seed, time, totals, validListing, type Listing } from "@/demo/model";
-import { ButtonLink, Progress, Status, Tag } from "./ui";
+import { ButtonLink, Empty, Progress, Status, Tag } from "./ui";
 const minutes = (value: string) => { const [h, m] = value.split(":").map(Number); return h * 60 + m; };
 export function NewOffer() {
     const { state: s, account, act } = useDemo();
@@ -43,12 +43,11 @@ export function NewOffer() {
     {review && <button type="button" className="button text" onClick={() => setReview(false)}>Edit offer</button>}
   </form>;
 }
-function OffersDetails() {
+function DeliveryNotes() {
     const { state: s, act } = useDemo();
     const [checked, setChecked] = useState(false);
     const selected = currentListing(s), fit = matches(s)[0];
     return <div className="browse-content">
-    <div className="section-toolbar"><p>{s.listings.length} food offers · quantity updates follow each handoff.</p><ButtonLink href="/donor/new">Share food <Plus size={17}/></ButtonLink></div>
     <VolunteerTrackingMap state={s} audience="donor" />
     {selected && <section className="card pickup-panel"><div className="card-heading"><h2>{s.status === "assigned" ? "Pickup needs your check" : "Current handoff"}</h2><Status state={s}/></div><h3>{selected.name} · {s.request.quantity} packs</h3>
       {s.status === "reserved" && <p>Food reserved. Finding a volunteer; delivery is not confirmed yet.</p>}
@@ -59,11 +58,26 @@ function OffersDetails() {
       {["closed", "rejected"].includes(s.status) && <p className="alert error" role="status">{s.issue} {s.picked > 0 && "Collected food remains unconfirmed; follow-up is unresolved."}</p>}
       {activeDelivery(s) && <details><summary>Delivery progress</summary><Progress state={s}/></details>}
     </section>}
-    <div className="food-grid">{s.listings.map(food => { const n = totals(s, food.id); return <article className="food-card" key={food.id}><div className="food-card-top"><Tag>{food.category}</Tag><span>{food.pickupEnd <= s.now ? "Pickup closed" : "Published"}</span></div><h2>{food.name}</h2><p>{food.contents}</p><div className="stock-grid"><div><strong>{n.remaining}</strong><small>Available{food.pickupEnd <= s.now ? " · expired" : ""}</small></div><div><strong>{n.reserved}</strong><small>Reserved</small></div><div><strong>{n.picked}</strong><small>Collected</small></div><div><strong>{n.delivered}</strong><small>Received</small></div></div><p>{food.donor} · {food.area}<br />Pickup {time(food.pickupStart)}–{time(food.pickupEnd)}</p><details><summary>Food details</summary><h3>Ingredients & allergens</h3><p>{food.ingredients}</p><h3>Packaging & storage</h3><p>{food.storage}</p></details></article>; })}</div>
   </div>;
+}
+
+function PublishedOffers() {
+    const { state: s } = useDemo();
+    return <div className="food-grid">{s.listings.map(food => { const n = totals(s, food.id); return <article className="food-card" key={food.id}><div className="food-card-top"><Tag>{food.category}</Tag><span>{food.pickupEnd <= s.now ? "Pickup closed" : "Published"}</span></div><h2>{food.name}</h2><p>{food.contents}</p><div className="stock-grid"><div><strong>{n.remaining}</strong><small>Available{food.pickupEnd <= s.now ? " · expired" : ""}</small></div><div><strong>{n.reserved}</strong><small>Reserved</small></div><div><strong>{n.picked}</strong><small>Collected</small></div><div><strong>{n.delivered}</strong><small>Received</small></div></div><p>{food.donor} · {food.area}<br />Pickup {time(food.pickupStart)}–{time(food.pickupEnd)}</p><details><summary>Food details</summary><h3>Ingredients & allergens</h3><p>{food.ingredients}</p><h3>Packaging & storage</h3><p>{food.storage}</p></details></article>; })}</div>;
 }
 
 export function Offers() {
     const { state: s } = useDemo();
-    return <div className="browse-content"><DeliveryList recipient={false}/><OffersDetails key={s.deliveryId}/></div>;
+    const [view, setView] = useState<"published" | "deliveries">("published");
+    return <div className="browse-content">
+      <div className="section-toolbar"><p>Keep your food listings and delivery handoffs organised.</p><ButtonLink href="/donor/new">Share food <Plus size={17}/></ButtonLink></div>
+      <div className="offer-views" role="group" aria-label="Offers view">
+        <button type="button" aria-pressed={view === "published"} aria-controls="offer-view" onClick={() => setView("published")}>Published offers <span>{s.listings.length}</span></button>
+        <button type="button" aria-pressed={view === "deliveries"} aria-controls="offer-view" onClick={() => setView("deliveries")}>Delivery notes <span>{s.deliveries.length}</span></button>
+      </div>
+      <section id="offer-view" className="browse-content" aria-labelledby="offer-view-heading">
+        <div className="offer-view-intro"><h2 id="offer-view-heading">{view === "published" ? "Published offers" : "Delivery notes"}</h2><p>{view === "published" ? "Food you’ve shared, with available, reserved, collected and received quantities. Open Delivery notes for pickup checks and handoff updates." : "Follow each reservation from pickup to receipt. Select a delivery to check the handover, track progress and review the outcome. A reservation is still waiting for delivery until a volunteer accepts."}</p></div>
+        {view === "published" ? <PublishedOffers /> : s.deliveries.length ? <><DeliveryList recipient={false}/><DeliveryNotes key={s.deliveryId}/></> : <Empty title="No delivery notes yet">When a recipient reserves your food, the delivery record and pickup updates will appear here. Your published food stays in Published offers.</Empty>}
+      </section>
+    </div>;
 }
