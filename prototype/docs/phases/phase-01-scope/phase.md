@@ -1,5 +1,9 @@
 # Phase 01: Scope and flow
 
+## Browse-first revision boundary · 13 December 2026
+
+Follow the [current experience](../../../../round%202/browse-first-experience.md) and [revision checklist](../../browse-first/phase.md) for the next implementation. Recipients browse text-only food cards with no images, choose food/quantity/public point/window, reserve once and then track volunteer delivery. The original proposal and generic request/suggestion journey do not govern the new design. Existing completed engineering tasks below apply to the earlier implementation; they do not certify the catalogue redesign. Its implementation is complete locally; local engineering verification (13 model/account tests, seven Edge cases, lint/types/build) is tracked in the linked checklist. Real-person validation and current hosting/release tasks remain open.
+
 Status: In progress
 Owner: Codex (implementation); team / human validation owners to assign
 Depends on: Requirements and approved product decision
@@ -11,6 +15,8 @@ Depends on: Requirements and approved product decision
 Agree the three-role direct-delivery scope, owners and validation plan. Active app: prototype/app-v2. V1 and [earlier phase evidence](centre-history.md) remain historical references.
 
 ## Tasks
+
+- [ ] Confirmed catalogue/reservation scope is recorded in the browse-first specification; validate the hypothesis with real people before claiming an improvement.
 
 - [x] Confirm Donor, Volunteer and Recipient responsibilities and focused V2 pages.
 - [x] Define recipient acceptance, finite reservation, donor handover, pickup, arrival and actual receipt transitions.

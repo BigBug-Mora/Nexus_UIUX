@@ -44,7 +44,7 @@ export default function Page() {
         <section className="card">
           <h2>Start over</h2>
           <p>
-            Clear offers, requests, deliveries and points. Saved accounts are kept.
+            Restore the three food listings and clear the reservation, delivery and points. Saved accounts are kept.
           </p>
           <button
             className="button secondary"
@@ -65,14 +65,14 @@ export default function Page() {
             Matching uses rules and illustrative route estimates. No live AI,
             routing, calls, messages or real donations are connected. Impact
             figures are sample results, not measured community outcomes.
-            The interface is currently available in English.
+            The interface is currently available in English. The catalogue supports one reservation and one delivery per reset; publishing does not create independent donor accounts. The food scenario has no real-time clock.
           </p>
         </details>
       </main>
       <dialog ref={dialog} className="reset-dialog">
         <h2>Replace this evening’s activity?</h2>
         <p>
-          This clears the current offers, requests, delivery records and points
+          This restores the sample food catalogue and clears delivery records and points
           for this session.
         </p>
         <button

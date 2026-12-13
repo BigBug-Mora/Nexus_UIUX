@@ -1,330 +1,134 @@
 "use client";
-import { useState } from "react";
+import Link from "next/link";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, HandHeart, MapPin } from "lucide-react";
+import { ArrowRight, Check, Clock, MapPin } from "lucide-react";
 import { useDemo } from "@/demo/provider";
-import { matches, suggested, time } from "@/demo/model";
-import { ButtonLink, Tag } from "./ui";
-export function HouseholdRequest() {
-  const { state: s, act } = useDemo();
-  const router = useRouter();
-  const [quantity, setQuantity] = useState(s.request.quantity),
-    [suitable, setSuitable] = useState(s.request.acceptsBakery),
-    [error, setError] = useState("");
-  return (
-    <section className="card form-card">
-      <div className="card-heading">
-        <h2>What works for your household?</h2>
-        <HandHeart size={24} />
-      </div>
-      <p>
-        Request 1–10 packs. We suggest the smaller of your request and the
-        donor’s offered quantity. You decide whether to accept; a partial match
-        is never automatic.
-      </p>
-      {["draft", "available"].includes(s.status) ? (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
-              setError("Choose a whole number from 1 to 10.");
-              return;
-            }
-            act({ type: "updateRequest", quantity, acceptsBakery: suitable });
-            router.push("/recipient/delivery");
-          }}
-        >
-          <label>
-            Packs requested
-            <input
-              type="number"
-              min="1"
-              max="10"
-              value={quantity}
-              onChange={(e) => setQuantity(Number(e.target.value))}
-              required
-            />
-          </label>
-          <label className="checkbox-label">
-            <input
-              type="checkbox"
-              checked={suitable}
-              onChange={(e) => setSuitable(e.target.checked)}
-            />
-            Sealed bakery packs are suitable to suggest for this request. I’ll
-            still review ingredient details before accepting.
-          </label>
-          <div className="info-box">
-            <MapPin size={21} />
-            <div>
-              <strong>Agreed public handoff area · Maradana</strong>
-              <small>
-                Library forecourt · 17:50–{time(s.cutoff)}
-              </small>
-            </div>
-          </div>
-          {error && (
-            <p className="alert error" role="alert">
-              {error}
-            </p>
-          )}
-          <button className="button primary">
-            Save my request <ArrowRight size={18} />
-          </button>
-          <p className="fine-print">
-            Someone you trust can help complete this request.
-          </p>
-        </form>
-      ) : (
-        <>
-          <p className="alert">
-            This request is already reserved or closed. Review its current
-            delivery update.
-          </p>
-          <ButtonLink href="/recipient/delivery">
-            View delivery update
-          </ButtonLink>
-        </>
-      )}
+import { activeDelivery, currentListing, deliveryFit, handoffPoint, handoffPoints, matches, time, totals, type Listing, type PointId } from "@/demo/model";
+import { ButtonLink, Empty, Progress, RouteArt, Status, Tag } from "./ui";
+export function ActiveDeliveryCard() {
+    const { state: s } = useDemo();
+    const food = currentListing(s);
+    if (!food)
+        return null;
+    return <Link href="/recipient/delivery" className="active-delivery">
+    <div><span className="eyebrow">{activeDelivery(s) ? "YOUR ACTIVE DELIVERY" : "YOUR LAST DELIVERY"}</span>
+      <strong>{food.name}</strong><small>{s.request.quantity} packs · <Status state={s}/></small></div>
+    <ArrowRight size={22} aria-hidden="true"/>
+  </Link>;
+}
+export function Browse() {
+    const { state: s } = useDemo();
+    const [category, setCategory] = useState("All"), [dietary, setDietary] = useState("All"), [area, setArea] = useState("All"), [window, setWindow] = useState("All");
+    const available = s.listings.filter(l => l.pickupEnd > s.now && totals(s, l.id).remaining > 0);
+    const foods = available.filter(l => (category === "All" || l.category === category) && (dietary === "All" || l.dietary === dietary || (dietary === "Vegetarian" && l.dietary === "Vegan")) && (area === "All" || l.area === area) && (window === "All" || l.pickupEnd >= 1080));
+    return <div className="browse-content">
+    <ActiveDeliveryCard />
+    <div className="browse-location"><MapPin size={20} aria-hidden="true"/><div><strong>Public handoff in Maradana</strong><small>Choose your public point and time when reserving.</small></div></div>
+    <div className="filter-grid" aria-label="Filter available food">
+      <label>Food category<select value={category} onChange={e => setCategory(e.target.value)}><option>All</option><option>Bakery</option><option>Produce</option><option>Prepared food</option></select></label>
+      <label>Dietary preference<select value={dietary} onChange={e => setDietary(e.target.value)}><option>All</option><option>Vegan</option><option>Vegetarian</option></select></label>
+      <label>Pickup area<select value={area} onChange={e => setArea(e.target.value)}><option value="All">All nearby</option><option>Pettah</option><option>Maradana</option></select></label>
+      <label>Pickup window<select value={window} onChange={e => setWindow(e.target.value)}><option value="All">Any window</option><option value="later">Open until 18:00 or later</option></select></label>
+    </div>
+    <div className="list-heading"><h2>Available food</h2><span role="status">{foods.length} {foods.length === 1 ? "offer" : "offers"}</span></div>
+    {foods.length ? <div className="food-grid">{foods.map(food => <FoodCard key={food.id} food={food} remaining={totals(s, food.id).remaining}/>)}</div> : <section className="card"><Empty title="No food matches these filters.">Try another category, pickup area or window.</Empty><button className="button secondary" onClick={() => { setCategory("All"); setDietary("All"); setArea("All"); setWindow("All"); }}>Clear filters</button></section>}
+    <p className="fine-print">Preference labels come from the donor. Review ingredients and allergen details before reserving.</p>
+  </div>;
+}
+function FoodCard({ food, remaining }: {
+    food: Listing;
+    remaining: number;
+}) {
+    return <article className="food-card">
+    <div className="food-card-top"><Tag>{food.category}</Tag><span className="availability">{remaining} packs available</span></div>
+    <h3><Link href={`/recipient/food?id=${encodeURIComponent(food.id)}`}>{food.name}</Link></h3>
+    <p className="pack-contents">{food.contents}</p>
+    <div className="food-meta"><span><MapPin size={15} aria-hidden="true"/>{food.area} · {food.donor}</span><span><Clock size={15} aria-hidden="true"/>Pickup {time(food.pickupStart)}–{time(food.pickupEnd)}</span></div>
+    <p className="allergen-preview">{food.ingredients}</p>
+    <div className="food-card-bottom"><span className="dietary-label">{food.dietary}</span><Link className="card-link" href={`/recipient/food?id=${encodeURIComponent(food.id)}`} aria-label={`View ${food.name}`}>View food <ArrowRight size={17} aria-hidden="true"/></Link></div>
+  </article>;
+}
+export function FoodDetails({ listingId }: {
+    listingId?: string;
+}) {
+    const { state: s, act } = useDemo();
+    const router = useRouter();
+    const food = s.listings.find(l => l.id === listingId);
+    const [quantity, setQuantity] = useState(() => Math.max(1, Math.min(4, food ? totals(s, food.id).remaining : 4))), [pointId, setPointId] = useState<PointId>("library"), [end, setEnd] = useState(1100), [review, setReview] = useState(false), [error, setError] = useState("");
+    const reviewHeading = useRef<HTMLHeadingElement>(null);
+    if (!food)
+        return <section className="card narrow-content"><Empty title="This food listing is unavailable.">Return to Browse to choose available food.</Empty><ButtonLink href="/recipient">Browse food</ButtonLink></section>;
+    const n = totals(s, food.id), fit = deliveryFit(s, food, quantity, pointId, 1070, end), point = handoffPoints.find(p => p.id === pointId)!;
+    const unavailable = food.pickupEnd <= s.now || n.remaining < 1;
+    return <div className="detail-grid food-details">
+    <section className="card"><Tag>{food.category}</Tag><h2>{food.name}</h2><p className="pack-contents">{food.contents}</p><p>{food.donor} · {food.area}</p>
+      <dl className="detail-list"><div><dt>Available</dt><dd>{n.remaining} packs</dd></div><div><dt>Donor pickup window</dt><dd>{time(food.pickupStart)}–{time(food.pickupEnd)}</dd></div><div><dt>Dietary preference</dt><dd>{food.dietary} · donor provided</dd></div></dl>
+      <h3>Ingredients & allergens</h3><p>{food.ingredients}</p><h3>Packaging & storage</h3><p>{food.storage}</p><p className="fine-print">Review the details for your household. A dietary label does not guarantee food is free of allergens.</p>
     </section>
-  );
+    <section className="card reservation-panel">
+      {s.selectedId ? <><h2>{activeDelivery(s) ? "You already have a reservation" : "Your delivery record"}</h2><p>One food selection is handled per delivery. Review your existing delivery before making further plans.</p><ButtonLink href="/recipient/delivery">View my delivery</ButtonLink></> : unavailable ? <><h2>Pickup is no longer available</h2><p>This offer cannot be reserved. Choose another available listing.</p><ButtonLink href="/recipient">Browse food</ButtonLink></> : <form onSubmit={e => {
+                e.preventDefault();
+                if (!fit.eligible) {
+                    setError(fit.reasons.join(". "));
+                    return;
+                }
+                if (!review) {
+                    setReview(true);
+                    setError("");
+                    requestAnimationFrame(() => reviewHeading.current?.focus());
+                    return;
+                }
+                act({ type: "reserve", listingId: food.id, quantity, pointId, start: 1070, end, reviewed: true });
+                router.push("/recipient/delivery");
+            }}>
+        <span className="eyebrow">{review ? "2 OF 2 · REVIEW" : "1 OF 2 · YOUR SELECTION"}</span>
+        <h2 ref={reviewHeading} tabIndex={-1}>{review ? "Review your reservation" : "Choose what works for you"}</h2>
+        {review ? <><dl className="detail-list"><div><dt>Food</dt><dd>{food.name}</dd></div><div><dt>Quantity</dt><dd>{quantity} packs · {food.contents}</dd></div><div><dt>Public handoff point</dt><dd>{point.name}, {point.area} · {point.directions}</dd></div><div><dt>Your availability</dt><dd>17:50–{time(end)}</dd></div></dl><p>By reserving, you accept this food and quantity based on the ingredient and packaging details shown.</p></> : <>
+          <label>Packs to reserve<input type="number" min="1" max={Math.min(n.remaining, 40)} value={quantity} onChange={e => setQuantity(Number(e.target.value))} required/></label>
+          <label>Public handoff point<select value={pointId} onChange={e => setPointId(e.target.value as PointId)}>{handoffPoints.map(p => <option key={p.id} value={p.id}>{p.name} · {p.area}</option>)}</select></label>
+          <label>I can meet between<select value={end} onChange={e => setEnd(Number(e.target.value))}><option value={1100}>17:50–18:20</option><option value={1110}>17:50–18:30</option><option value={1080}>17:50–18:00</option></select></label>
+          <p className="fine-print">Someone you trust can help you review and reserve. Your home address is not needed.</p>
+        </>}
+        {!fit.eligible && <p className="alert error" role="alert">{fit.reasons.join(". ")}.</p>}
+        {error && fit.eligible && <p className="alert error" role="alert">{error}</p>}
+        <div className="reservation-note"><strong>Volunteer delivery is not yet confirmed.</strong><p>We will look for a volunteer after you reserve. Wait for assignment and arrival updates before travelling.</p></div>
+        <button className="button primary" disabled={!fit.eligible}>{review ? `Reserve ${quantity} ${quantity === 1 ? "pack" : "packs"}` : "Review reservation"}<ArrowRight size={18} aria-hidden="true"/></button>
+        {review && <button className="button text" type="button" onClick={() => setReview(false)}>Edit selection</button>}
+      </form>}
+    </section>
+  </div>;
 }
 export function Delivery() {
-  const { state: s, act } = useDemo();
-  const r = s.request,
-    match = matches(s)[0];
-  const [reviewed, setReviewed] = useState(false),
-    [checked, setChecked] = useState(false),
-    [quantity, setQuantity] = useState(
-      s.picked || s.request.confirmed || suggested(s),
-    ),
-    [help, setHelp] = useState(false);
-  return (
-    <div className="narrow-content">
-      <section className="collection-card">
-        <span className="eyebrow">YOUR PRIVATE DIRECT HANDOFF · FR-041</span>
-        <h2>
-          {s.status === "received"
-            ? `${s.received} packs received`
-            : ["closed", "rejected"].includes(s.status)
-              ? "Delivery not available"
-            : r.confirmed
-              ? `${r.confirmed} of ${r.quantity} packs reserved`
-              : s.status === "available"
-                ? `${suggested(s)} of ${r.quantity} packs suggested`
-                : "Waiting for a suitable offer"}
-        </h2>
-        <p>
-          {s.status === "received"
-            ? "Receipt recorded. Thank you for closing the loop."
-            : s.status === "arrived"
-              ? "Your volunteer has arrived. Check the packs and confirm what you receive."
-            : s.status === "transit"
-              ? "The volunteer is on the way. Your receipt is still unconfirmed."
-            : ["closed", "rejected"].includes(s.status)
-              ? "This run is closed. Review the update below before making any travel plans."
-            : s.status === "available"
-              ? "Review the actual amount and ingredients. Only accept if it works for you."
-              : r.confirmed
-                ? "A volunteer carries only your agreed quantity. Please wait for the arrival update."
-                : "No delivery is confirmed. Please do not travel yet."}
-        </p>
-        <Tag>
-          {s.status === "received"
-            ? "Receipt confirmed"
-            : r.status === "accepted"
-              ? "Quantity accepted"
-              : r.status}
-        </Tag>
+    const { state: s, act } = useDemo();
+    const food = currentListing(s), fit = matches(s)[0], point = handoffPoint(s);
+    const [checked, setChecked] = useState(false), [quantity, setQuantity] = useState(s.picked || s.request.quantity), [cancel, setCancel] = useState(false);
+    if (!food)
+        return <section className="card narrow-content"><Empty title="No deliveries yet">Choose available food and reserve the quantity that works for you.</Empty><ButtonLink href="/recipient">Browse available food</ButtonLink></section>;
+    const closed = ["closed", "rejected"].includes(s.status);
+    const titles: Record<string, string> = { reserved: "Finding a volunteer", assigned: "Your volunteer is assigned", ready: "Pickup checked", transit: "Your food is on the way", arrived: "Your volunteer has arrived", received: `${s.received} packs received`, closed: "Delivery cancelled", rejected: "Delivery could not be completed" };
+    return <div className="detail-grid">
+    <div className="delivery-main">
+      <section className={`delivery-summary ${closed ? "delivery-closed" : ""}`} aria-live="polite"><span className="eyebrow">YOUR DELIVERY · FR-041</span><h2>{titles[s.status]}</h2><p>{food.name} · {closed ? s.request.quantity : s.request.confirmed} packs {s.status === "received" ? "selected" : closed ? "originally selected" : "reserved"}</p>
+        {s.status === "reserved" && <p>Your food is reserved. No volunteer has accepted yet; delivery is not confirmed. Please wait.</p>}
+        {["assigned", "ready", "transit", "arrived"].includes(s.status) && <div className="volunteer-summary"><strong>Nimali</strong><span>{fit.vehicle}</span><span>Estimated arrival {time(fit.arrival)}</span></div>}
+        {closed && <p>{s.issue} {s.picked ? `${s.picked} collected packs remain unconfirmed. Follow-up is unresolved.` : "No food was recorded as received."}</p>}
+        {s.status === "received" && <p>Receipt confirmed. {s.picked > s.received ? `${s.picked - s.received} collected pack(s) remain unconfirmed.` : "Thank you for completing the handoff."}</p>}
+        <small>Last update {s.events.at(-1)?.time}</small>
       </section>
-      <section className="card">
-        {["closed", "rejected"].includes(s.status) ? (
-          <p className="alert error" role="status">
-            {s.issue} Food unavailable for this run. Please do not travel. No
-            receipt is confirmed.
-          </p>
-        ) : s.status === "draft" ? (
-          <>
-            <h2>Your request is saved.</h2>
-            <p>
-              {r.quantity} packs requested. A donor must publish a suitable
-              offer before there can be a match.
-            </p>
-          </>
-        ) : (
-          <>
-            <h2>
-              {s.status === "received"
-                ? "Your handoff is complete."
-                : s.status === "available"
-                  ? "Does this suggestion work for you?"
-                  : "Your direct delivery"}
-            </h2>
-            <h3>Ingredients & suitability</h3>
-            <p>{s.ingredients}</p>
-            <div className="info-box">
-              <MapPin size={21} />
-              <div>
-                <strong>Your agreed public point</strong>
-                <small>
-                  Library forecourt, Maradana · beside the noticeboard
-                  · 17:50–{time(s.cutoff)}
-                </small>
-              </div>
-            </div>
-            {s.status === "available" && (
-              <>
-                <p>
-                  {suggested(s)} packs suggested from {s.quantity} offered.{" "}
-                  {suggested(s) < r.quantity
-                    ? "This is less than requested. You can accept or decline without a penalty."
-                    : "Only your requested amount is reserved; remaining food stays with the donor."}
-                </p>
-                {!match.eligible && (
-                  <p className="alert error">
-                    No feasible delivery. {match.reasons.join(". ")} Do not
-                    travel.
-                  </p>
-                )}
-                <label className="checkbox-label">
-                  <input
-                    type="checkbox"
-                    checked={reviewed}
-                    onChange={(e) => setReviewed(e.target.checked)}
-                  />
-                  I reviewed the ingredients and actual quantity, and this
-                  suggestion works for me.
-                </label>
-                <button
-                  className="button primary"
-                  disabled={!reviewed || !match.eligible}
-                  onClick={() => act({ type: "respond", accept: true })}
-                >
-                  Accept suggested quantity <Check size={18} />
-                </button>
-                <button
-                  className="button text"
-                  onClick={() => act({ type: "respond", accept: false })}
-                >
-                  Decline suggestion
-                </button>
-              </>
-            )}
-            {s.status === "reserved" && (
-              <p className="alert">
-                Your quantity is reserved. No volunteer has accepted yet. This
-                is not an arrival promise; please wait.
-              </p>
-            )}
-            {["assigned", "ready"].includes(s.status) && (
-              <p className="alert">
-                {match.name} accepted the run. Estimated arrival{" "}
-                {time(match.arrival)}. The donor and volunteer still need to
-                check pickup.
-              </p>
-            )}
-            {s.status === "transit" && (
-              <p className="alert">
-                {s.picked} packs are on the way. Estimated arrival{" "}
-                {time(match.arrival)}. Wait for the arrival update.
-              </p>
-            )}
-            {s.status === "arrived" && (
-              <>
-                <p className="alert">
-                  The volunteer has reached your agreed public point. Check the
-                  labels, seals and actual quantity before confirming receipt.
-                </p>
-                <label>
-                  Quantity actually received · packs
-                  <input
-                    type="number"
-                    min="1"
-                    max={s.picked}
-                    value={quantity}
-                    onChange={(e) => setQuantity(Number(e.target.value))}
-                  />
-                </label>
-                <label className="checkbox-label">
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    onChange={(e) => setChecked(e.target.checked)}
-                  />
-                  I received and checked this quantity; it is suitable to
-                  accept.
-                </label>
-                <button
-                  className="button primary"
-                  disabled={
-                    !checked ||
-                    !Number.isInteger(quantity) ||
-                    quantity < 1 ||
-                    quantity > s.picked
-                  }
-                  onClick={() => act({ type: "receive", quantity })}
-                >
-                  Confirm food received <Check size={18} />
-                </button>
-                <button
-                  className="button text danger"
-                  onClick={() =>
-                    act({
-                      type: "issue",
-                      reason: "Recipient could not accept the delivered food",
-                    })
-                  }
-                >
-                  Food is unsuitable · stop handoff
-                </button>
-              </>
-            )}
-            {s.status === "received" && (
-              <>
-                <p className="alert">
-                  {s.received} packs received.{" "}
-                  {s.received < s.picked
-                    ? `${s.picked - s.received} pack(s) have not been confirmed as received.`
-                    : ""}
-                </p>
-                <button
-                  className="button secondary"
-                  disabled={s.feedback.includes("Recipient")}
-                  onClick={() => act({ type: "feedback", role: "Recipient" })}
-                >
-                  {s.feedback.includes("Recipient")
-                    ? "Feedback recorded"
-                    : "Confirm handoff details were clear"}
-                </button>
-              </>
-            )}
-            {["reserved", "assigned", "ready"].includes(s.status) && (
-              <button
-                className="button text"
-                onClick={() => act({ type: "respond", accept: false })}
-              >
-                Decline before pickup
-              </button>
-            )}
-            <small className="muted">
-              Last update {s.events.at(-1)?.time}
-            </small>
-          </>
-        )}
-        <button
-          className="button text"
-          onClick={() => setHelp(!help)}
-          aria-expanded={help}
-        >
-          Need help with the handoff?
-        </button>
-        {help && (
-          <p className="alert">
-            Someone you trust can help review the details. Check the agreed
-            public point and wait for the volunteer’s arrival update.
-          </p>
-        )}
-      </section>
+      {["transit", "arrived"].includes(s.status) && <RouteArt />}
+      {s.status === "arrived" && <section className="card"><h2>Check your food before confirming</h2><p>Check the labels, packaging and actual quantity. Accept only food that works for you.</p>
+        <label>Quantity actually received · packs<input type="number" min="1" max={s.picked} value={quantity} onChange={e => setQuantity(Number(e.target.value))}/></label>
+        <label className="checkbox-label"><input type="checkbox" checked={checked} onChange={e => setChecked(e.target.checked)}/>I received and checked this quantity; it is suitable to accept.</label>
+        <button className="button primary" disabled={!checked || !Number.isInteger(quantity) || quantity < 1 || quantity > s.picked} onClick={() => act({ type: "receive", quantity })}>Confirm food received <Check size={18}/></button>
+        <button className="button text danger" onClick={() => act({ type: "issue", reason: "Recipient could not accept the delivered food" })}>Food is unsuitable · stop handoff</button>
+      </section>}
+      {!closed && <section className="card"><h2>Delivery progress</h2><Progress state={s}/></section>}
     </div>
-  );
+    <section className="card delivery-details"><h2>Handoff details</h2><dl className="detail-list"><div><dt>Your food</dt><dd>{food.name}<small>{food.contents}</small></dd></div><div><dt>Public handoff point</dt><dd>{point.name}, {point.area}<small>{point.directions}</small></dd></div><div><dt>Your availability</dt><dd>{time(s.request.start)}–{time(s.request.end)}</dd></div></dl><h3>Ingredients & allergens</h3><p>{food.ingredients}</p><h3>Packaging & storage</h3><p>{food.storage}</p>
+      {["reserved", "assigned", "ready"].includes(s.status) && <><button className="button text" onClick={() => setCancel(!cancel)} aria-expanded={cancel}>Cancel reservation</button>{cancel && <div className="alert"><p>This releases the food reservation and stops this delivery.</p><button className="button secondary" onClick={() => act({ type: "decline" })}>Confirm cancellation</button><button className="button text" onClick={() => setCancel(false)}>Keep reservation</button></div>}</>}
+      {s.status === "received" && <><button className="button secondary" disabled={s.feedback.includes("Recipient")} onClick={() => act({ type: "feedback", role: "Recipient" })}>{s.feedback.includes("Recipient") ? "Feedback recorded" : "Confirm handoff details were clear"}</button><ButtonLink href="/recipient/impact" secondary>View shared impact</ButtonLink></>}
+      <details><summary>Need help with the handoff?</summary><p>Someone you trust can help review these details. Wait for the arrival update before travelling to your agreed public point.</p></details>
+    </section>
+  </div>;
 }

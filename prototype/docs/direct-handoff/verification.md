@@ -1,5 +1,9 @@
 # Current three-role engineering verification
 
+## Evidence boundary: browse-first decision · 13 December 2026
+
+The [browse-first experience](../../../round%202/browse-first-experience.md) and [revision checklist](../browse-first/phase.md) are now the design target: text-only food cards, no food images, listing selection and one-step reservation followed by volunteer tracking/actual receipt. The new flow is now implemented locally. All results/screenshots/hosting records below describe earlier code; current catalogue checks and screenshots are recorded in the linked browse-first checklist. No human usability findings or current hosting verification are claimed.
+
 [Roadmap](../roadmap.md) · [Revision checklist](phase.md) · [Approved decision](../../../round%202/direct-handoff-decision.md)
 
 Verification history: 12–13 December 2026, Asia/Colombo. The latest team-free revision is verified locally; the hosted release predates it. Active app: prototype/app-v2, Node 24.11.1 / Next.js 16.5.1. Earlier V1 and four-role V2 evidence is historical and does not replace these direct-flow checks.
@@ -91,3 +95,7 @@ Checks after final source changes:
 Screenshots visually inspected: [welcome](../submission-ui/welcome-mobile.png), [registration](../submission-ui/registration-mobile.png), [sign-in](../submission-ui/sign-in-mobile.png), [account phone](../submission-ui/account-390.png), [account desktop](../submission-ui/account-1440.png), [donor impact phone](../submission-ui/donor-impact-390.png), [donor impact desktop](../submission-ui/donor-impact-1440.png), [recipient impact](../submission-ui/final-recipient-impact.png) and [reviewer information](../submission-ui/reviewer-tools.png). [Scenario milestones/results](../submission-ui/normal-result.json) are recorded separately from previous audits.
 
 Current decisions, README, agent/UI/build guidance, roadmap, scope and phase/testing instructions are updated. No real-person usability evidence is claimed. The user deleted the earlier Vercel project and began a new Git import. This latest polish is local, not yet pushed or verified on hosting; final public access, report/video and portal submission remain open.
+
+## Always-visible welcome roles · 13 December 2026
+
+Removed the welcome disclosure/dropdown. Explore without signing up is a static heading; all three role cards are immediately visible and retain their existing one-click entry. Current UI guidance, access instructions and regression selectors are updated. Production build including TypeScript and targeted ESLint passed. The existing full-scenario Edge test passed in 18.2 seconds, asserting that all three role buttons are visible before interaction and completing the handoff. [Mobile screenshot](../submission-ui/welcome-roles-mobile.png) was visually inspected. This refinement is local and has not yet been pushed or verified on hosting.

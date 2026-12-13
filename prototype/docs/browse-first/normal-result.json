@@ -1,0 +1,139 @@
+{
+  "baseURL": "http://127.0.0.1:3200",
+  "finalState": {
+    "version": 3,
+    "status": "received",
+    "selectedId": "offer-4",
+    "listings": [
+      {
+        "id": "bread",
+        "name": "Sealed bread packs",
+        "category": "Bakery",
+        "contents": "4 plain bread rolls per pack",
+        "quantity": 12,
+        "ingredients": "Wheat flour, water, yeast, salt. Contains gluten; may contain sesame.",
+        "storage": "Sealed and labelled. Keep dry; use this evening.",
+        "dietary": "Vegan",
+        "donor": "Pettah neighbourhood bakery",
+        "area": "Pettah",
+        "pickupPoint": "Front counter",
+        "pickupStart": 1055,
+        "pickupEnd": 1075,
+        "sealed": true
+      },
+      {
+        "id": "produce",
+        "name": "Mixed vegetable packs",
+        "category": "Produce",
+        "contents": "Carrots, beans and pumpkin · 500 g per pack",
+        "quantity": 6,
+        "ingredients": "Carrots, green beans, pumpkin. Packed separately from other foods; cross-contact information not provided.",
+        "storage": "Washed, sealed packs. Refrigerate on receipt; cook before eating.",
+        "dietary": "Vegan",
+        "donor": "Maradana produce stall",
+        "area": "Maradana",
+        "pickupPoint": "Labelled collection counter",
+        "pickupStart": 1060,
+        "pickupEnd": 1090,
+        "sealed": true
+      },
+      {
+        "id": "rice",
+        "name": "Vegetable rice packs",
+        "category": "Prepared food",
+        "contents": "1 individual portion per sealed pack",
+        "quantity": 5,
+        "ingredients": "Rice, carrots, beans, egg, milk, salt. Contains egg and milk; may contain soy.",
+        "storage": "Freshly packed for this evening. Keep in an insulated carrier and eat promptly after handoff.",
+        "dietary": "Vegetarian",
+        "donor": "Pettah community kitchen",
+        "area": "Pettah",
+        "pickupPoint": "Collection desk",
+        "pickupStart": 1055,
+        "pickupEnd": 1080,
+        "sealed": true
+      },
+      {
+        "name": "Evening bread packs",
+        "category": "Bakery",
+        "contents": "4 plain bread rolls per pack",
+        "quantity": 12,
+        "ingredients": "Wheat flour, water, yeast, salt. Contains gluten; may contain sesame.",
+        "storage": "Sealed and labelled. Keep dry; use this evening.",
+        "dietary": "Vegan",
+        "donor": "Pettah Bakery",
+        "area": "Pettah",
+        "pickupPoint": "Front counter",
+        "pickupStart": 1055,
+        "pickupEnd": 1075,
+        "sealed": true,
+        "id": "offer-4"
+      }
+    ],
+    "request": {
+      "quantity": 4,
+      "confirmed": 4,
+      "pointId": "library",
+      "start": 1070,
+      "end": 1100
+    },
+    "vehicle": 8,
+    "late": false,
+    "now": 1085,
+    "picked": 4,
+    "received": 4,
+    "issue": "",
+    "feedback": [
+      "Donor",
+      "Recipient",
+      "Volunteer"
+    ],
+    "events": [
+      {
+        "time": "17:30",
+        "text": "Available food updated"
+      },
+      {
+        "time": "17:30",
+        "text": "Donor published Evening bread packs: 12 packs"
+      },
+      {
+        "time": "17:30",
+        "text": "Recipient reserved 4 packs of Evening bread packs; finding a volunteer"
+      },
+      {
+        "time": "17:32",
+        "text": "Nimali accepted the 4-pack delivery"
+      },
+      {
+        "time": "17:45",
+        "text": "Donor checked 4 packs of Evening bread packs at pickup"
+      },
+      {
+        "time": "17:45",
+        "text": "Volunteer collected 4 packs; receipt is unconfirmed"
+      },
+      {
+        "time": "18:03",
+        "text": "Volunteer arrived at the agreed public point; awaiting recipient receipt"
+      },
+      {
+        "time": "18:05",
+        "text": "Recipient confirmed 4 packs received; handoff credited once"
+      },
+      {
+        "time": "18:05",
+        "text": "Recipient confirmed handoff details were clear"
+      },
+      {
+        "time": "18:05",
+        "text": "Volunteer confirmed handoff details were clear"
+      },
+      {
+        "time": "18:05",
+        "text": "Donor confirmed handoff details were clear"
+      }
+    ]
+  },
+  "browserErrors": []
+}

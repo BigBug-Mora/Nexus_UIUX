@@ -1,10 +1,16 @@
 # Round 2 agent instructions
 
+## Latest agreed direction · 13 December 2026
+
+Follow the [browse-first experience](browse-first-experience.md): recipients browse **text-only available-food cards, with no food images**, review details, select quantity and a public handoff point/window, reserve, then track volunteer delivery and confirm receipt. This replaces generic request-first / suggested-offer acceptance in the target design. The original proposal is historical, not a redesign constraint. Exactly Donor, Volunteer and Recipient remain.
+
+**Implemented locally:** the browse-first catalogue, listing-specific reservation and revised role workspaces now replace the request-first baseline. Current routes and walkthrough are in the V2 README. Local checks pass: 13 model/account tests, seven Edge browser scenarios, lint, TypeScript and production build. See the linked revision checklist for evidence; real-person validation, translations, report/video, hosting verification and submission remain separate. Earlier results remain labelled as baseline evidence.
+
 We are working on **NEXUS 2026 UI/UX Round 2: DEVELOP - Build & Test Your Prototype**. This file provides the context, intended folder structure and reading order needed to continue independently. Return to [repository guidance](../agent.md) when working outside this folder.
 
 ## Current submission wording
 
-Use product-focused account and delivery copy. Repeated prototype disclosures belong in Reviewer tools (/demo) and submission documentation. Remove the top reviewer bar; use footer access. Keep no-registration exploration, reset/role switching, food checks, quantities and recipient-confirmed receipt. The [approved copy decision](direct-handoff-decision.md) supersedes earlier header/disclosure placement. Latest local polish is not yet pushed or verified on hosting. The user deleted the old Vercel project and began a new Git import; earlier deployment records are historical.
+Use product-focused account and delivery copy. Repeated prototype disclosures belong in Reviewer tools (/demo) and submission documentation. Remove the top reviewer bar; use footer access. Keep no-registration exploration, reset/role switching, food checks, quantities and recipient-confirmed receipt. The [approved copy decision](direct-handoff-decision.md) supersedes earlier header/disclosure placement. Latest browse-first hosting verification remains open; Git publication is distinct from deployment. The user deleted the old Vercel project and began a new Git import; earlier deployment records are historical.
 
 ## Read these linked documents
 
@@ -14,7 +20,8 @@ Use product-focused account and delivery copy. Repeated prototype disclosures be
 | [Main roadmap](../prototype/docs/roadmap.md) | **Major guidance document:** phase order, dependencies, checklists and completion evidence. Start implementation here. |
 | [Extracted brief](brief-extracted.md) | Competition requirements, deliverables, testing, rubric and uncertainties, with PDF page references. |
 | [Step-by-step guide](step-by-step-guide.md) | Detailed experience, demo rules, setup, matching, gamification, tests, report and submission procedure. |
-| [UI guidance](ui.md) | Image-based visual direction, exact source colors, components and responsive/accessibility refinements. |
+| [Browse-first experience](browse-first-experience.md) | Current catalogue/reservation and role-workspace specification; original proposal is historical. |
+| [UI guidance](ui.md) | Text-only food cards, source palette, components and responsive/accessibility guidance. |
 | [Official Round 2 brief](NEXUS-2026-UIUX-Round-2-Brief.pdf) | Authoritative competition document. |
 | [Separate team notice](NEXUS_UIUX_Round2.pdf) | Submission notice, including an early-bonus statement not quantified in the brief. |
 | [Round 1 proposal](../proposal/round-1-proposal.md) | Outdated concept/reference material; refine freely within the challenge. |
@@ -61,8 +68,8 @@ All file references should be clickable relative Markdown links when targets exi
 ## Product and implementation boundaries
 
 - Follow the [approved direct-handoff decision](direct-handoff-decision.md). Exactly three roles: **Donor, Volunteer and Recipient**. No receiving-partner account, community-centre stock, coordinator allocation or receipt gate.
-- Core journey: donor offer → recipient reviews and accepts actual suggested quantity → reservation → volunteer accepts feasible run → donor confirms pickup handover → volunteer confirms pickup and arrival → recipient checks and confirms actual receipt → impact/feedback.
-- One fictional Colombo run links one donor, volunteer and recipient. Default: 12 offered, 4 requested/accepted/reserved, 4 carried and received, 8 remain outside the run. Pickup 17:45 within 17:35–17:55; arrival 18:03 within recipient window 17:50–18:20. A partial suggestion needs explicit recipient acceptance.
+- Target core journey: donor listing → recipient browses text-only cards (no food images), reviews food and selects actual quantity/public point/window → explicit reservation → volunteer accepts feasible delivery → donor checks handover → volunteer confirms pickup/arrival → recipient checks actual receipt → impact/feedback. The request-first implementation is the historical baseline; V2 now implements the browse-first journey.
+- One fictional Colombo run links one donor, volunteer and recipient. Target: 12 offered, 4 selected/reserved, 4 carried and received, 8 available. Pickup 17:45 within 17:35–17:55; illustrative arrival 18:03 within recipient window 17:50–18:20. Show actual selectable availability before reservation; no silent reduction or repeated suggestion-acceptance gate. Distinct catalogue listings need selection-dependent state.
 - Active app: prototype/app-v2. Preserve prototype/app and historical engineering evidence. V2 has role home pages and separate task routes; reviewer tools are separate from ordinary product navigation.
 - Local registration accepts any valid email address, without an @foodrelay.demo restriction; saved accounts must retain that support after refresh. The shared header omits “FICTIONAL PROTOTYPE · V2” with Reviewer tools in the footer.
 - Next.js/TypeScript, mobile-first, fictional data, local demo accounts and versioned localStorage. No production backend/authentication, SMS, live routing or model API. No-account entry must remain available to reviewers. Different browsers/devices do not synchronize.
@@ -70,7 +77,7 @@ All file references should be clickable relative Markdown links when targets exi
 - Before-pickup cancellation releases reserved food; the 17:55 no-backup case closes and tells the recipient not to travel. After-pickup failure leaves carried food unconfirmed; never automatically put it back into donor availability or award success.
 - The fictional agreed handoff point is public; no real home address or public recipient list. Exact directions belong in the recipient view and assigned volunteer run. Use the label Recipient instead of Community member.
 - Missions, points, badges and impact remain in scope. The user removed community teams and all leaderboards on 13 December 2026; do not restore them. This intentionally departs from the brief’s leaderboard requirement; disclose that in the report. No speed/volume incentive or penalty for safe refusal. No recipient hardship ranking.
-- A trusted person may assist with the same recipient request form. This is not a fourth coordinator account. English-only V2 still needs Sinhala/Tamil integration and fluent review.
+- A trusted person may assist with the same recipient food-selection/reservation flow. This is not a fourth coordinator account. English-only V2 still needs Sinhala/Tamil integration and fluent review.
 
 ## Phase and checkbox workflow
 

@@ -142,13 +142,13 @@ export function Welcome() {
           <Link href="/login" className="button secondary">
             I already have an account <ArrowRight size={18} />
           </Link>
-          <details className="explore-entry">
-            <summary>Explore without signing up</summary>
+          <section className="explore-entry" aria-labelledby="explore-heading">
+            <h3 id="explore-heading">Explore without signing up</h3>
             <fieldset disabled={!ready}>
               <legend className="sr-only">Choose a role</legend>
               <RoleChoices onChoose={start} />
             </fieldset>
-          </details>
+          </section>
         </div>
       </main>
       <footer className="public-footer">

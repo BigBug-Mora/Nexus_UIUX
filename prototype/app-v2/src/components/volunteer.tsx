@@ -1,235 +1,39 @@
 "use client";
 import { useRef, useState } from "react";
-import { ArrowRight, Check, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { useDemo } from "@/demo/provider";
-import { matches, time } from "@/demo/model";
-import {
-  ButtonLink,
-  CareNote,
-  Empty,
-  RouteArt,
-  RunSummary,
-  Status,
-} from "./ui";
+import { currentListing, handoffPoint, matches, time } from "@/demo/model";
+import { ButtonLink, CareNote, Empty, RouteArt, RunSummary, Status } from "./ui";
 export function Runs() {
-  const { state: s, act } = useDemo();
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [checking, setChecking] = useState(false),
-    [reason, setReason] = useState("Food or packaging is unsuitable");
-  const candidates = matches(s),
-    match = candidates[0];
-  if (["draft", "available"].includes(s.status))
-    return (
-      <section className="card narrow-content">
-        <Empty title="No accepted recipient match yet.">
-          A donor must publish food and the recipient must accept the actual
-          quantity before you can take this run.
-        </Empty>
-        <ButtonLink href="/volunteer">Back to my home</ButtonLink>
+    const { state: s, act } = useDemo();
+    const dialog = useRef<HTMLDialogElement>(null);
+    const [checked, setChecked] = useState(false), [reason, setReason] = useState("Food or packaging is unsuitable");
+    const food = currentListing(s), fit = matches(s)[0], point = handoffPoint(s);
+    if (!food)
+        return <section className="card narrow-content"><Empty title="No deliveries to accept yet">When a recipient reserves food, a suitable delivery will appear here.</Empty><CareNote /></section>;
+    const assigned = ["assigned", "ready", "transit", "arrived"].includes(s.status), closed = ["closed", "rejected"].includes(s.status);
+    return <div className="detail-grid">
+    <div className="delivery-main">
+      {assigned && <section className="current-stop"><span className="eyebrow">{["assigned", "ready"].includes(s.status) ? "CURRENT STOP · PICKUP" : "CURRENT STOP · HANDOFF"}</span><h2>{["assigned", "ready"].includes(s.status) ? food.donor : point.name}</h2><p>{["assigned", "ready"].includes(s.status) ? `${food.area} · ${food.pickupPoint} · ${time(food.pickupStart)}–${time(food.pickupEnd)}` : `${point.area} · ${point.directions} · ${time(s.request.start)}–${time(s.request.end)}`}</p>
+        {s.status === "assigned" && <p>Ask the donor to check the agreed {s.request.confirmed} packs and confirm handover before you collect.</p>}
+        {s.status === "ready" && <><label className="checkbox-label"><input type="checkbox" checked={checked} onChange={e => setChecked(e.target.checked)}/>The agreed quantity, packaging and labels match the donor’s handover.</label><button className="button primary" disabled={!checked} onClick={() => act({ type: "pickup" })}>Confirm pickup <Check size={18}/></button></>}
+        {s.status === "transit" && <><p>{s.picked} packs collected. Estimated arrival {time(fit.arrival)}.</p><button className="button primary" onClick={() => act({ type: "arrive" })}>I’ve reached the handoff point <Check size={18}/></button></>}
+        {s.status === "arrived" && <p role="status">Arrival recorded. Ask the recipient to check the food and confirm the actual quantity received. Arrival alone does not complete delivery.</p>}
+      </section>}
+      <section className="card"><div className="card-heading"><h2>{s.status === "reserved" ? "Delivery available" : "Delivery details"}</h2><Status state={s}/></div><RunSummary state={s}/>
+        <p>{food.contents}</p><h3>Ingredients & allergens</h3><p>{food.ingredients}</p><h3>Packaging & storage</h3><p>{food.storage}</p>
+        {!closed && <details><summary>Why this delivery fits</summary><p>{fit.eligible ? `The ${s.request.quantity}-pack load fits your ${fit.load}-pack insulated carrier and both time windows. Estimated handoff is ${fit.buffer} minutes before the recipient’s cutoff.` : fit.reasons.join(". ")}</p><p>Estimated travel from pickup to handoff: {fit.arrival - fit.pickup} minutes. Arrival times are estimates.</p></details>}
+        {assigned && <details><summary>Private handoff directions</summary><p>Pickup: {food.donor}, {food.area}, {food.pickupPoint}. Handoff: {point.name}, {point.area}, {point.directions}.</p></details>}
+        {s.status === "reserved" && <button className="button primary" disabled={!fit.eligible} onClick={() => act({ type: "accept" })}>Accept delivery <ArrowRight size={18}/></button>}
+        {s.status === "received" && <><p className="alert">Recipient confirmed {s.received} packs received. {s.received < s.picked && `${s.picked - s.received} pack(s) remain unconfirmed.`}</p><ButtonLink href="/volunteer/impact">See your impact</ButtonLink><button className="button secondary" disabled={s.feedback.includes("Volunteer")} onClick={() => act({ type: "feedback", role: "Volunteer" })}>{s.feedback.includes("Volunteer") ? "Feedback recorded" : "Confirm handoff details were clear"}</button></>}
+        {closed && <p className="alert error" role="status">{s.issue} No recipient receipt or success credit recorded. {s.picked > 0 && `${s.picked} collected packs remain unconfirmed; follow-up is unresolved.`}</p>}
       </section>
-    );
-  return (
-    <div className="detail-grid">
-      <section className="card route-card">
-        <RouteArt />
-        <div className="route-content">
-          <div className="card-heading">
-            <h2>Donor → recipient</h2>
-            <Status state={s} />
-          </div>
-          <RunSummary state={s} />
-          <details>
-            <summary>Why this match?</summary>
-            <p>
-              {match.eligible
-                ? "This pickup fits your carrying capacity and both handoff windows."
-                : "This pickup cannot be completed within the current requirements."}{" "}
-              Matches also consider the recipient’s food preferences and ingredient details.
-            </p>
-            {candidates.map((c) => (
-              <div className="candidate" key={c.name}>
-                <strong>
-                  {c.name} · {c.eligible ? "Eligible" : "Unavailable"}
-                </strong>
-                <small>
-                  {c.vehicle} · {c.load} packs · arrival {time(c.arrival)}
-                </small>
-                <p>
-                  {c.eligible
-                    ? `${c.buffer} minutes before the recipient’s cutoff. Recipient acceptance does not guarantee a completed delivery.`
-                    : c.reasons.join(". ")}
-                </p>
-              </div>
-            ))}
-          </details>
-          {["assigned", "ready", "transit", "arrived"].includes(s.status) && (
-            <details>
-              <summary>Private handoff directions</summary>
-              <p>
-                Collect at the Pettah bakery front counter. Deliver to the
-                library forecourt in Maradana, beside the noticeboard.
-              </p>
-            </details>
-          )}
-          {s.status === "reserved" && (
-            <button
-              className="button primary"
-              disabled={!match.eligible}
-              onClick={() => act({ type: "accept" })}
-            >
-              Accept pickup <ArrowRight size={18} />
-            </button>
-          )}
-          {s.status === "assigned" && (
-            <p className="alert">
-              Run accepted. Ask the donor to confirm the {s.request.confirmed}
-              -pack pickup check in their My offers page before you collect.
-            </p>
-          )}
-          {s.status === "ready" && (
-            <>
-              <label className="checkbox-label">
-                <input
-                  type="checkbox"
-                  checked={checking}
-                  onChange={(e) => setChecking(e.target.checked)}
-                />
-                The agreed quantity, seals and labels match the donor’s
-                handover.
-              </label>
-              <button
-                className="button primary"
-                disabled={!checking}
-                onClick={() => act({ type: "pickup" })}
-              >
-                Confirm pickup <Check size={18} />
-              </button>
-            </>
-          )}
-          {s.status === "transit" && (
-            <>
-              <p className="alert">
-                {s.picked} packs on the way. Arrival estimate{" "}
-                {time(match.arrival)}. Receipt and points remain unconfirmed.
-              </p>
-              <button
-                className="button primary"
-                onClick={() => act({ type: "arrive" })}
-              >
-                I’ve reached the handoff point <Check size={18} />
-              </button>
-            </>
-          )}
-          {s.status === "arrived" && (
-            <p className="alert" role="status">
-              Arrival recorded. The recipient must check the packs and confirm
-              the actual amount received. Your arrival alone earns no completion
-              points.
-            </p>
-          )}
-          {s.status === "received" && (
-            <>
-              <p className="alert">
-                Recipient confirmed {s.received} packs received. Thank you for
-                completing the direct handoff.
-              </p>
-              <ButtonLink href="/volunteer/impact">See your impact</ButtonLink>
-              <button
-                className="button text"
-                disabled={s.feedback.includes("Volunteer")}
-                onClick={() => act({ type: "feedback", role: "Volunteer" })}
-              >
-                {s.feedback.includes("Volunteer")
-                  ? "Feedback recorded"
-                  : "Confirm handoff details were clear"}
-              </button>
-            </>
-          )}
-          {["assigned", "ready"].includes(s.status) && (
-            <button
-              className="button text danger"
-              onClick={() => dialog.current?.showModal()}
-            >
-              Cancel pickup · no penalty
-            </button>
-          )}
-          {["closed", "rejected"].includes(s.status) && (
-            <p className="alert error" role="status">
-              {s.issue} No recipient receipt or success credit was recorded.
-            </p>
-          )}
-          <CareNote />
-        </div>
-      </section>
-      <section className="card trip-card">
-        <span className="eyebrow">CARE COMES FIRST</span>
-        <h2>Stop if something isn’t right.</h2>
-        <div className="info-box">
-          <ShieldCheck />
-          <p>
-            Food suitability and the recipient’s choice come before completing a
-            run.
-          </p>
-        </div>
-        {["assigned", "ready", "transit", "arrived"].includes(s.status) ? (
-          <>
-            <label>
-              Report a problem
-              <select
-                value={reason}
-                onChange={(e) => setReason(e.target.value)}
-              >
-                <option>Food or packaging is unsuitable</option>
-                <option>
-                  Recipient could not be reached at the agreed point
-                </option>
-                <option>Delivery cannot be completed safely</option>
-              </select>
-            </label>
-            <button
-              className="button secondary danger"
-              onClick={() => act({ type: "issue", reason })}
-            >
-              Stop and report this handoff
-            </button>
-            <p className="fine-print">
-              Stopping records an incomplete delivery. Collected packs are not
-              recorded as received.
-            </p>
-          </>
-        ) : (
-          <p>
-            No speed or volume bonuses. Decline a suggested run simply by
-            returning home.
-          </p>
-        )}
-        <ButtonLink href="/volunteer" secondary>
-          Back to my home
-        </ButtonLink>
-      </section>
-      <dialog ref={dialog} className="reset-dialog">
-        <h2>Cancel this pickup?</h2>
-        <p>
-          Cancelling will release the reserved food. No replacement is available
-          before pickup closes. The recipient will see that delivery is unavailable.
-        </p>
-        <button
-          autoFocus
-          className="button primary"
-          onClick={() => {
-            act({ type: "cancel" });
-            dialog.current?.close();
-          }}
-        >
-          Confirm cancellation
-        </button>
-        <button
-          className="button secondary"
-          onClick={() => dialog.current?.close()}
-        >
-          Keep my pickup
-        </button>
-      </dialog>
+      {assigned && <RouteArt />}
     </div>
-  );
+    <section className="card delivery-details"><h2>Delivery support</h2><p>Stop if the food, packaging or delivery conditions are unsuitable.</p>
+      {assigned ? <><label>Report a problem<select value={reason} onChange={e => setReason(e.target.value)}><option>Food or packaging is unsuitable</option><option>Recipient could not be reached at the agreed point</option><option>Delivery cannot be completed safely</option></select></label><button className="button secondary danger" onClick={() => act({ type: "issue", reason })}>Stop and report this handoff</button><p className="fine-print">This records an incomplete delivery. Collected food is not recorded as received; follow-up remains unresolved.</p></> : <p>Accept only a delivery you can safely complete.</p>}
+      {["assigned", "ready"].includes(s.status) && <button className="button text danger" onClick={() => dialog.current?.showModal()}>Cancel delivery · no penalty</button>}<CareNote />
+    </section>
+    <dialog ref={dialog} className="reset-dialog"><h2>Cancel this delivery?</h2><p>This closes the delivery at pickup deadline {time(food.pickupEnd)}. The reservation will be released, but no replacement can reach pickup in time. The recipient will see that they should not travel.</p><button autoFocus className="button primary" onClick={() => { act({ type: "cancel" }); dialog.current?.close(); }}>Confirm cancellation</button><button className="button secondary" onClick={() => dialog.current?.close()}>Keep my delivery</button></dialog>
+  </div>;
 }

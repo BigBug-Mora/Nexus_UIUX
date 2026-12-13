@@ -1,5 +1,9 @@
 # Three-role direct-handoff revision
 
+## New browse-first revision boundary
+
+The [browse-first checklist](../browse-first/phase.md) now tracks the agreed text-only catalogue, selection/reservation and role refinements. No food images. The new revision is now implemented and locally verified in its own checklist; existing tasks below preserve earlier direct-handoff history. Follow the [current experience](../../../round%202/browse-first-experience.md) for new work.
+
 Status: In progress (engineering complete; latest revision verified locally; redeployment and real-person validation remain open)
 Owner: Codex (engineering); real-person validation owner to assign
 Depends on: User-approved product decision and existing V2 account/page foundation
@@ -42,5 +46,5 @@ See [verification](verification.md). Product decision is a user-approved simplif
 
 - [ ] Deploy and anonymously verify the latest revision (team removal, unrestricted email domains and header-label removal); the earlier deployment evidence is not proof of this update.
 
-- [x] Apply submission wording cleanup, footer Reviewer tools, collapsible no-registration access and concise account/task copy.
+- [x] Apply submission wording cleanup, footer Reviewer tools, always-visible no-registration role choices and concise account/task copy.
 - [ ] Verify the latest polished revision on the newly imported Vercel project before submission.

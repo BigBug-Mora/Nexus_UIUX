@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { seed, restore, reduce, type State, type Action } from "./model";
+import { seed, restore, reduce, STORAGE_KEY, type State, type Action } from "./model";
 import {
   demoAccounts,
   demoPassword,
@@ -43,7 +43,10 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     queueMicrotask(() => {
       try {
-        setState(restore(localStorage.getItem("food-relay-v2-direct-state")));
+        const saved = localStorage.getItem(STORAGE_KEY);
+        setState(restore(saved));
+        if (!saved && localStorage.getItem("food-relay-v2-direct-state"))
+          setNotice("Food browsing has been updated. Start a new reservation; your saved accounts are kept.");
         const custom = restoreAccounts(
           localStorage.getItem("food-relay-v2-accounts"),
         );
@@ -63,7 +66,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!ready) return;
     try {
-      localStorage.setItem("food-relay-v2-direct-state", JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       localStorage.setItem("food-relay-v2-accounts", JSON.stringify(accounts));
       if (account)
         sessionStorage.setItem("food-relay-v2-session", account.email);
@@ -118,13 +121,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   function reset(exception = false) {
     let next = seed();
     if (exception) {
-      next = reduce(next, {
-        type: "offer",
-        quantity: 12,
-        ingredients: next.ingredients,
-        sealed: true,
-      });
-      next = reduce(next, { type: "respond", accept: true });
+      next = reduce(next, { type: "reserve", listingId: "bread", quantity: 4, pointId: "library", start: 1070, end: 1100, reviewed: true });
       next = reduce(next, { type: "accept" });
     }
     setState(next);

@@ -1,5 +1,9 @@
 # Phase 05: Gamification and impact
 
+## Browse-first revision boundary · 13 December 2026
+
+Follow the [current experience](../../../../round%202/browse-first-experience.md) and [revision checklist](../../browse-first/phase.md) for the next implementation. Recipients browse text-only food cards with no images, choose food/quantity/public point/window, reserve once and then track volunteer delivery. The original proposal and generic request/suggestion journey do not govern the new design. Existing completed engineering tasks below apply to the earlier implementation; they do not certify the catalogue redesign. Its implementation is complete locally; local engineering verification (13 model/account tests, seven Edge cases, lint/types/build) is tracked in the linked checklist. Real-person validation and current hosting/release tasks remain open.
+
 Status: Complete
 Owner: Codex (implementation); team / human validation owners to assign
 Depends on: Previous applicable roadmap phases

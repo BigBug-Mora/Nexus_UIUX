@@ -1,6 +1,10 @@
 # Phase 03: Complete core journey
 
-Status: Complete
+## Browse-first revision boundary · 13 December 2026
+
+Follow the [current experience](../../../../round%202/browse-first-experience.md) and [revision checklist](../../browse-first/phase.md) for the next implementation. Recipients browse text-only food cards with no images, choose food/quantity/public point/window, reserve once and then track volunteer delivery. The original proposal and generic request/suggestion journey do not govern the new design. Existing completed engineering tasks below apply to the earlier implementation; they do not certify the catalogue redesign. Its implementation is complete locally; current engineering evidence is tracked in the linked checklist. Real-person validation and current hosting/release tasks remain open.
+
+Status: Complete for browse-first engineering scope; real-person validation and release tracked separately.
 Owner: Codex (implementation); team / human validation owners to assign
 Depends on: Previous applicable roadmap phases
 
@@ -12,6 +16,8 @@ Complete one direct handoff with recipient-controlled receipt. Active app: proto
 
 ## Tasks
 
+- [x] Implement and verify Browse → food details → quantity/public point/window → review/reserve → assigned delivery → actual receipt across all three roles.
+
 - [x] Donor publishes a validated sealed-food offer and recipient saves quantity/suitability.
 - [x] Recipient reviews and explicitly accepts the actual suggestion, reserving only that quantity once.
 - [x] Volunteer reviews donor/recipient windows and accepts a feasible run.
@@ -22,11 +28,13 @@ Complete one direct handoff with recipient-controlled receipt. Active app: proto
 
 ## Acceptance and verification
 
-- [x] Required phase exit criteria and relevant engineering checks complete.
+- [x] Earlier baseline exit criteria and relevant engineering checks complete.
 - [x] Remaining human work and implementation limits are identified.
 - [x] Current decision, roadmap and phase tasks agree.
 
 ## Evidence and changed files
+
+Current browse-first engineering evidence: [verification](../../browse-first/verification.md), 13 model/account tests and seven Edge scenarios, lint/types/build. Earlier evidence below is historical.
 
 Current implementation: [V2 README](../../../app-v2/README.md). See [direct-handoff verification](../../direct-handoff/verification.md) for actual checks and dates. Earlier centre-based engineering results are retained in the historical record and do not substitute for testing the revised flow.
 
@@ -36,7 +44,8 @@ Exactly three roles. No receiving-partner capacity, central stock queue or coord
 
 ## Closeout
 
-- [x] All required tasks and exit criteria complete.
+- [x] Earlier direct-handoff baseline tasks and exit criteria complete.
+- [x] Linked browse-first engineering revision and its new model/browser checks complete; see current verification.
 - [x] Main roadmap reflects the current scope.
 - [x] Related guidance updated for the approved three-role decision.
 

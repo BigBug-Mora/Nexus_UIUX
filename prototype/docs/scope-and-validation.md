@@ -10,24 +10,26 @@ By explicit user request, remove community teams and leaderboards entirely from 
 
 ## Experience and rules
 
-One fictional donor offers 12 packs; one recipient requests 4, reviews and explicitly accepts a 4-pack match; 4 reserve once and 8 stay outside the run. One volunteer accepts, donor confirms pickup handover, volunteer confirms pickup/arrival, recipient checks and confirms actual receipt. Only then count one handoff, 4 received packs, 20 care points and earned badge. No receiving partner, stock queue, centre capacity or coordinator allocation.
+The [browse-first experience](../../round%202/browse-first-experience.md) is the agreed target on 13 December 2026. It supersedes the old proposal and generic request-first/suggestion flow. **Implemented locally; current engineering checks are tracked in the revision checklist. Human validation and current hosting verification remain pending.**
 
-Fixed pickup 17:45 within 17:35–17:55; recipient arrival 18:03 within 17:50–18:20 (17-minute buffer). Match the smaller of offered/requested amount subject to suitability/load/windows. Recipient may decline a partial match. Exact fictional public-point directions appear in the recipient view and assigned volunteer run, not public listings or donor views. No home address is used.
+Recipients browse text-only food cards with no food images, review contents/ingredients/allergens, select actual quantity and fictional public point/window, then explicitly reserve once. Default: 12 offered, 4 selected/reserved, 8 available. No prior generic request or duplicate suggestion acceptance. Show any reduced selectable amount before reservation; partial actual receipt can be recorded later.
 
-Cancel at 17:55 before pickup: no feasible backup, reservation released, recipient told not to travel, no success credit. Safety/unreachable-recipient failure after pickup leaves carried food unconfirmed and excluded from received impact; no automatic return to donor availability. No speed/volume bonuses, refusal penalties or recipient rankings.
+Matching checks suitability, stock, carrier and both windows; recipient choice selects food and volunteer assignment is separate from reservation. Keep illustrative pickup 17:45 within 17:35–17:55 and arrival 18:03 within 17:50–18:20. Donor checks handover, volunteer checks/confirms pickup and arrival, recipient checks/confirms actual receipt. Only then count one handoff, actual received packs, 20 care points and badge. No receiving partner, stock queue or coordinator.
 
-Local registration accepts any valid email address with no domain restriction; email ownership is not verified. The top reviewer bar is removed; Reviewer tools is available in the footer.
+One listing per reservation/delivery, with distinct synthetic choices and consistent IDs/quantities across roles. No multi-donor cart. Before-pickup cancellation releases reservation; the 17:55 no-backup case closes delivery and says not to travel. Expired released food is not selectable. After-pickup failure leaves carried food unconfirmed without stock return/success credit. Exact public directions stay private to recipient/assigned volunteer; no home address or hardship ranking.
 
 ## Pages and architecture
 
-Active app: prototype/app-v2; preserved V1: prototype/app. Welcome /login /register, three role homes, focused offers/pickup/request/delivery/impact/account/activity routes and separate /reviewer tools. Root context, local demo accounts/session and versioned direct-handoff state; no backend or secure production authentication. V2 resets incompatible centre-based scenario state while retaining valid three-role custom accounts. No device/tab synchronization, live messaging/routing/AI or offline claim. English-only V2 needs language integration and fluent review.
+Target navigation: Recipient Browse / My deliveries / Account; Donor Offers / Impact / Account with Share food prominent; Volunteer Deliveries / Impact / Account. The [revision checklist](browse-first/phase.md) tracks implementation, persistence, engineering, usability and release. The [V2 README](../app-v2/README.md) documents actual routes and the browse-first walkthrough for the implemented revision.
+
+Keep prototype/app-v2 active and preserve V1. Retain three-role no-registration entry, any-valid-email local accounts, session/reset and footer Reviewer tools. No production backend/authentication, device/tab sync, messaging, live routing/model API or offline claim. English-only remains a limitation until integration/fluent review. Earlier checks validate the earlier flow, not the catalogue.
 
 ## Three pre-test KPIs
 
 | KPI | Baseline | Target | Limit |
 | --- | --- | --- | --- |
 | Unaided normal direct-journey completion | Not measured | At least 80% on retest | Record numerator/sample size; 3–5 people |
-| Correct recipient cutoff and receipt-role identification | Not measured | All testers | Comprehension, not real delivery reliability |
+| Correct identification of reservation versus confirmed delivery, cutoff and receipt responsibility | Not measured | All testers | Comprehension, not real delivery reliability |
 | Cancellation understood without a delivery promise | Not measured | All testers | Fixed no-backup prototype scenario only |
 
 Recruit 3–5 real people per scenario, including relevant donor/volunteer/recipient perspectives where possible. Record actual roles and permission, use neutral tasks, preserve observations, fix/retest. [Session sheet](phases/phase-07-testing/test-session-sheet.md). Team ownership, official timezone/early-bonus confirmation, real-person evidence and release/submission remain open.

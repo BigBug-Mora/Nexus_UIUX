@@ -1,10 +1,16 @@
 # NEXUS: current project guidance
 
+## Latest agreed direction · 13 December 2026
+
+Follow the [browse-first experience](round%202/browse-first-experience.md): recipients browse **text-only available-food cards, with no food images**, review details, select quantity and a public handoff point/window, reserve, then track volunteer delivery and confirm receipt. This replaces generic request-first / suggested-offer acceptance in the target design. The original proposal is historical, not a redesign constraint. Exactly Donor, Volunteer and Recipient remain.
+
+**Implemented locally:** the browse-first catalogue, listing-specific reservation and revised role workspaces now replace the request-first baseline. Current routes and walkthrough are in the V2 README. Local checks pass: 13 model/account tests, seven Edge browser scenarios, lint, TypeScript and production build. See the linked revision checklist for evidence; real-person validation, translations, report/video, hosting verification and submission remain separate. Earlier results remain labelled as baseline evidence.
+
 We are in **Round 2 of the NEXUS 2026 UI/UX competition: build and test the prototype**. Round 1 is completed background work. Do not treat the old proposal, old project scaffold or Round 1 deadlines as the current task specification.
 
 ## Current submission wording
 
-Use product-focused account and delivery copy. Repeated prototype disclosures belong in Reviewer tools (/demo) and submission documentation. Remove the top reviewer bar; use footer access. Keep no-registration exploration, reset/role switching, food checks, quantities and recipient-confirmed receipt. The [approved copy decision](round%202/direct-handoff-decision.md) supersedes earlier header/disclosure placement. Latest local polish is not yet pushed or verified on hosting. The user deleted the old Vercel project and began a new Git import; earlier deployment records are historical.
+Use product-focused account and delivery copy. Repeated prototype disclosures belong in Reviewer tools (/demo) and submission documentation. Remove the top reviewer bar; use footer access. Keep no-registration exploration, reset/role switching, food checks, quantities and recipient-confirmed receipt. The [approved copy decision](round%202/direct-handoff-decision.md) supersedes earlier header/disclosure placement. Latest browse-first hosting verification remains open; Git publication is distinct from deployment. The user deleted the old Vercel project and began a new Git import; earlier deployment records are historical.
 
 ## Start here
 
@@ -23,7 +29,7 @@ Use product-focused account and delivery copy. Repeated prototype disclosures be
 
 ## Current product decision
 
-Use exactly **Donor, Volunteer and Recipient**, with direct delivery and recipient-confirmed receipt. There is no receiving-partner role, centre capacity or distribution queue. The [approved decision](round%202/direct-handoff-decision.md) supersedes that earlier architecture. Update V2; preserve V1 as a historical reference.
+Use exactly **Donor, Volunteer and Recipient**, with text-only food browsing/selection, direct volunteer delivery and recipient-confirmed receipt as the target. No food images. There is no receiving-partner role, centre capacity or distribution queue. The [browse-first experience](round%202/browse-first-experience.md) supersedes request-first entry and the original proposal; the [direct-handoff decision](round%202/direct-handoff-decision.md) supplies retained safety/quantity rules. Update V2; preserve V1 as historical reference.
 
 ## Community teams decision · 13 December 2026
 
@@ -35,6 +41,8 @@ Allow any valid email domain for local registration and account restoration. Rem
 
 ## Current work state
 
-The user-requested second Food Relay prototype is implemented at [prototype/app-v2/](prototype/app-v2/README.md), with welcome/demo registration/sign-in, role home pages and focused task routes. Its [current revision checklist](prototype/docs/direct-handoff/phase.md) records checks and limits. The first prototype remains at [prototype/app/](prototype/app/README.md). Earlier centre-based engineering checks are historical. Current three-role checks and limitations are tracked in [direct-handoff verification](prototype/docs/direct-handoff/verification.md). The [public V2 prototype](https://food-relay-nexus-v2.vercel.app) was deployed and anonymously verified on 12 December; it predates the team-feature removal. Local V2 passed 10 logic/account tests, four browser tests, build, TypeScript and lint on 13 December. Phases 02–05 pass their engineering exit checks for the approved scope; redeployment of the latest revision remains open. Scope/team tasks and inclusion validation keep Phases 01/06 open. Phase 07 has a prepared real-person test sheet but no sessions; Phase 08 has verified deployment/access checks and the public-link README; report, video, sharing and submission remain outstanding. Read the [roadmap](prototype/docs/roadmap.md) and [current verification](prototype/docs/direct-handoff/verification.md) before continuing.
+Active V2 now implements [browse-first food selection](round%202/browse-first-experience.md), with three seed listings, text-only cards/filters, listing-specific reservation, donor publishing, volunteer current-stop delivery and actual recipient receipt. Follow the [browse-first checklist](prototype/docs/browse-first/phase.md) for verification and remaining work. Current source uses version 3 food state and retains compatible local accounts; earlier food state is kept separate. V1 and [earlier direct-handoff evidence](prototype/docs/direct-handoff/verification.md) are historical.
+
+No current hosting verification or real-person test results are implied. The earlier Vercel project was deleted. Human sessions, fluent translations/comprehensive accessibility checks, report, video and competition submission remain open.
 
 The complete file map, requirements, phase structure and progress-update rules are in [round 2/agent.md](round%202/agent.md).

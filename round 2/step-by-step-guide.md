@@ -4,41 +4,38 @@ Follow the [approved direct-handoff decision](direct-handoff-decision.md), [road
 
 ## 1. Scope and account entry
 
-Use exactly **Donor, Volunteer and Recipient**. There is no receiving partner, coordinator dashboard, central stock, receiving-capacity reservation or distribution queue. Keep one fictional donor, volunteer and recipient per run, with sealed/labelled bakery packs in one Colombo catchment.
+Use exactly **Donor, Volunteer and Recipient**. There is no receiving partner, coordinator dashboard, central stock, receiving-capacity reservation or distribution queue. Keep one fictional donor, volunteer and recipient per run, in one Colombo catchment. The target catalogue supports distinct food listings; the bakery-only case is the existing implementation baseline.
 
 Welcome offers demo registration/sign-in and no-registration account shortcuts. Registration accepts any valid email domain, with matching saved-account validation, case-insensitive sign-in and duplicate checks. No verification email is sent. The header shows product navigation only; Reviewer tools is available in the footer. Accounts are frontend simulation; browser role gates are not secure authentication. Reviewer switching/reset belongs on a separate Reviewer tools page. English V2 still needs a translated-label/message pass and fluent review. A native mobile app is not required: responsive Next.js satisfies the browser-prototype route in the brief.
 
-## 2. The complete fixed story
+## 2. Implemented browse-first story
 
-1. Donor publishes 12 packs with ingredients/allergens and 17:35–17:55 pickup.
-2. Recipient requests 4 and states bakery suitability; agreed fictional public point is in Maradana, 17:50–18:20. No home address is collected.
-3. Simulated matching checks seals/details, suitability, suggested quantity, carrier capacity and both windows. Suggest the smaller of offered/requested quantities; rank feasible volunteers by handoff buffer.
-4. Recipient reviews the actual amount and explicitly accepts. Reserve 4 once; 8 remain outside the run. No volunteer or delivery is promised yet.
-5. Volunteer reviews both stops, accepts, sees private public-point directions and estimates pickup 17:45 / arrival 18:03 (17-minute buffer).
-6. Donor checks and confirms the 4-pack pickup handover. Volunteer checks and confirms pickup, then records arrival. Neither action creates successful impact.
-7. Recipient checks and confirms actual receipt. Now 4 packs received, one completed handoff, 20 care points and badge/mission progress. Feedback records reflect this run.
+Follow the [agreed experience](browse-first-experience.md) and [revision checklist](../prototype/docs/browse-first/phase.md). Current source implements this flow. Three food listings are available after reset; publishing another donor listing is optional and selecting it uses its own food details and stock.
 
-If only 3 packs are offered against a request of 4, suggest 3 and let the recipient decide. Do not retain the previous automatic 3-pack allocation rule. A partial actual receipt counts only the number received; any carried remainder stays unconfirmed and its operational follow-up is unresolved in the demo.
+1. Donor publishes actual food name, pack contents/unit, quantity, ingredients/allergens, packaging/storage and pickup details. Default example: 12 sealed bread packs, pickup 17:35–17:55.
+2. Recipient browses text-only available-food cards, without images. Open details; choose 4 packs, fictional Maradana public point and 17:50–18:20 availability.
+3. Check known suitability, stock, carrier and timing constraints. Review exact selection and **Reserve 4 packs** once; 8 remain available. No prior generic request or second suggested-quantity acceptance step.
+4. Show Finding a volunteer separately from Volunteer assigned. Volunteer reviews their own feasible opportunity, agreed load and both windows, then accepts delivery. Private recipient directions appear after assignment. Illustrative pickup 17:45 / estimated arrival 18:03 remain.
+5. Donor checks/confirms four-pack handover; volunteer separately checks/confirms collection and records arrival.
+6. Recipient checks actual food/quantity and confirms receipt. Only then count actual received packs, one handoff, 20 care points and badge/mission progress, once.
 
-## 3. Pages and mobile navigation
+Show reduced selectable availability before reservation and require a deliberate choice. Never silently reduce a confirmed amount. Partial actual receipt counts only received food; carried remainder stays unconfirmed. One selected listing per reservation/delivery; no multi-donor cart. Distinct catalogue cards must select distinct listing-dependent state, not all open the same bakery run.
 
-| Role | Dashboard | Focused task pages |
-| --- | --- | --- |
-| Donor | /donor | /donor/new, /donor/offers, /donor/impact, /donor/account |
-| Volunteer | /volunteer | /volunteer/runs, /volunteer/impact, /volunteer/account |
-| Recipient | /recipient | /recipient/request, /recipient/delivery, /recipient/impact, /recipient/account |
+## 3. Pages and navigation
 
-Each role also has /activity. Welcome, /login, /register and /demo are separate routes. Dashboards show the next action and relevant summaries. Use labelled mobile bottom navigation, responsive normal-flow scrolling and a desktop sidebar. Preserve cream/olive/lime/teal source identity. No partner routes or sample accounts.
+Target navigation: Recipient **Browse / My deliveries / Account**; Donor **Offers / Impact / Account** with Share food prominent; Volunteer **Deliveries / Impact / Account**. Recipient home becomes Browse. Keep active delivery easy to reopen, food selection focused and volunteer current-stop actions prominent. No food images; route illustration with text equivalents belongs in delivery tracking.
+
+Current routes are in the [V2 README](../prototype/app-v2/README.md). /recipient opens Browse, /recipient/food?id=<listing-id> opens details/selection, and /recipient/delivery opens My deliveries. /recipient/request now opens Browse as a compatibility entry; the suggestion gate is removed. Preserve welcome, /login, /register, no-registration role entry, Account, impact/activity access and footer /demo Reviewer tools. No partner routes/accounts.
 
 ## 4. State and invariants
 
-V2 root context shares one synthetic scenario across local account changes. A versioned direct-handoff storage key ignores the incompatible centre schema; old partner accounts are filtered out. V1 and earlier evidence remain references. Refresh retains valid state/session; reset replaces food activity while keeping current valid custom accounts. Different devices/tabs do not synchronize.
+V2 root context shares one synthetic catalogue and one reservation/delivery across local account changes. Version 3 food state uses food-relay-v3-browse-state and does not map earlier food activity onto a different listing. An upgrade notice explains starting a new reservation while valid accounts/session remain; old partner accounts are filtered out. V1 and earlier evidence remain references. Refresh retains valid state/session; reset replaces food activity while keeping current valid custom accounts. Different devices/tabs do not synchronize.
 
-- Suggested/reserved quantity cannot exceed either offer or request. One assignment per run.
+- Selected/reserved quantity cannot exceed current availability. Bind listing ID and quantity to reservation/delivery; guard duplicates and incompatible persisted state. One assignment per run.
 - Donor handover confirmation precedes volunteer pickup; pickup alone is not delivery.
 - Volunteer arrival precedes recipient receipt; only receipt earns completed-handoff credit once.
 - Before-pickup decline/cancellation releases reservation. After-pickup failure never puts carried food back into donor availability automatically.
-- Quantity outside the run equals offered minus the larger of active reservation or picked quantity. Carried-but-unreceived food is tracked separately and excluded from received impact.
+- For one active run, available quantity equals offered minus the larger of active reservation or picked quantity. Use available/reserved/collected/received product labels. Carried-but-unreceived food is separate and excluded from impact; expired released stock is not selectable.
 - Rejected/incomplete listings cannot be accepted as matches. Suitability refusal, cancellation and delivery failure never earn false points or a refusal penalty.
 
 ## 5. Exception and simulation
@@ -55,7 +52,7 @@ Run lint, typecheck, production build, model/account tests and Edge browser test
 
 ## 7. Real testing, report and release
 
-Recruit 3–5 real testers per normal/cancellation scenario (same people may do both). Record actual roles, permission, unaided results, time/errors, confusion, changes and retests in the [session sheet](../prototype/docs/phases/phase-07-testing/test-session-sheet.md). Check whether people understand actual-quantity acceptance, cutoff, donor handover, private directions and recipient-controlled receipt.
+Recruit 3–5 real testers per normal/cancellation scenario (same people may do both). Record actual roles, permission, unaided results, time/errors, confusion, changes and retests in the [session sheet](../prototype/docs/phases/phase-07-testing/test-session-sheet.md). After implementing the revision, check unaided food selection, ingredient comprehension, exact reservation, reservation versus delivery confirmation, cutoff, donor handover, private directions and recipient-controlled receipt.
 
 Pre-test KPIs: unaided normal completion target at least 80% on retest; all testers identify the recipient cutoff and receipt-confirmation responsibility; all testers resolve cancellation without a delivery promise. Baselines remain unmeasured until sessions occur.
 
@@ -71,4 +68,4 @@ This is an intentional departure from the official brief’s leaderboard require
 
 ## Submission copy and reviewer entry
 
-Welcome → Explore without signing up expands the three role choices. Sign-in uses normal email/password fields and offers the same exploration link. Use the footer Reviewer tools link to switch role or reset activity; Reset activity → Load cancellation case starts the failure scenario. Prototype information on Reviewer tools and the README carry implementation limits. Main screens use direct task wording and keep food suitability, quantity, receipt, privacy and cancellation information. No production backend, notification service, live AI/routing or real impact is implied.
+Welcome → Explore without signing up shows all three role choices directly, without a dropdown. Sign-in uses normal email/password fields and offers the same exploration link. Use the footer Reviewer tools link to switch role or reset activity; Reset activity → Load cancellation case starts the failure scenario. Prototype information on Reviewer tools and the README carry implementation limits. Main screens use direct task wording and keep food suitability, quantity, receipt, privacy and cancellation information. No production backend, notification service, live AI/routing or real impact is implied.

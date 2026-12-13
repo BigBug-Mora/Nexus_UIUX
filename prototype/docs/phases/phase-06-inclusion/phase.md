@@ -1,5 +1,9 @@
 # Phase 06: Inclusion and UI refinement
 
+## Browse-first revision boundary · 13 December 2026
+
+Follow the [current experience](../../../../round%202/browse-first-experience.md) and [revision checklist](../../browse-first/phase.md) for the next implementation. Recipients browse text-only food cards with no images, choose food/quantity/public point/window, reserve once and then track volunteer delivery. The original proposal and generic request/suggestion journey do not govern the new design. Existing completed engineering tasks below apply to the earlier implementation; they do not certify the catalogue redesign. Its implementation is complete locally; local engineering verification (13 model/account tests, seven Edge cases, lint/types/build) is tracked in the linked checklist. Real-person validation and current hosting/release tasks remain open.
+
 Status: In progress
 Owner: Codex (implementation); team / human validation owners to assign
 Depends on: Previous applicable roadmap phases
@@ -12,6 +16,8 @@ Make the direct flow clear, private and usable on phones. Active app: prototype/
 
 ## Tasks
 
+- [ ] Check text-only food cards, units/allergen messages, labelled revised navigation, enlarged text and reservation/delivery status comprehension; no image placeholders.
+
 - [ ] Integrate English/Sinhala/Tamil critical labels and messages in V2 and obtain fluent review.
 - [ ] Complete keyboard, screen-reader, contrast, error and enlarged-text checks.
 - [x] Verify responsive layouts across the current role/task pages at 320/390/768/1440px.
@@ -20,6 +26,7 @@ Make the direct flow clear, private and usable on phones. Active app: prototype/
 - [x] Keep the exact fictional public point private to the recipient and assigned volunteer; no home addresses.
 - [x] Make partial suggestions, explicit acceptance, safe decline, unsuccessful delivery and help understandable.
 - [x] Apply the user-approved submission copy cleanup; centralize reviewer information and controls, retain safety/status guidance, and remove the top reviewer bar.
+- [x] Show Donor, Volunteer and Recipient directly under Explore without signing up, without a dropdown.
 - [ ] Record actual low-end-device and slow-network checks without claiming offline support.
 
 ## Acceptance and verification

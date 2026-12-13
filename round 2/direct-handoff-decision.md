@@ -1,5 +1,9 @@
 # Product decision: three-role direct handoff
 
+## Superseding recipient experience · 13 December 2026
+
+The user agreed to [browse-first food selection](browse-first-experience.md) with **text-only food cards and no food images**. Recipients choose listed food, quantity and a public handoff point/window and explicitly reserve before volunteer assignment. Reservation is acceptance; remove the prior generic request and repeated suggested-quantity acceptance gate. This supersedes those parts of Responsibilities and Fixed normal story below, which describe the implemented baseline. The three-role, privacy, food-check, actual-receipt, finite-quantity, failure and impact rules remain. The new experience and role refinements are now implemented locally; see the linked revision checklist for current engineering evidence. Real-person and current hosting validation remain open. Original proposal screens are historical references.
+
 Date: 12 December 2026, Asia/Colombo. Approved by the user in this chat. This decision supersedes the receiving-partner / community-centre distribution concept in the active prototype.
 
 [Round 2 instructions](agent.md) · [Roadmap](../prototype/docs/roadmap.md) · [UI guidance](ui.md) · [V2 app](../prototype/app-v2/README.md)
@@ -68,10 +72,12 @@ Remove the “FICTIONAL PROTOTYPE · V2” label and its status dot from the sha
 
 ## Submission UI wording · 13 December 2026
 
-Approved by the user after reviewing the copy inventory. Use natural account and task labels: Create an account, Display name, Password and concise validation messages. Remove repeated demo/fictional/browser-only explanations from welcome, account, task, activity and impact screens. Remove the entire top reviewer bar, the global simulated-date chip, sample-account fill controls on sign-in and the About this demo account card. Sign out remains on Account. Welcome provides a collapsible Explore without signing up choice; sign-in also links to that route.
+Approved by the user after reviewing the copy inventory. Use natural account and task labels: Create an account, Display name, Password and concise validation messages. Remove repeated demo/fictional/browser-only explanations from welcome, account, task, activity and impact screens. Remove the entire top reviewer bar, the global simulated-date chip, sample-account fill controls on sign-in and the About this demo account card. Sign out remains on Account. Welcome shows all three role choices directly under Explore without signing up; sign-in also links to that route.
 
 Keep the no-registration review flow, with Reviewer tools in the welcome and role-page footers at /demo. Role switching and reset stay there. Prototype information on that page centralizes sample-data, local-account, no-backend, rule-based matching, illustrative route, no-message and English-only limitations. README/report/video must preserve these facts. Natural product wording is not a claim of production authentication, real coordination or measured community impact.
 
 Keep food suitability checks, ingredients, quantity acceptance, pickup/arrival states, actual recipient receipt, cancellation consequences and privacy. Approximate distances, estimated arrivals and update times remain. Incomplete deliveries and unreceived packs remain explicitly unconfirmed; do not imply a recovery or notification service was added. Existing saved activity is displayed without retired demo wording. No scoring or food-state rules change.
 
 This is a UI revision for the submission prototype. Real-person testing, report, video, translations, final hosting verification and portal submission remain separately tracked work. The user deleted the earlier Vercel project and began a Git import; do not assume the old deployment is current or that this local revision is live.
+
+Welcome role visibility refinement: by user request, Explore without signing up is a static heading with Donor, Volunteer and Recipient immediately visible. There is no disclosure arrow, dropdown or extra click before choosing a role.

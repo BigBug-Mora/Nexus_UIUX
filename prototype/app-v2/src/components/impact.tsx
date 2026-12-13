@@ -1,7 +1,7 @@
 "use client";
 import { Check, Heart, ShieldCheck, Users, Wheat } from "lucide-react";
 import { useDemo } from "@/demo/provider";
-import { totals } from "@/demo/model";
+import { totals, currentListing } from "@/demo/model";
 import { type Role } from "@/demo/accounts";
 import { Metric } from "./ui";
 export function Impact({ role }: { role: Role }) {
@@ -36,8 +36,8 @@ export function Impact({ role }: { role: Role }) {
       )}
       <div className="metric-grid three">
         <Metric
-          value={s.status === "draft" ? 0 : s.quantity}
-          label="Packs offered"
+          value={currentListing(s)?.quantity || 0}
+          label="Packs in selected offer"
         />
         <Metric value={s.received} label="Packs received" icon={Check} />
         <Metric value={n.handoffs} label="Confirmed handoffs" icon={Users} />

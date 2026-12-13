@@ -1,245 +1,163 @@
 import { test, expect, type Page } from "@playwright/test";
-async function switchRole(page: Page, role: string) {
-  await page.getByRole("link", { name: "Reviewer tools", exact: true }).click();
-  await page.getByRole("button", { name: new RegExp("^" + role) }).click();
-}
-test("three-role direct handoff and cancellation on mobile", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await expect(page.getByText("Explore without signing up", { exact: true })).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: /Receiving partner/ }),
-  ).toHaveCount(0);
-  await page.screenshot({
-    path: "../docs/submission-ui/welcome-mobile.png",
-    fullPage: true,
-  });
-  await page.getByRole("link", { name: "Sign in", exact: true }).click();
-  await page.getByRole("link", { name: "Explore without signing up", exact: true }).click();
-  await page.getByRole("button", { name: /^Donor/ }).click();
-  await page.getByRole("link", { name: "Share surplus", exact: true }).click();
-  await page.getByLabel("The packs are sealed").check();
-  await page.getByRole("button", { name: "Publish offer" }).click();
-  await switchRole(page, "Recipient");
-  await page
-    .getByRole("link", { name: "View my delivery", exact: true })
-    .click();
-  await expect(
-    page.getByRole("heading", { name: "4 of 4 packs suggested" }),
-  ).toBeVisible();
-  await page.getByLabel("I reviewed the ingredients").check();
-  await page.getByRole("button", { name: "Accept suggested quantity" }).click();
-  await switchRole(page, "Volunteer");
-  await page.getByRole("link", { name: "Review suggested pickup" }).click();
-  await expect(
-    page.getByText("Private handoff directions", { exact: true }),
-  ).toHaveCount(0);
-  await page.getByText("Why this match?", { exact: true }).click();
-  await expect(
-    page.getByText("17 minutes before", { exact: false }),
-  ).toBeVisible();
-  await page
-    .getByRole("button", { name: "Accept pickup", exact: true })
-    .click();
-  await expect(
-    page.getByText("Private handoff directions", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Confirm pickup", exact: true }),
-  ).toHaveCount(0);
-  await switchRole(page, "Donor");
-  await page.getByRole("link", { name: "Check the pickup" }).click();
-  await page.getByLabel("I checked the seals").check();
-  await page.getByRole("button", { name: "Confirm pickup handover" }).click();
-  await switchRole(page, "Volunteer");
-  await page.getByRole("link", { name: "View pickup details" }).click();
-  await page.getByLabel("The agreed quantity, seals").check();
-  await page
-    .getByRole("button", { name: "Confirm pickup", exact: true })
-    .click();
-  await page.reload();
-  await page
-    .getByRole("button", { name: "I’ve reached the handoff point" })
-    .click();
-  let state = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("food-relay-v2-direct-state")!),
-  );
-  expect(state.received).toBe(0);
-  await switchRole(page, "Recipient");
-  await page
-    .getByRole("link", { name: "View my delivery", exact: true })
-    .click();
-  await page.screenshot({
-    path: "../docs/submission-ui/recipient-delivery-mobile.png",
-    fullPage: true,
-  });
-  await page.getByLabel("I received and checked").check();
-  await page.getByRole("button", { name: "Confirm food received" }).click();
-  state = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("food-relay-v2-direct-state")!),
-  );
-  expect(state.received).toBe(4);
-  await switchRole(page, "Volunteer");
-  await page
-    .getByRole("navigation", { name: "Mobile navigation" })
-    .getByRole("link", { name: "Impact", exact: true })
-    .click();
-  await expect(
-    page.getByRole("heading", { name: "Care in motion · earned" }),
-  ).toBeVisible();
-  await page.getByRole("link", { name: "Reviewer tools", exact: true }).click();
-  await page.getByRole("button", { name: "Reset activity" }).click();
-  await page
-    .getByRole("button", { name: "Load cancellation case" })
-    .click();
-  await page
-    .getByRole("button", { name: "Cancel pickup · no penalty" })
-    .click();
-  await page
-    .getByRole("button", { name: "Confirm cancellation", exact: true })
-    .click();
-  await switchRole(page, "Recipient");
-  await page
-    .getByRole("link", { name: "View my delivery", exact: true })
-    .click();
-  await expect(
-    page.getByText("Food unavailable for this run.", { exact: false }),
-  ).toBeVisible();
+import { STORAGE_KEY } from "../../src/demo/model";
+async function role(page: Page, name: string) { await page.getByRole("link", { name: "Reviewer tools", exact: true }).click(); await page.getByRole("button", { name: new RegExp("^" + name) }).click(); await expect(page).toHaveURL(new RegExp("/" + name.toLowerCase() + "$")); await expect(page.locator("#content")).toBeVisible(); }
+async function reserve(page: Page, id = "bread", n = 4) { await page.goto(`/recipient/food?id=${id}`); await page.getByLabel("Packs to reserve").fill(String(n)); await page.getByRole("button", { name: "Review reservation", exact: true }).click(); await page.getByRole("button", { name: `Reserve ${n} packs`, exact: true }).click(); }
+async function state(page: Page) { return page.evaluate(key => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY); }
+test("text-only catalogue filters, empty state and infeasible reservation", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /^Recipient/ }).click();
+    await expect(page.locator(".food-card")).toHaveCount(3);
+    await expect(page.locator(".food-grid img,.food-grid [role=img]")).toHaveCount(0);
+    await page.getByRole("combobox", { name: "Food category", exact: true }).selectOption("Produce");
+    await expect(page.locator(".food-card")).toHaveCount(1);
+    await expect(page.getByRole("heading", { name: "Mixed vegetable packs" })).toBeVisible();
+    await page.getByRole("combobox", { name: "Pickup area", exact: true }).selectOption("Pettah");
+    await expect(page.getByRole("heading", { name: "No food matches these filters." })).toBeVisible();
+    await page.getByRole("button", { name: "Clear filters" }).click();
+    await expect(page.locator(".food-card")).toHaveCount(3);
+    await page.getByRole("combobox", { name: "Dietary preference", exact: true }).selectOption("Vegan");
+    await expect(page.locator(".food-card")).toHaveCount(2);
+    await page.getByRole("combobox", { name: "Dietary preference", exact: true }).selectOption("Vegetarian");
+    await expect(page.locator(".food-card")).toHaveCount(3);
+    await page.getByRole("combobox", { name: "Dietary preference", exact: true }).selectOption("All");
+    await page.getByRole("combobox", { name: "Pickup window", exact: true }).selectOption("later");
+    await expect(page.locator(".food-card")).toHaveCount(2);
+    await page.goto("/recipient/food?id=bread");
+    await page.getByLabel("Packs to reserve").fill("9");
+    await expect(page.getByRole("button", { name: "Review reservation" })).toBeDisabled();
+    await expect(page.locator("#content").getByRole("alert")).toContainText("carrier holds up to 8");
+    await page.getByLabel("Packs to reserve").fill("4");
+    await page.getByRole("combobox", { name: "I can meet between", exact: true }).selectOption("1080");
+    await expect(page.getByRole("button", { name: "Review reservation" })).toBeDisabled();
+    expect((await state(page)).selectedId).toBeNull();
+    await page.goto("/recipient/food?id=missing");
+    await expect(page.getByRole("heading", { name: "This food listing is unavailable." })).toBeVisible();
 });
-test("registration, sign-in, session restore and retired partner route", async ({
-  page,
-}) => {
-  await page.goto("/register");
-  await expect(
-    page.getByRole("button", { name: "Receiving partner", exact: true }),
-  ).toHaveCount(0);
-  await page.getByLabel("Display name").fill("Demo Neighbour");
-  await page.getByRole("button", { name: "Recipient", exact: true }).click();
-  await page.screenshot({ path: "../docs/submission-ui/registration-mobile.png", fullPage: true });
-  await page.getByLabel("Email address", { exact: true }).fill("not-an-email");
-  await page.getByLabel("Password", { exact: true }).fill("Fictional123!");
-  await page.getByRole("button", { name: "Create account" }).click();
-  await expect(page).toHaveURL(/\/register$/);
-  expect(await page.getByLabel("Email address", { exact: true }).evaluate((input: HTMLInputElement) => input.validity.typeMismatch)).toBe(true);
-  await page.getByLabel("Email address", { exact: true }).fill("Neighbour+Evening@Example.org");
-  await page.getByLabel("Password", { exact: true }).fill("Fictional123!");
-  await page.getByRole("button", { name: "Create account" }).click();
-  await expect(page).toHaveURL(/\/recipient$/);
-  await expect(page.getByText("FICTIONAL PROTOTYPE · V2", { exact: true })).toHaveCount(0);
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "Hello, Demo Neighbour." })).toBeVisible();
-  const retired = await page.goto("/partner/requests");
-  expect(retired?.status()).toBe(404);
-  await page.goto("/donor/offers");
-  await expect(
-    page.getByRole("heading", { name: "A different community role" }),
-  ).toBeVisible();
-  await page.getByRole("link", { name: "Return to my home" }).click();
-  await page
-    .getByRole("navigation", { name: "Mobile navigation" })
-    .getByRole("link", { name: "Account", exact: true })
-    .click();
-  for (const width of [390, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await expect(page.locator("#content")).not.toContainText(/fictional|simulated|browser-only|no real|prototype/i);
-    await expect(page.getByRole("link", { name: "Reviewer tools", exact: true })).toBeVisible();
-    await page.screenshot({ path: "../docs/submission-ui/account-" + width + ".png", fullPage: true });
-  }
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole("button", { name: "Sign out", exact: true }).click();
-  await page.screenshot({ path: "../docs/submission-ui/sign-in-mobile.png", fullPage: true });
-  await page.getByLabel("Email address", { exact: true }).fill("neighbour+evening@example.org");
-  await page.getByLabel("Password", { exact: true }).fill("WrongPassword");
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.locator("form").getByRole("alert")).toHaveText("Email or password is incorrect.");
-  await page.getByLabel("Password", { exact: true }).fill("Fictional123!");
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page).toHaveURL(/\/recipient$/);
-  await page.reload();
-  await expect(
-    page.getByRole("heading", { name: "Hello, Demo Neighbour." }),
-  ).toBeVisible();
+test("alternative food and handoff point persist across roles; failed collection stays unconfirmed", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /^Recipient/ }).click();
+    await page.getByRole("link", { name: "View Mixed vegetable packs", exact: true }).click();
+    await page.getByLabel("Packs to reserve").fill("2");
+    await page.getByRole("combobox", { name: "Public handoff point", exact: true }).selectOption("station");
+    await page.getByRole("combobox", { name: "I can meet between", exact: true }).selectOption("1110");
+    await page.getByRole("button", { name: "Review reservation" }).click();
+    await page.getByRole("button", { name: "Reserve 2 packs", exact: true }).click();
+    await page.reload();
+    expect((await state(page)).selectedId).toBe("produce");
+    expect((await state(page)).request.pointId).toBe("station");
+    await role(page, "Volunteer");
+    await expect(page.locator("#content")).not.toContainText("Station public forecourt");
+    await expect(page.getByRole("heading", { name: "Mixed vegetable packs", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Accept delivery", exact: true }).click();
+    await role(page, "Donor");
+    await page.getByLabel("I checked the packaging").check();
+    await page.getByRole("button", { name: "Confirm pickup handover" }).click();
+    await role(page, "Volunteer");
+    await page.getByLabel("The agreed quantity, packaging").check();
+    await page.getByRole("button", { name: "Confirm pickup", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Station public forecourt", exact: true })).toBeVisible();
+    await page.getByRole("combobox", { name: "Report a problem", exact: true }).selectOption("Recipient could not be reached at the agreed point");
+    await page.getByRole("button", { name: "Stop and report this handoff" }).click();
+    const s = await state(page);
+    expect(s.status).toBe("rejected");
+    expect(s.picked).toBe(2);
+    expect(s.received).toBe(0);
+    expect(s.request.confirmed).toBe(0);
+    await role(page, "Recipient");
+    await page.goto("/recipient/delivery");
+    await expect(page.getByRole("heading", { name: "Delivery could not be completed" })).toBeVisible();
+    await expect(page.locator("#content")).toContainText("2 collected packs remain unconfirmed");
+    await expect(page.getByRole("button", { name: "Confirm food received" })).toHaveCount(0);
 });
-test("direct-delivery pages remain responsive and old scenario data is isolated", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await expect(page.getByText("Explore without signing up", { exact: true })).toBeVisible();
-  for (const width of [320, 390, 768, 1440]) {
-    await page.setViewportSize({ width, height: 1000 });
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBeTruthy();
-  }
-  await page.getByText("Explore without signing up", { exact: true }).click();
-  await page.getByRole("button", { name: /^Donor/ }).click();
-  await page.screenshot({
-    path: "../docs/submission-ui/donor-home-desktop.png",
-    fullPage: true,
-  });
-  for (const [role, routes] of [
-    [
-      "Donor",
-      [
-        "/donor",
-        "/donor/new",
-        "/donor/offers",
-        "/donor/impact",
-        "/donor/account",
-      ],
-    ],
-    ["Volunteer", ["/volunteer", "/volunteer/runs", "/volunteer/impact"]],
-    ["Recipient", ["/recipient", "/recipient/request", "/recipient/delivery"]],
-  ] as const) {
-    await switchRole(page, role);
-    for (const route of routes) {
-      await page.goto(route);
-      await expect(page.locator("#content")).toBeVisible();
-      for (const width of [320, 390, 768, 1440]) {
-        await page.setViewportSize({ width, height: 1000 });
-        expect(
-          await page.evaluate(
-            () => document.documentElement.scrollWidth <= innerWidth,
-          ),
-          `${route} at ${width}`,
-        ).toBeTruthy();
-      }
+test("no-backup cancellation releases stock, closes pickup and explains the outcome", async ({ page }) => {
+    await page.goto("/demo");
+    await page.getByRole("button", { name: "Reset activity", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Start from the beginning", exact: true })).toBeFocused();
+    await page.getByRole("button", { name: "Load cancellation case", exact: true }).click();
+    await page.getByRole("button", { name: "Cancel delivery · no penalty", exact: true }).click();
+    await page.getByRole("button", { name: "Confirm cancellation", exact: true }).click();
+    let s = await state(page);
+    expect(s.status).toBe("closed");
+    expect(s.request.confirmed).toBe(0);
+    expect(s.received).toBe(0);
+    expect(s.picked).toBe(0);
+    await role(page, "Recipient");
+    await expect(page.locator(".food-card").filter({ has: page.getByRole("heading", { name: "Sealed bread packs" }) })).toHaveCount(0);
+    await page.goto("/recipient/delivery");
+    await expect(page.locator("#content")).toContainText("Please do not travel");
+    await expect(page.getByRole("button", { name: "Confirm food received" })).toHaveCount(0);
+    await page.reload();
+    s = await state(page);
+    expect(s.status).toBe("closed");
+    await page.screenshot({ path: "../docs/browse-first/cancellation-mobile.png", fullPage: true });
+});
+test("partial actual receipt and recipient cancellation do not overstate impact", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /^Recipient/ }).click();
+    await reserve(page);
+    await page.getByRole("button", { name: "Cancel reservation", exact: true }).click();
+    await page.getByRole("button", { name: "Keep reservation", exact: true }).click();
+    expect((await state(page)).status).toBe("reserved");
+    await role(page, "Volunteer");
+    await page.getByRole("button", { name: "Accept delivery" }).click();
+    await role(page, "Donor");
+    await page.getByLabel("I checked the packaging").check();
+    await page.getByRole("button", { name: "Confirm pickup handover" }).click();
+    await role(page, "Volunteer");
+    await page.getByLabel("The agreed quantity, packaging").check();
+    await page.getByRole("button", { name: "Confirm pickup", exact: true }).click();
+    await page.getByRole("button", { name: "I’ve reached the handoff point" }).click();
+    await role(page, "Recipient");
+    await page.goto("/recipient/delivery");
+    await page.getByLabel("Quantity actually received · packs").fill("3");
+    await page.getByLabel("I received and checked").check();
+    await page.getByRole("button", { name: "Confirm food received" }).click();
+    await expect(page.getByRole("heading", { name: "3 packs received", exact: true })).toBeVisible();
+    await expect(page.locator("#content")).toContainText("1 collected pack(s) remain unconfirmed");
+    await page.getByRole("link", { name: "View shared impact" }).click();
+    await expect(page.locator(".metric").filter({ has: page.getByText("Packs received", { exact: true }) }).locator("strong")).toHaveText("3");
+});
+test("responsive routes, keyboard controls, larger text and incompatible-state isolation", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", e => errors.push(e.message));
+    await page.goto("/");
+    await page.getByRole("button", { name: /^Recipient/ }).click();
+    for (const [name, routes] of [["Recipient", ["/recipient", "/recipient/food?id=bread", "/recipient/delivery", "/recipient/account"]], ["Donor", ["/donor", "/donor/new", "/donor/impact"]], ["Volunteer", ["/volunteer", "/volunteer/runs", "/volunteer/impact"]]] as const) {
+        await role(page, name);
+        for (const route of routes) {
+            await page.goto(route);
+            await expect(page.locator("#content")).toBeVisible();
+            for (const width of [320, 390, 768, 1440]) {
+                await page.setViewportSize({ width, height: 1000 });
+                expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route} at ${width}`).toBe(true);
+            }
+        }
     }
-  }
-  await page.getByRole("link", { name: "Reviewer tools", exact: true }).click();
-  await page.getByText("Prototype information", { exact: true }).click();
-  await expect(page.getByText("Accounts and activity are saved only in this browser", { exact: false })).toBeVisible();
-  await page.screenshot({ path: "../docs/submission-ui/reviewer-tools.png", fullPage: true });
-  await page.getByRole("button", { name: "Reset activity" }).click();
-  await expect(
-    page.getByRole("button", { name: "Start from the beginning" }),
-  ).toBeFocused();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).not.toBeVisible();
-  await page.evaluate(() =>
-    localStorage.setItem(
-      "food-relay-v2-state",
-      JSON.stringify({ version: 1, status: "received", accepted: 12 }),
-    ),
-  );
-  await page.reload();
-  expect(
-    await page.evaluate(
-      () =>
-        JSON.parse(localStorage.getItem("food-relay-v2-direct-state")!)
-          .received,
-    ),
-  ).toBe(0);
-  await page.evaluate(() => {
-    const key = "food-relay-v2-direct-state";
-    const saved = JSON.parse(localStorage.getItem(key)!);
-    saved.events[0].text = "Direct handoff evening opened · fictional scenario";
-    localStorage.setItem(key, JSON.stringify(saved));
-  });
-  await page.goto("/recipient/activity");
-  await expect(page.getByText("Direct handoff evening opened", { exact: true })).toBeVisible();
-  await expect(page.locator("#content")).not.toContainText(/fictional|simulated|browser-only|prototype/i);
+    await role(page, "Recipient");
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await expect(page.locator(".food-card")).toHaveCount(3);
+    await page.screenshot({ path: "../docs/browse-first/browse-desktop.png", fullPage: true });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addStyleTag({ content: "html { font-size: 200%; } body { font-size: 200%; }" });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.goto("/recipient");
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#content$/);
+    await page.getByRole("link", { name: "Reviewer tools", exact: true }).click();
+    await page.getByRole("button", { name: "Reset activity" }).click();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).not.toBeVisible();
+    await page.evaluate(key => { localStorage.removeItem(key); localStorage.setItem("food-relay-v2-direct-state", JSON.stringify({ version: 2, status: "received", received: 12 })); }, STORAGE_KEY);
+    await page.reload();
+    expect((await state(page)).received).toBe(0);
+    await page.getByRole("button", { name: /^Recipient/ }).click();
+    await expect(page.locator("#content").getByRole("status").filter({hasText:"saved accounts are kept"})).toBeVisible();
+    await role(page, "Recipient");
+    await page.evaluate(key => { const saved = JSON.parse(localStorage.getItem(key)!); saved.selectedId = "missing"; localStorage.setItem(key, JSON.stringify(saved)); }, STORAGE_KEY);
+    await page.reload();
+    expect((await state(page)).selectedId).toBeNull();
+    await expect(page.locator(".food-card")).toHaveCount(3);
+    expect(errors).toEqual([]);
 });

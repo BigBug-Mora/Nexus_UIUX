@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ChartNoAxesColumn,
-  Home,
   LogOut,
   Package,
   Route,
@@ -20,21 +19,18 @@ import { Brand } from "./ui";
 import { roleDetails } from "./auth";
 export const navigation = {
   donor: [
-    { label: "Home", screen: "home", icon: Home },
-    { label: "My offers", screen: "offers", icon: Package },
+    { label: "Offers", screen: "home", icon: Package },
     { label: "Impact", screen: "impact", icon: ChartNoAxesColumn },
     { label: "Account", screen: "account", icon: UserRound },
   ],
   volunteer: [
-    { label: "Home", screen: "home", icon: Home },
-    { label: "Pickups", screen: "runs", icon: Route },
+    { label: "Deliveries", screen: "home", icon: Route },
     { label: "Impact", screen: "impact", icon: ChartNoAxesColumn },
     { label: "Account", screen: "account", icon: UserRound },
   ],
   recipient: [
-    { label: "Home", screen: "home", icon: Home },
-    { label: "Request", screen: "request", icon: HandHeart },
-    { label: "Delivery", screen: "delivery", icon: Package },
+    { label: "Browse", screen: "home", icon: HandHeart },
+    { label: "My deliveries", screen: "delivery", icon: Package },
     { label: "Account", screen: "account", icon: UserRound },
   ],
 };
@@ -84,7 +80,7 @@ export function Shell({
     );
   const nav = navigation[role];
   const activeScreen =
-    screen === "new" ? "offers" : screen === "activity" ? "account" : screen;
+    ["new", "offers", "runs", "food", "request"].includes(screen) ? "home" : screen === "activity" ? "account" : screen;
   return (
     <>
       <a className="skip-link" href="#content">
@@ -150,14 +146,14 @@ export function Shell({
           <main id="content" className="product-main">
             {screen !== "home" && (
               <Link href={url(role)} className="back-link">
-                <ArrowLeft size={15} /> Back to home
+                <ArrowLeft size={15} /> Back to {role === "recipient" ? "Browse" : role === "donor" ? "Offers" : "Deliveries"}
               </Link>
             )}
             <div className="screen-heading">
               <div>
                 <span className="eyebrow">
                   {screen === "home"
-                    ? "A SHARED EVENING IN COLOMBO"
+                    ? "FOOD RELAY · COLOMBO"
                     : roleDetails[role].title.toUpperCase()}
                 </span>
                 <h1>{title}</h1>

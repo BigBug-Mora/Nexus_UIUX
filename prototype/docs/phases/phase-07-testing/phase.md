@@ -1,5 +1,9 @@
 # Phase 07: Real testing and iteration
 
+## Browse-first revision boundary · 13 December 2026
+
+Follow the [current experience](../../../../round%202/browse-first-experience.md) and [revision checklist](../../browse-first/phase.md) for the next implementation. Recipients browse text-only food cards with no images, choose food/quantity/public point/window, reserve once and then track volunteer delivery. The original proposal and generic request/suggestion journey do not govern the new design. Existing completed engineering tasks below apply to the earlier implementation; they do not certify the catalogue redesign. Its implementation is complete locally; local engineering verification (13 model/account tests, seven Edge cases, lint/types/build) is tracked in the linked checklist. Real-person validation and current hosting/release tasks remain open.
+
 Status: In progress
 Owner: Codex (implementation); team / human validation owners to assign
 Depends on: Previous applicable roadmap phases
@@ -11,6 +15,8 @@ Depends on: Previous applicable roadmap phases
 Record real normal and cancellation sessions for the three-role design. Active app: prototype/app-v2. V1 and [earlier phase evidence](centre-history.md) remain historical references.
 
 ## Tasks
+
+- [ ] After implementation, run the updated browse-first normal/cancellation tasks and record food-choice, exact-quantity and reservation-versus-delivery comprehension.
 
 - [ ] Recruit 3–5 real people per scenario; record actual roles and observation/recording permission.
 - [ ] Run the complete direct normal journey and no-backup cancellation on a typical phone.

@@ -10,7 +10,7 @@ import {
   Wheat,
   type LucideIcon,
 } from "lucide-react";
-import { type State, time, matches } from "@/demo/model";
+import { type State, time, matches, currentListing, handoffPoint } from "@/demo/model";
 export function Brand() {
   return (
     <Link className="brand" href="/" aria-label="Food Relay welcome">
@@ -78,65 +78,13 @@ export function Metric({
   );
 }
 export const statusNames = {
-  draft: "No active offer",
-  available: "Awaiting recipient choice",
-  reserved: "Awaiting volunteer",
-  assigned: "Volunteer assigned",
-  ready: "Pickup checked",
-  transit: "On the way",
-  arrived: "Awaiting recipient receipt",
-  received: "Recipient received",
-  closed: "Pickup closed",
-  rejected: "Handoff stopped",
+  available: "Available food", reserved: "Finding a volunteer", assigned: "Volunteer assigned", ready: "Pickup checked", transit: "Food collected", arrived: "Arrived", received: "Receipt confirmed", closed: "Delivery cancelled", rejected: "Delivery stopped",
 };
-export function Status({ state }: { state: State }) {
-  return <Tag>{statusNames[state.status]}</Tag>;
-}
+export function Status({ state }: { state: State }) { return <Tag>{statusNames[state.status]}</Tag>; }
 export function Progress({ state }: { state: State }) {
-  const steps = [
-    "Offer published",
-    "Recipient accepted",
-    "Volunteer assigned",
-    "Donor checked pickup",
-    "On the way",
-    "Recipient received",
-  ];
-  const index = {
-    draft: -1,
-    available: 0,
-    reserved: 1,
-    assigned: 2,
-    ready: 3,
-    transit: 4,
-    arrived: 4,
-    received: 5,
-    closed: -1,
-    rejected: -1,
-  }[state.status];
-  return (
-    <ol className="timeline">
-      {steps.map((label, i) => (
-        <li className={i <= index ? "done" : ""} key={label}>
-          <span>{i <= index ? <Check size={14} /> : i + 1}</span>
-          <div>
-            <strong>{label}</strong>
-            <small>
-              {
-                [
-                  "Sealed, labelled packs",
-                  "Actual quantity reserved",
-                  "Both windows checked",
-                  "Quantity and labels confirmed",
-                  "Receipt still unconfirmed",
-                  "Completion credited once",
-                ][i]
-              }
-            </small>
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
+  const steps = ["Finding a volunteer", "Volunteer assigned", "Food collected", "Arrived", "Receipt confirmed"];
+  const index = {available:-1,reserved:0,assigned:1,ready:1,transit:2,arrived:3,received:4,closed:-1,rejected:-1}[state.status];
+  return <ol className="timeline">{steps.map((label,i)=><li key={label} className={i<=index ? "done" : ""} aria-current={i===index ? "step" : undefined}><span>{i<index ? <Check size={14} /> : i+1}</span><div><strong>{label}</strong><small>{["Food reserved; delivery not yet confirmed", "Pickup and handoff windows agreed", "Volunteer confirmed collection", "Waiting for the recipient to check food", "Actual received quantity recorded"][i]}</small></div></li>)}</ol>;
 }
 export function Mission({
   href,
@@ -170,51 +118,14 @@ export function Mission({
   );
 }
 export function RunSummary({ state }: { state: State }) {
-  const match = matches(state)[0];
-  const privateDetails = ["assigned", "ready", "transit", "arrived"].includes(
-    state.status,
-  );
-  return (
-    <>
-      <div className="run-head">
-        <span className="food-icon">
-          <Wheat size={27} />
-        </span>
-        <div>
-          <h3>Sealed bakery packs</h3>
-          <p>
-            {state.request.confirmed ||
-              Math.min(state.quantity, state.request.quantity)}{" "}
-            packs for one recipient · Approx. 5 km
-          </p>
-        </div>
-      </div>
-      <div className="stop">
-        <MapPin size={18} />
-        <div>
-          <strong>Pettah neighbourhood bakery</strong>
-          <small>Front counter · 17:35–17:55 pickup</small>
-        </div>
-        <b>{time(match.pickup)}</b>
-      </div>
-      <div className="stop">
-        <MapPin size={18} />
-        <div>
-          <strong>Recipient handoff · Maradana</strong>
-          <small>
-            {privateDetails
-              ? "Agreed public point: library forecourt"
-              : "Agreed public point revealed to the assigned volunteer"}{" "}
-            · 17:50–{time(state.cutoff)}
-          </small>
-        </div>
-        <b>
-          {time(match.arrival)}
-          <small>ETA</small>
-        </b>
-      </div>
-    </>
-  );
+  const food = currentListing(state), match = matches(state)[0], point = handoffPoint(state);
+  if (!food || !match) return null;
+  const privateDetails = ["assigned", "ready", "transit", "arrived"].includes(state.status);
+  return <>
+    <div className="run-head"><div><h3>{food.name}</h3><p>{state.request.quantity} packs · {food.contents}</p></div></div>
+    <div className="stop"><MapPin size={18} aria-hidden="true" /><div><strong>{food.donor} · {food.area}</strong><small>{privateDetails ? food.pickupPoint + " · " : ""}Pickup {time(food.pickupStart)}–{time(food.pickupEnd)}</small></div><b>{time(match.pickup)}<small>Est.</small></b></div>
+    <div className="stop"><MapPin size={18} aria-hidden="true" /><div><strong>Public handoff · {point.area}</strong><small>{privateDetails ? point.name + " · " : "Exact public point available after assignment · "}{time(state.request.start)}–{time(state.request.end)}</small></div><b>{time(match.arrival)}<small>ETA</small></b></div>
+  </>;
 }
 export function CareNote() {
   return (
@@ -229,7 +140,7 @@ export function RouteArt() {
       <svg
         viewBox="0 0 600 230"
         role="img"
-        aria-label="Illustrative route from Pettah bakery to the handoff area in Maradana"
+        aria-label="Illustrative route between donor pickup and recipient handoff; follow the text directions"
       >
         <rect width="600" height="230" fill="#e6ecde" />
         <path d="M0 0h140q90 110-50 180H0" fill="#c6dcd6" />
@@ -282,7 +193,7 @@ export function RouteArt() {
         />
       </svg>
       <Tag>
-        <Route size={13} /> 5 km · illustrative route
+        <Route size={13} /> Illustrative route
       </Tag>
     </div>
   );

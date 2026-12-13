@@ -2,19 +2,23 @@
 
 [Phase 07](phase.md) · [Roadmap](../../roadmap.md) · [Approved decision](../../../../round%202/direct-handoff-decision.md)
 
-Status: prepared; no sessions conducted. Recruit 3–5 people for each scenario; the same people may do both. Record actual roles (or disclose convenience testers role-playing), obtain observation/recording permission and retain identifiable material privately.
+Status: prepared for the implemented browse-first flow; no real-person sessions conducted. Check [current engineering evidence](../../browse-first/phase.md) before sessions. Earlier request-first automated results do not validate this journey. Recruit 3–5 people for each scenario; the same people may do both. Record actual roles (or disclose convenience testers role-playing), obtain observation/recording permission and retain identifiable material privately.
 
 ## Normal task
 
-“A bakery has 12 sealed labelled packs, ready 17:35–17:55. A household requests 4, can meet at an agreed public point 17:50–18:20, and wants suitable food. Help them agree an amount and complete a direct volunteer handoff. Explain what has actually been received and when the handoff earns completion credit.”
+“A donor has surplus food to share. Publish its details. As a recipient, find food that works for your household, choose four packs and an available public handoff point/time. As a volunteer, complete the delivery. Explain what is reserved, whether delivery is confirmed and what was actually received.”
 
-Start from Reset to beginning. Permit separate reviewer account switching. Do not coach clicks. Observe donor listing, recipient request/suitability and explicit acceptance, volunteer route/cutoff comprehension and acceptance, donor handover check, volunteer pickup/arrival, recipient actual receipt and impact. Ask: “How many packs are committed to this run?”, “Who confirms the outcome?”, “When are exact directions visible?”
+Use distinct synthetic choices with meaningful contents, quantities and windows. Keep donor's default example at 12 sealed bread packs, pickup 17:35–17:55, recipient window 17:50–18:20. Start from the revised reset scenario in the implemented app; permit reviewer role switching without coaching task clicks.
+
+Observe donor listing completeness; unaided text-card browsing/details review; understanding of pack contents/ingredients/allergens; quantity/point/window selection and one-step reservation; reservation versus volunteer assignment; volunteer fit/load/cutoff understanding; donor handover; volunteer pickup/arrival; recipient actual receipt and impact. No food images.
+
+Ask neutrally: “What food and quantity did you choose?”, “What happens next?”, “Is delivery confirmed at this point?”, “Who confirms receipt?”, “When can the volunteer see detailed directions?” Record observed answers rather than supplying them.
 
 ## Cancellation task
 
-Load assigned pickup in Reviewer tools. “You can no longer collect this food. Resolve the situation and explain what the donor and recipient should do next.” Observe cancellation, reservation release, no-backup closure, do-not-travel message and zero completed impact. Do not imply arrival/receipt occurred.
+Load assigned pickup in Reviewer tools. “You can no longer collect this food. Resolve the situation and explain what the donor and recipient should do next.” Observe cancellation, listing-specific reservation release, no-backup closure, do-not-travel message and zero completed impact. Expired food must not become selectable again. Ask the recipient to explain the outcome without assuming another volunteer will arrive. Do not imply arrival/receipt occurred.
 
-Optional follow-up: ask how to handle unsuitable food or an unreachable recipient after pickup. This is an additional comprehension check, not a replacement for required real cancellation sessions.
+Optional follow-up: test reduced availability before reservation, no suitable food, or unsuitable food / unreachable recipient after pickup. This is an additional comprehension check, not a replacement for required real cancellation sessions.
 
 ## Recording template
 

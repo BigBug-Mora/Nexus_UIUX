@@ -1,18 +1,20 @@
 # Food Relay: Round 2 UI design guidance
 
-Use this with the [main roadmap](../prototype/docs/roadmap.md), [Round 2 instructions](agent.md) and [detailed build guide](step-by-step-guide.md). Preserve the proposal's recognizable visual direction while improving usability. This is a working product design system, not the competition organiser's branding.
+Use this with the [main roadmap](../prototype/docs/roadmap.md), [Round 2 instructions](agent.md) and [detailed build guide](step-by-step-guide.md). Use the browse-first specification for interactions and layouts; proposal visuals are historical reference. This is a working product design system, not the competition organiser's branding.
 
 ## Impact scope · 13 December 2026
 
 By explicit user request, remove community teams and leaderboards entirely from V2. Impact pages show the mission, care points, earned badge and confirmed food/handoff totals; recipients keep their unranked shared-impact view. Remove the team card and opt-in checkbox without leaving an empty placeholder or adding a replacement ranking. See the [approved decision](direct-handoff-decision.md) for the intentional departure from the brief’s leaderboard requirement.
 
-## Current three-role V2 flow
+## Current target: browse-first V2
 
-The [approved direct-handoff decision](direct-handoff-decision.md) removes the receiving-partner concept entirely. Use Donor, Volunteer and Recipient account choices. Rename Community member to Recipient; replace centre collection with a private Delivery page. Keep welcome/demo registration/sign-in and focused task pages, with labelled mobile bottom navigation and desktop sidebar. Dashboards show the next role action; reviewer switching/reset stays in a separate demo page.
+The [browse-first experience](browse-first-experience.md) governs current interactions. The new flow is implemented locally. Use the [browse-first checklist](../prototype/docs/browse-first/phase.md) for current checks/screenshots; earlier single-offer screenshots/tests are historical.
 
-Donor offers show offered/reserved/outside-this-run quantities and a pickup-handover check. Volunteer details show only the agreed load, donor pickup and recipient handoff windows; exact public-point directions appear after assignment. Recipient pages show request → suggested amount for explicit acceptance → reservation waiting for volunteer → transit/arrival → actual receipt confirmation. No queue, centre capacity, partner confirmation or automatic 3-pack allocation.
+Recipient home is **Browse**, with text-only food cards: food name, pack contents/unit, available quantity, approximate area, relevant window and key dietary/allergen details. **No food photos, representative images, image placeholders or upload requirement.** Open details → select quantity/public point/window → review → Reserve N packs. This is acceptance; do not repeat it on Delivery. Distinguish reservation from volunteer assignment. An active-delivery card and timeline show status and next action; routes support tracking with text equivalents.
 
-Retain the palette, source-inspired cards and system typography below. Historical proposal images are visual references, not a requirement to retain their distribution-centre workflow. V2 is English-only pending the language pass.
+Target navigation: Recipient **Browse / My deliveries / Account**; Donor **Offers / Impact / Account** with Share food prominent; Volunteer **Deliveries / Impact / Account**. Donors manage listings and available/reserved/collected/received quantities. Volunteers see their own feasible opportunities, current stop and next action, not named-candidate comparisons.
+
+Reduce oversized introductory cards, slogans and repeated reassurance. Keep readable palette tokens, privacy, labelled navigation, responsive layouts and food/receipt checks. The original proposal is not a layout constraint. Historical reference images below explain visual origins rather than mandatory screen composition. See the experience specification for details, empty states, matching, failure and inclusion.
 
 ## 1. Visual references reviewed
 
@@ -26,7 +28,7 @@ The following proposal images were visually inspected, together with the styles 
 | [Progress and impact](../proposal/assets/wireframes/images/10-volunteer-progress-and-impact.png) | Olive mission card, lime ticket, soft progress panel, segmented tabs and restrained recognition. |
 | [Proposal handoff composite](../proposal/assets/wireframes/images/section-6-pickup-and-handoff.png) | Consistency across donor/partner/volunteer; peach ticket for receipt and olive/teal variations. |
 
-Other HTML files explore [olive](../proposal/assets/wireframes/food-relay-olive.html), [plum](../proposal/assets/wireframes/food-relay-plum.html) and [slate](../proposal/assets/wireframes/food-relay-slate.html) variants. The inspected proposal images are the default Round 2 reference; do not blend all variants into the app or replace the palette without a stated design reason.
+Other HTML files explore [olive](../proposal/assets/wireframes/food-relay-olive.html), [plum](../proposal/assets/wireframes/food-relay-plum.html) and [slate](../proposal/assets/wireframes/food-relay-slate.html) variants. The proposal images are historical visual references. The browse-first specification governs layouts/interactions; keep palette changes deliberate and readable.
 
 ## 2. Palette extracted from the screen source
 
@@ -89,7 +91,7 @@ These sizes are implementation recommendations, not extracted competition rules.
 - **Inputs:** visible labels, sage fill, adequate boundary contrast, explicit units, useful errors and preserved values. Keep help text near the field it explains.
 - **Run detail:** both stops, pickup window, recipient handoff cutoff, ETA/buffer and load before acceptance. Put the matching explanation and text directions near the action.
 - **Status/timeline:** explicit words and timestamps; distinguish awaiting stock, assigned, in transit, recipient accepted, reserved, in transit and received. Pair status colors with text/icons.
-- **Recipient card:** confirmed quantity versus requested quantity, ingredients, agreed handoff window, last update and private help/decline. Never imply a pending request guarantees food.
+- **Recipient card:** text-only listing details in Browse; actual reserved versus received quantity during delivery. Show ingredients, relevant window, last update and help/cancellation. Reservation does not mean a volunteer has accepted delivery.
 - **Impact:** quiet mission/progress cards and optional celebratory ticket after confirmation. Separate offered, reserved, picked-up and actual received quantities; avoid unsupported meal or carbon conversions.
 
 ## 5. Responsive behavior and access
@@ -111,12 +113,12 @@ No public recipient names, hardship rankings, guilt messaging or pressure to tak
 ## 7. UI acceptance checklist for future phases
 
 - [ ] Shared components use the agreed cream/olive/lime/teal tokens consistently.
-- [ ] Core screen layouts retain the proposal's identity without fixed-canvas clipping.
+- [ ] Core screens follow the browse-first tasks, with text-only food cards, no food images and no fixed-canvas clipping.
 - [ ] Every role sees a clear current status, meaningful quantity and next action.
 - [ ] Focus, keyboard, labels, contrast, touch targets and text enlargement are checked.
 - [ ] Sinhala/Tamil text, wrapping and critical-message review are checked and limitations recorded.
 - [ ] Map information has a text equivalent and remains lightweight.
-- [ ] Partial suggestions, cancellation and rejection use clear respectful copy.
+- [ ] Available quantity is clear before reservation; cancellation, partial actual receipt and refusal use respectful copy.
 - [ ] Decorations and celebrations never obscure safety information or misstate impact.
 
 Track implementation completion in the roadmap and relevant future `phase.md`; this checklist is a design acceptance reference, not a claim that the UI is already built.
@@ -129,10 +131,12 @@ Remove the “FICTIONAL PROTOTYPE · V2” label and its status dot from the sha
 
 ## Submission UI wording · 13 December 2026
 
-Approved by the user after reviewing the copy inventory. Use natural account and task labels: Create an account, Display name, Password and concise validation messages. Remove repeated demo/fictional/browser-only explanations from welcome, account, task, activity and impact screens. Remove the entire top reviewer bar, the global simulated-date chip, sample-account fill controls on sign-in and the About this demo account card. Sign out remains on Account. Welcome provides a collapsible Explore without signing up choice; sign-in also links to that route.
+Approved by the user after reviewing the copy inventory. Use natural account and task labels: Create an account, Display name, Password and concise validation messages. Remove repeated demo/fictional/browser-only explanations from welcome, account, task, activity and impact screens. Remove the entire top reviewer bar, the global simulated-date chip, sample-account fill controls on sign-in and the About this demo account card. Sign out remains on Account. Welcome shows all three role choices directly under Explore without signing up; sign-in also links to that route.
 
 Keep the no-registration review flow, with Reviewer tools in the welcome and role-page footers at /demo. Role switching and reset stay there. Prototype information on that page centralizes sample-data, local-account, no-backend, rule-based matching, illustrative route, no-message and English-only limitations. README/report/video must preserve these facts. Natural product wording is not a claim of production authentication, real coordination or measured community impact.
 
 Keep food suitability checks, ingredients, quantity acceptance, pickup/arrival states, actual recipient receipt, cancellation consequences and privacy. Approximate distances, estimated arrivals and update times remain. Incomplete deliveries and unreceived packs remain explicitly unconfirmed; do not imply a recovery or notification service was added. Existing saved activity is displayed without retired demo wording. No scoring or food-state rules change.
 
 This is a UI revision for the submission prototype. Real-person testing, report, video, translations, final hosting verification and portal submission remain separately tracked work. The user deleted the earlier Vercel project and began a Git import; do not assume the old deployment is current or that this local revision is live.
+
+Welcome role visibility refinement: by user request, Explore without signing up is a static heading with Donor, Volunteer and Recipient immediately visible. There is no disclosure arrow, dropdown or extra click before choosing a role.

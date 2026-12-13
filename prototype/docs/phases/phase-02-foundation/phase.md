@@ -1,6 +1,10 @@
 # Phase 02: App foundation and UI
 
-Status: Complete
+## Browse-first revision boundary · 13 December 2026
+
+Follow the [current experience](../../../../round%202/browse-first-experience.md) and [revision checklist](../../browse-first/phase.md) for the next implementation. Recipients browse text-only food cards with no images, choose food/quantity/public point/window, reserve once and then track volunteer delivery. The original proposal and generic request/suggestion journey do not govern the new design. Existing completed engineering tasks below apply to the earlier implementation; they do not certify the catalogue redesign. Its implementation is complete locally; current engineering evidence is tracked in the linked checklist. Real-person validation and current hosting/release tasks remain open.
+
+Status: Complete for browse-first engineering scope; real-person validation and release tracked separately.
 Owner: Codex (implementation); team / human validation owners to assign
 Depends on: Previous applicable roadmap phases
 
@@ -11,6 +15,8 @@ Depends on: Previous applicable roadmap phases
 Provide the responsive, persistent V2 shell and local demo accounts. Active app: prototype/app-v2. V1 and [earlier phase evidence](centre-history.md) remain historical references.
 
 ## Tasks
+
+- [x] Implement listing-specific persisted selection/reservation state and revised role navigation; check refresh/reset/account compatibility for the new schema.
 
 - [x] Maintain the Next.js/TypeScript app and lockfile at prototype/app-v2.
 - [x] Provide exactly three demo account choices, registration/sign-in and role/task routes.
@@ -23,11 +29,13 @@ Provide the responsive, persistent V2 shell and local demo accounts. Active app:
 
 ## Acceptance and verification
 
-- [x] Required phase exit criteria and relevant engineering checks complete.
+- [x] Earlier baseline exit criteria and relevant engineering checks complete.
 - [x] Remaining human work and implementation limits are identified.
 - [x] Current decision, roadmap and phase tasks agree.
 
 ## Evidence and changed files
+
+Current browse-first engineering evidence: [verification](../../browse-first/verification.md), 13 model/account tests and seven Edge scenarios, lint/types/build. Earlier evidence below is historical.
 
 12 December 2026: [production site](https://food-relay-nexus-v2.vercel.app) is Ready on Vercel. Anonymous HTTP returned 200; all three hosted Edge browser tests passed, including complete direct journey, cancellation, custom sign-in/session, nested-route reload and responsive pages. CLI source root is prototype/app-v2; remote Root Directory is .
 
@@ -39,6 +47,7 @@ Exactly three roles. No receiving-partner capacity, central stock queue or coord
 
 ## Closeout
 
-- [x] All required tasks and exit criteria complete.
+- [x] Earlier direct-handoff baseline tasks and exit criteria complete.
+- [x] Linked browse-first engineering revision and its new model/browser checks complete; see current verification.
 - [x] Main roadmap reflects the current scope.
 - [x] Related guidance updated for the approved three-role decision.
