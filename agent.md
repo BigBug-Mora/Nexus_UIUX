@@ -2,6 +2,12 @@
 
 Active frontend: [prototype/app-v2](prototype/app-v2/README.md). Read the [Round 2 instructions](round%202/agent.md), [product specification](round%202/browse-first-experience.md), [UI guide](round%202/ui.md), [AI features and simulation scope](round%202/ai-features.md) and [roadmap](prototype/docs/roadmap.md).
 
+Submission materials belong in `submission/`. Its [technical report](submission/technical-report.md) is the Markdown source for BIGBUG's required report PDF, not an additional competition deliverable. Keep it factual and limited to the brief's six sections. Final packaging also requires the [prototype link/short README](submission/README.md) and narrated video, as specified in the official brief.
+
+## Submission agenda reminders
+
+Read the [submission agenda and reminder template](prototype/docs/submission-agenda.md). Start future project replies with a short reminder of its unchecked submission tasks, even when a teammate asks about something else, then handle the requested work. Do not block work for the reminder or repeat completed tasks. Keep the agenda current with evidence. The team will convert Markdown to PDF and perform browser checks; do not open Chrome unless explicitly requested.
+
 ## Fundamental product rule
 
 Build every role as a believable working service experience. Judges entering Donor, Volunteer or Recipient must see populated, coherent food, requests, deliveries and history, with the normal actions that role would use. Use working fictional records shared consistently across roles and preserved through navigation and refresh. Delivery lists contain deliveries that open their own actionable detail pages; never substitute numbered stage demonstrations, read-only examples or tutorials for actual records.

@@ -72,6 +72,11 @@ Use browser interaction/visual review, responsive checks and build checks. Do no
 
 ## Hosting and submission
 
+- [x] Add the internal [submission agenda/reminder template](submission-agenda.md), linked from root agent guidance so future project replies briefly surface unfinished packaging/submission work. Submission prose focuses on completed engineering evidence and proposed metrics; explicit repeated no-study statements were removed without inventing results. The brief's required AI/tool disclosures remain. Internal real-person validation status is unchanged.
+
+- [x] Create [technical report Markdown source](../../submission/technical-report.md) in `submission/`, linked from root agent guidance. Includes the six required sections, BIGBUG, team-provided public URL, assigned responsibilities for Situm/Ranuja/Sandaru, current AI/gamification disclosures and three proposed KPIs. No human results or deployment verification are invented. This is the report source, not a completed PDF or the complete submission package.
+- [x] Prepare [short prototype-access README](../../submission/README.md) with the team-provided public link, no-registration role entry, reviewer access and simulation limitations. Keep submission documents in Markdown; the user will convert the report to PDF later. Human testing was not conducted and is disclosed; video, Drive packaging and portal submission are deferred.
+
 - [ ] Verify current Vercel Git-import deployment, with root prototype/app-v2: signed-out role entry, phone use and nested-route refresh. Old project/URL is not current evidence.
 - [ ] Confirm official deadline timezone and early-submission terms. Brief: 14 December 2026, 11:59 PM, timezone unstated; plan in Asia/Colombo.
 - [ ] Finish report: maximum five pages excluding references, all six sections, 2–4 KPIs, actual findings, feasibility and disclosures.
