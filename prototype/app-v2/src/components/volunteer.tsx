@@ -13,6 +13,7 @@ export function VolunteerDeliveryDetails({ deliveryId }: { deliveryId?: string }
     const food = currentListing(s), fit = matches(s)[0], point = handoffPoint(s);
     if (!delivery || !food)
         return <section className="card narrow-content"><Empty title="Delivery unavailable">Return to Available or My deliveries to choose an existing record.</Empty><CareNote /></section>;
+    if (s.status === "pending_donor") return <section className="card"><h2>Waiting for donor confirmation</h2><p>The donor has not confirmed these packs are ready. This delivery cannot be accepted or collected yet.</p><ButtonLink href="/volunteer">Back to Available</ButtonLink></section>;
     const busy = s.deliveries.some(d => d.id !== s.deliveryId && ["assigned", "ready", "transit", "arrived"].includes(d.status));
     const assigned = ["assigned", "ready", "transit", "arrived"].includes(s.status), closed = ["closed", "rejected"].includes(s.status);
     return <div className="detail-grid">

@@ -1,4 +1,4 @@
-export type Status = "available" | "reserved" | "assigned" | "ready" | "transit" | "arrived" | "received" | "closed" | "rejected";
+export type Status = "available" | "pending_donor" | "reserved" | "assigned" | "ready" | "transit" | "arrived" | "received" | "closed" | "rejected";
 export type Listing = {
     id: string;
     name: string;
@@ -70,7 +70,8 @@ export function seed(): State {
 }
 export const currentListing = (s: State) => s.listings.find(l => l.id === s.selectedId);
 export const handoffPoint = (s: State) => handoffPoints.find(p => p.id === s.request.pointId)!;
-export const activeDelivery = (s: State) => ["reserved", "assigned", "ready", "transit", "arrived"].includes(s.status);
+export const activeDelivery = (s: State) => ["pending_donor", "reserved", "assigned", "ready", "transit", "arrived"].includes(s.status);
+export const donorDeadline = (s: State) => Math.min((s.request.plannedAt ?? s.now) + 5, (currentListing(s)?.pickupEnd ?? s.now) - 10);
 export function totals(s: State, id = s.selectedId) {
     const listing = s.listings.find(l => l.id === id);
     const records = s.deliveries.filter(d => d.selectedId === id);
@@ -104,13 +105,18 @@ export function matches(s: State) {
     if (!listing)
         return [];
     // The stock is already reserved; assess the agreed load against the original availability.
-    const fitState = { ...s, deliveries: [], now: s.status === "reserved" ? s.now : (s.request.plannedAt ?? 1050), late: false, status: "available" as Status, picked: 0 };
+    const fitState = { ...s, deliveries: [], now: ["pending_donor", "reserved"].includes(s.status) ? s.now : (s.request.plannedAt ?? 1050), late: false, status: "available" as Status, picked: 0 };
     const fit = deliveryFit(fitState, listing, s.request.quantity, s.request.pointId, s.request.start, s.request.end);
     if (["closed", "rejected"].includes(s.status))
         return [{ ...fit, eligible: false, reasons: ["This delivery is closed; no replacement is promised"] }];
     return [fit];
 }
 export type Action = { type: "select-delivery"; id: string } | {
+    type: "confirm-ready";
+    ready: boolean;
+} | {
+    type: "donor-unavailable" | "expire-donor";
+} | {
     type: "edit-offer";
     listing: Listing;
 } | {
@@ -161,8 +167,19 @@ function reduceCurrent(s: State, a: Action): State {
         const food = s.listings.find(l => l.id === a.listingId);
         if (!food || !deliveryFit(s, food, a.quantity, a.pointId, a.start, a.end).eligible)
             return s;
-        next = { ...s, selectedId: food.id, status: "reserved", request: { quantity: a.quantity, confirmed: a.quantity, pointId: a.pointId, start: a.start, end: a.end, plannedAt: s.now } };
-        message = `Recipient reserved ${a.quantity} packs of ${food.name}; finding a volunteer`;
+        if (Math.min(s.now + 5, food.pickupEnd - 10) <= s.now) return s;
+        next = { ...s, selectedId: food.id, status: "pending_donor", request: { quantity: a.quantity, confirmed: a.quantity, pointId: a.pointId, start: a.start, end: a.end, plannedAt: s.now } };
+        message = `Recipient reserved ${a.quantity} packs of ${food.name}; waiting for donor confirmation`;
+    }
+    if (a.type === "confirm-ready" && s.status === "pending_donor" && a.ready && s.now < donorDeadline(s) && fit?.eligible) {
+        next = { ...s, status: "reserved" };
+        message = "Donor confirmed the requested packs are ready for pickup; finding a volunteer";
+    }
+    if ((a.type === "donor-unavailable" || a.type === "expire-donor") && s.status === "pending_donor" && listing) {
+        const expired = a.type === "expire-donor";
+        stamp = expired ? Math.max(s.now, donorDeadline(s)) : s.now;
+        next = { ...s, status: "closed", request: { ...s.request, confirmed: 0 }, listings: s.listings.map(l => l.id === listing.id ? { ...l, closed: true } : l), issue: expired ? "The donor did not confirm before the response deadline. Your hold was released. Do not travel; no volunteer was assigned." : "The donor could not prepare the requested food. Your hold was released. Do not travel; no volunteer was assigned." };
+        message = expired ? "Donor confirmation expired; hold released and offer closed to new requests" : "Donor declined preparation; hold released and offer closed to new requests";
     }
     if (a.type === "accept" && s.status === "reserved" && fit?.eligible) {
         next = { ...s, status: "assigned", request: { ...s.request, plannedAt: s.now } };
@@ -189,7 +206,7 @@ function reduceCurrent(s: State, a: Action): State {
         message = `Recipient confirmed ${a.quantity} packs received; handoff credited once${a.quantity < s.picked ? `; ${s.picked - a.quantity} pack(s) remain unconfirmed` : ""}`;
         stamp = fit.arrival + 2;
     }
-    if (a.type === "decline" && ["reserved", "assigned", "ready"].includes(s.status)) {
+    if (a.type === "decline" && ["pending_donor", "reserved", "assigned", "ready"].includes(s.status)) {
         next = { ...s, status: "closed", request: { ...s.request, confirmed: 0 }, issue: "You cancelled before collection. Your food reservation was released; no delivery is expected." };
         message = "Recipient cancelled; reservation released without penalty";
     }
@@ -214,7 +231,7 @@ function reduceCurrent(s: State, a: Action): State {
 function restoreSingle(raw: string | null): State {
     try {
         const s: State = JSON.parse(raw || "null");
-        if (!s || s.version !== 4 || !["available", "reserved", "assigned", "ready", "transit", "arrived", "received", "closed", "rejected"].includes(s.status))
+        if (!s || s.version !== 4 || !["available", "pending_donor", "reserved", "assigned", "ready", "transit", "arrived", "received", "closed", "rejected"].includes(s.status))
             return seed();
         if (!Array.isArray(s.listings) || s.listings.length < 3 || s.listings.length > 12 || !s.listings.every(validListing) || new Set(s.listings.map(l => l.id)).size !== s.listings.length)
             return seed();
@@ -236,7 +253,7 @@ function restoreSingle(raw: string | null): State {
             return seed();
         if (["closed", "rejected"].includes(s.status) && r.confirmed !== 0)
             return seed();
-        if (["available", "reserved", "assigned", "ready", "closed"].includes(s.status) && s.picked !== 0)
+        if (["available", "pending_donor", "reserved", "assigned", "ready", "closed"].includes(s.status) && s.picked !== 0)
             return seed();
         if (["transit", "arrived", "received"].includes(s.status) && s.picked !== r.confirmed)
             return seed();
@@ -255,9 +272,22 @@ function restoreSingle(raw: string | null): State {
     }
 }
 
+function expireDonorHolds(s: State): State {
+    let current = s;
+    for (const delivery of current.deliveries) {
+        const projected = { ...current, ...delivery, now: current.now };
+        if (delivery.status !== "pending_donor" || current.now < donorDeadline(projected)) continue;
+        const expired = reduceCurrent(projected, { type: "expire-donor" });
+        current = { ...current, listings: expired.listings, deliveries: current.deliveries.map(d => d.id === delivery.id ? { ...record(expired, d.id), reservationKey: d.reservationKey } : d) };
+        if (current.deliveryId === delivery.id) current = { ...current, ...record(expired, delivery.id) };
+    }
+    return current;
+}
+
 // Top-level delivery fields project the selected record for the role workspaces.
 // Stock and history always use the independent records.
 export function reduce(s: State, a: Action): State {
+    s = expireDonorHolds(s);
     if (a.type === "edit-offer") {
         const previous = s.listings.find(l => l.id === a.listing.id);
         if (!previous || previous.closed || previous.pickupEnd <= s.now || s.deliveries.some(d => d.selectedId === previous.id) || !validListing(a.listing) || a.listing.closed || a.listing.pickupEnd <= s.now) return s;
@@ -285,7 +315,7 @@ export function reduce(s: State, a: Action): State {
     }
     const next = reduceCurrent(s, a);
     if (next === s || !s.deliveryId || a.type === "offer") return next;
-    return { ...next, deliveries: s.deliveries.map(d => d.id === s.deliveryId ? { ...record(next, d.id), reservationKey: d.reservationKey } : d) };
+    return expireDonorHolds({ ...next, deliveries: s.deliveries.map(d => d.id === s.deliveryId ? { ...record(next, d.id), reservationKey: d.reservationKey } : d) });
 }
 export function restore(raw: string | null): State {
     try {
@@ -294,7 +324,8 @@ export function restore(raw: string | null): State {
         if (saved.version === 3) {
             const upgraded = restoreSingle(JSON.stringify({ ...saved, version: 4, deliveries: [], deliveryId: null }));
             if (!upgraded.selectedId) return upgraded;
-            return { ...upgraded, deliveryId: "FR-041", deliveries: [record(upgraded, "FR-041")] };
+            const migrated = upgraded.status === "reserved" ? { ...upgraded, status: "pending_donor" as Status } : upgraded;
+            return { ...migrated, deliveryId: "FR-041", deliveries: [record(migrated, "FR-041")] };
         }
         if (saved.version !== 4 || !Array.isArray(saved.deliveries) || new Set(saved.deliveries.map((d: DeliveryRecord) => d.id)).size !== saved.deliveries.length) return seed();
         const base = restoreSingle(JSON.stringify({ ...seed(), listings: saved.listings, now: saved.now }));
@@ -305,13 +336,14 @@ export function restore(raw: string | null): State {
             const valid = restoreSingle(JSON.stringify({ ...base, ...d, deliveries: [], deliveryId: null }));
             if (!valid.selectedId || valid.now > saved.now) return seed();
             if (d.reservationKey !== undefined && typeof d.reservationKey !== "string") return seed();
-            deliveries.push({ ...record(valid, d.id), reservationKey: d.reservationKey });
+            const migrated = valid.status === "reserved" && !valid.events.some(e => e.text.startsWith("Donor confirmed the requested")) ? { ...valid, status: "pending_donor" as Status } : valid;
+            deliveries.push({ ...record(migrated, d.id), reservationKey: d.reservationKey });
         }
         const state = { ...base, deliveries };
         if (state.listings.some(l => totals(state, l.id).remaining < 0)) return seed();
         if (deliveries.filter(d => ["assigned", "ready", "transit", "arrived"].includes(d.status)).length > 1) return seed();
         if (!deliveries.length) return state;
         const selected = deliveries.find(d => d.id === saved.deliveryId);
-        return selected ? { ...state, ...selected, deliveryId: selected.id, now: saved.now } : seed();
+        return selected ? expireDonorHolds({ ...state, ...selected, deliveryId: selected.id, now: saved.now }) : seed();
     } catch { return seed(); }
 }

@@ -7,7 +7,7 @@ import { useDemo } from "@/demo/provider";
 import { RoleChoices } from "@/components/auth";
 import { Brand } from "@/components/ui";
 export default function Page() {
-  const { account, enterDemo, reset, ready } = useDemo();
+  const { account, enterDemo, reset, ready, state, act } = useDemo();
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   return (
@@ -54,6 +54,7 @@ export default function Page() {
             <RotateCcw size={17} /> Reset activity
           </button>
         </section>
+        {state.deliveries.some(d => d.status === "pending_donor") && <section className="card"><h2>Donor response deadline</h2><p>The prototype has no live clock or notifications. Advance a waiting request to its response deadline to review the no-response outcome.</p>{state.deliveries.filter(d => d.status === "pending_donor").map(d => <button key={d.id} className="button secondary" disabled={!ready} onClick={() => { act({ type: "select-delivery", id: d.id }); act({ type: "expire-donor" }); }}>Simulate no response · {d.id}</button>)}</section>}
         <details className="card reviewer-info">
           <summary>Prototype information</summary>
           <p>

@@ -54,7 +54,7 @@ export function Shell({
   children: React.ReactNode;
 }) {
   const { account, ready, notice, state } = useDemo();
-  const pickupChecks = role === "donor" ? state.deliveries.filter(d => d.status === "assigned").length : 0;
+  const pickupChecks = role === "donor" ? state.deliveries.filter(d => ["pending_donor", "assigned"].includes(d.status)).length : 0;
   if (!ready) return <div className="loading">Opening your community…</div>;
   if (!account || account.role !== role)
     return (
@@ -118,7 +118,7 @@ export function Shell({
                 >
                   <Icon size={20} />
                   {item.label}
-                  {item.screen === "deliveries" && pickupChecks > 0 && <span className="pickup-count" aria-label={`${pickupChecks} pickups need your check`}>{pickupChecks}</span>}
+                  {item.screen === "deliveries" && pickupChecks > 0 && <span className="pickup-count" aria-label={`${pickupChecks} handoffs need your attention`}>{pickupChecks}</span>}
                 </Link>
               );
             })}

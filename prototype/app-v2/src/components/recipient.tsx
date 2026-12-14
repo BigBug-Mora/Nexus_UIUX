@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Clock, MapPin } from "lucide-react";
 import { useDemo } from "@/demo/provider";
-import { activeDelivery, currentListing, deliveryFit, handoffPoint, handoffPoints, matches, reduce, time, totals, type Listing, type PointId } from "@/demo/model";
+import { activeDelivery, currentListing, deliveryFit, handoffPoint, handoffPoints, matches, reduce, donorDeadline, time, totals, type Listing, type PointId } from "@/demo/model";
 import { useDeliveryRecord } from "./use-delivery-record";
 import { DeliveryList } from "./delivery-list";
 import { ButtonLink, Empty, Progress, Tag } from "./ui";
@@ -80,7 +80,7 @@ export function FoodDetails({ listingId }: {
                 }
                 const action = { type: "reserve" as const, listingId: food.id, quantity, pointId, start: 1070, end, reviewed: true, reservationKey };
                 const next = reduce(s, action);
-                if (next === s) { setError("This food can no longer be reserved. Return to Browse to review availability."); return; }
+                if (!next.deliveries.some(d => d.reservationKey === reservationKey)) { setError("This food can no longer be reserved. Return to Browse to review availability."); return; }
                 act(action);
                 router.push("/recipient/delivery?id=" + encodeURIComponent(next.deliveryId!));
             }}>
@@ -94,7 +94,7 @@ export function FoodDetails({ listingId }: {
         </>}
         {!fit.eligible && <p className="alert error" role="alert">{fit.reasons.join(". ")}.</p>}
         {error && fit.eligible && <p className="alert error" role="alert">{error}</p>}
-        <div className="reservation-note"><strong>Volunteer delivery is not yet confirmed.</strong><p>We will look for a volunteer after you reserve. Wait for assignment and arrival updates before travelling.</p></div>
+        <div className="reservation-note"><strong>Volunteer delivery is not yet confirmed.</strong><p>The donor must first confirm your packs are ready. We will then look for a volunteer. Wait for assignment and arrival updates before travelling.</p></div>
         <button className="button primary" disabled={!fit.eligible}>{review ? `Reserve ${quantity} ${quantity === 1 ? "pack" : "packs"}` : "Review reservation"}<ArrowRight size={18} aria-hidden="true"/></button>
         {review && <button className="button text" type="button" onClick={() => setReview(false)}>Edit selection</button>}
       </form>}
@@ -108,11 +108,12 @@ export function DeliveryDetails({ deliveryId }: { deliveryId?: string }) {
     if (!delivery || !food)
         return <section className="card narrow-content"><Empty title="Delivery unavailable">This delivery may have been cleared. Return to My deliveries to choose an existing record.</Empty><ButtonLink href="/recipient/delivery">My deliveries</ButtonLink></section>;
     const closed = ["closed", "rejected"].includes(s.status);
-    const titles: Record<string, string> = { reserved: "Finding a volunteer", assigned: "Your volunteer is assigned", ready: "Pickup checked", transit: "Your food is on the way", arrived: "Your volunteer has arrived", received: `${s.received} packs received`, closed: "Delivery cancelled", rejected: "Delivery could not be completed" };
+    const titles: Record<string, string> = { pending_donor: "Waiting for donor confirmation", reserved: "Finding a volunteer", assigned: "Your volunteer is assigned", ready: "Pickup checked", transit: "Your food is on the way", arrived: "Your volunteer has arrived", received: `${s.received} packs received`, closed: "Delivery cancelled", rejected: "Delivery could not be completed" };
     return <div className="detail-grid">
     <div className="delivery-main">
       <section className={`delivery-summary ${closed ? "delivery-closed" : ""}`} aria-live="polite"><span className="eyebrow">YOUR DELIVERY · {s.deliveryId}</span><h2>{titles[s.status]}</h2><p>{food.name} · {closed ? s.request.quantity : s.request.confirmed} packs {s.status === "received" ? "selected" : closed ? "originally selected" : "reserved"}</p>
-        {s.status === "reserved" && <p>Your food is reserved. No volunteer has accepted yet; delivery is not confirmed. Please wait.</p>}
+        {s.status === "pending_donor" && <p>Your {s.request.quantity} packs are temporarily held. The donor must confirm they are packed and ready by {time(donorDeadline(s))}. No volunteer is being sent yet. Please do not travel.</p>}
+        {s.status === "reserved" && <p>Your food is reserved. The donor confirmed the packs are ready. No volunteer has accepted yet; delivery is not confirmed. Please wait.</p>}
         {["assigned", "ready", "transit", "arrived"].includes(s.status) && <div className="volunteer-summary"><strong>Nimali</strong><span>{fit.vehicle}</span><span>Estimated arrival {time(fit.arrival)}</span></div>}
         {closed && <p>{s.issue} {s.picked ? `${s.picked} collected packs remain unconfirmed. Follow-up is unresolved.` : "No food was recorded as received."}</p>}
         {s.status === "received" && <p>Receipt confirmed. {s.picked > s.received ? `${s.picked - s.received} collected pack(s) remain unconfirmed.` : "Thank you for completing the handoff."}</p>}
@@ -128,7 +129,7 @@ export function DeliveryDetails({ deliveryId }: { deliveryId?: string }) {
       {!closed && <section className="card"><h2>Delivery progress</h2><Progress state={s}/></section>}
     </div>
     <section className="card delivery-details"><h2>Handoff details</h2><dl className="detail-list"><div><dt>Your food</dt><dd>{food.name}<small>{food.contents}</small></dd></div><div><dt>Public handoff point</dt><dd>{point.name}, {point.area}<small>{point.directions}</small></dd></div><div><dt>Your availability</dt><dd>{time(s.request.start)}–{time(s.request.end)}</dd></div></dl><h3>Ingredients & allergens</h3><p>{food.ingredients}</p><h3>Packaging & storage</h3><p>{food.storage}</p>
-      {["reserved", "assigned", "ready"].includes(s.status) && <><button className="button text" onClick={() => setCancel(!cancel)} aria-expanded={cancel}>Cancel reservation</button>{cancel && <div className="alert"><p>This releases the food reservation and stops this delivery.</p><button className="button secondary" onClick={() => act({ type: "decline" })}>Confirm cancellation</button><button className="button text" onClick={() => setCancel(false)}>Keep reservation</button></div>}</>}
+      {["pending_donor", "reserved", "assigned", "ready"].includes(s.status) && <><button className="button text" onClick={() => setCancel(!cancel)} aria-expanded={cancel}>Cancel reservation</button>{cancel && <div className="alert"><p>This releases the food reservation and stops this delivery.</p><button className="button secondary" onClick={() => act({ type: "decline" })}>Confirm cancellation</button><button className="button text" onClick={() => setCancel(false)}>Keep reservation</button></div>}</>}
       {s.status === "received" && <><button className="button secondary" disabled={s.feedback.includes("Recipient")} onClick={() => act({ type: "feedback", role: "Recipient" })}>{s.feedback.includes("Recipient") ? "Feedback recorded" : "Confirm handoff details were clear"}</button><ButtonLink href="/recipient/impact" secondary>View shared impact</ButtonLink></>}
       <details><summary>Need help with the handoff?</summary><p>Someone you trust can help review these details. Wait for the arrival update before travelling to your agreed public point.</p></details>
     </section>

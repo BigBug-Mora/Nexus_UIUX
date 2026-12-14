@@ -78,13 +78,13 @@ export function Metric({
   );
 }
 export const statusNames = {
-  available: "Available food", reserved: "Finding a volunteer", assigned: "Volunteer assigned", ready: "Pickup checked", transit: "Food collected", arrived: "Arrived", received: "Receipt confirmed", closed: "Delivery cancelled", rejected: "Delivery stopped",
+  available: "Available food", pending_donor: "Waiting for donor confirmation", reserved: "Finding a volunteer", assigned: "Volunteer assigned", ready: "Pickup checked", transit: "Food collected", arrived: "Arrived", received: "Receipt confirmed", closed: "Delivery cancelled", rejected: "Delivery stopped",
 };
 export function Status({ state }: { state: State }) { return <Tag>{statusNames[state.status]}</Tag>; }
 export function Progress({ state }: { state: State }) {
-  const steps = ["Finding a volunteer", "Volunteer assigned", "Food collected", "Arrived", "Receipt confirmed"];
-  const index = {available:-1,reserved:0,assigned:1,ready:1,transit:2,arrived:3,received:4,closed:-1,rejected:-1}[state.status];
-  return <ol className="timeline">{steps.map((label,i)=><li key={label} className={i<=index ? "done" : ""} aria-current={i===index ? "step" : undefined}><span>{i<index ? <Check size={14} /> : i+1}</span><div><strong>{label}</strong><small>{["Food reserved; delivery not yet confirmed", "Pickup and handoff windows agreed", "Volunteer confirmed collection", "Waiting for the recipient to check food", "Actual received quantity recorded"][i]}</small></div></li>)}</ol>;
+  const steps = ["Waiting for donor confirmation", "Finding a volunteer", "Volunteer assigned", "Food collected", "Arrived", "Receipt confirmed"];
+  const index = {available:-1,pending_donor:0,reserved:1,assigned:2,ready:2,transit:3,arrived:4,received:5,closed:-1,rejected:-1}[state.status];
+  return <ol className="timeline">{steps.map((label,i)=><li key={label} className={i<=index ? "done" : ""} aria-current={i===index ? "step" : undefined}><span>{i<index ? <Check size={14} /> : i+1}</span><div><strong>{label}</strong><small>{["Requested packs held; donor must confirm they are ready", "Donor confirmed readiness; delivery not yet confirmed", "Pickup and handoff windows agreed", "Volunteer confirmed collection", "Waiting for the recipient to check food", "Actual received quantity recorded"][i]}</small></div></li>)}</ol>;
 }
 export function Mission({
   href,

@@ -122,6 +122,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     let next = seed();
     if (exception) {
       next = reduce(next, { type: "reserve", listingId: "bread", quantity: 4, pointId: "library", start: 1070, end: 1100, reviewed: true });
+      next = reduce(next, { type: "confirm-ready", ready: true });
       next = reduce(next, { type: "accept" });
     }
     setState(next);

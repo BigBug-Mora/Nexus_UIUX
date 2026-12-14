@@ -1,6 +1,7 @@
 import { reduce, seed, type Action, type State, type Status } from "./model";
 
 export const deliveryExamples: { status: Status; note: string }[] = [
+    { status: "pending_donor", note: "Requested packs held; donor must check and pack the food before confirming." },
     { status: "reserved", note: "Food reserved; waiting for a volunteer to accept." },
     { status: "assigned", note: "Volunteer accepted; the donor needs to check the pickup." },
     { status: "ready", note: "Donor checked the handover; waiting for volunteer collection." },
@@ -16,8 +17,8 @@ export function deliveryExample(id?: string): State | undefined {
     const stage = deliveryExamples.find(e => id === `example-${e.status}`)?.status;
     if (!stage) return undefined;
     let state = reduce(seed(), { type: "reserve", listingId: "bread", quantity: 4, pointId: "library", start: 1070, end: 1100, reviewed: true });
-    const steps: Action[] = [{ type: "accept" }, { type: "handover" }, { type: "pickup" }, { type: "arrive" }, { type: "receive", quantity: 4 }];
-    const count = { reserved: 0, assigned: 1, ready: 2, transit: 3, arrived: 4, received: 5, closed: 1, rejected: 3, available: 0 }[stage];
+    const steps: Action[] = [{ type: "confirm-ready", ready: true }, { type: "accept" }, { type: "handover" }, { type: "pickup" }, { type: "arrive" }, { type: "receive", quantity: 4 }];
+    const count = { pending_donor: 0, reserved: 1, assigned: 2, ready: 3, transit: 4, arrived: 5, received: 6, closed: 2, rejected: 4, available: 0 }[stage];
     for (const action of steps.slice(0, count)) state = reduce(state, action);
     if (stage === "closed") state = reduce(state, { type: "cancel" });
     if (stage === "rejected") state = reduce(state, { type: "issue", reason: "Example: delivery could not be completed safely after collection." });
