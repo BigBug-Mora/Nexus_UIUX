@@ -85,7 +85,7 @@ export function Shell({
   const selectedDelivery = state.deliveries.find(d => d.id === deliveryId);
   const volunteerAvailable = role === "volunteer" && screen === "delivery" && selectedDelivery?.status === "reserved";
   const detailPage = screen === "delivery" && (role !== "recipient" || deliveryId !== undefined);
-  const activeScreen = detailPage && role !== "recipient" ? volunteerAvailable ? "home" : "deliveries" : ["new", "edit", "offers", "runs", "food", "request"].includes(screen) ? "home" : ["activity", "account"].includes(screen) ? "profile" : screen;
+  const activeScreen = detailPage && role !== "recipient" ? volunteerAvailable ? "home" : "deliveries" : ["new", "edit", "offers", "runs", "food", "request", "chat"].includes(screen) ? "home" : ["activity", "account"].includes(screen) ? "profile" : screen;
   const backScreen = detailPage ? role === "recipient" ? "delivery" : volunteerAvailable ? "home" : "deliveries" : "home";
   const backLabel = detailPage ? volunteerAvailable ? "Available" : role === "donor" ? "Deliveries" : "My deliveries" : role === "recipient" ? "Browse" : role === "donor" ? "Offers" : "Available";
   return (
@@ -94,7 +94,7 @@ export function Shell({
         Skip to content
       </a>
 
-      <div className="product-layout">
+      <div className={`product-layout${role === "recipient" && screen === "chat" ? " recipient-chat-layout" : ""}`}>
         <aside className="desktop-sidebar">
           <Brand />
           <div className="sidebar-community">

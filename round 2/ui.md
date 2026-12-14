@@ -4,6 +4,8 @@
 
 ## Task structure
 
+Recipient chat: a labelled chat-icon entry on Browse opens a separate `/recipient/chat` page. Use a scrollable message history with a composer at the bottom and text-only food recommendation cards within assistant messages. Cards link to their own listing details and existing reservation flow. Keep donor pickup windows distinct from recipient delivery estimates, and preserve history/scroll when returning. The approved prepared conversation and scripted follow-ups are disclosed in Reviewer tools; do not imply a live model or person-to-person messaging. No volunteer chat is planned.
+
 Recipients never choose a meeting-time window; arrival estimates appear after volunteer acceptance.
 
 Recipient: Browse → food details → quantity/delivery location → review/reserve → delivery tracking → actual receipt. Use text-only food cards without photos, representative images or placeholders. Cards show name, pack contents/unit, availability, area, relevant window and dietary/allergen details. Keep active delivery accessible. A request first waits for donor confirmation with its quantity held. The donor ticks that the exact packs are ready and confirms pickup readiness before volunteers can accept. Keep this separate from the physical pickup handover check.
@@ -36,7 +38,7 @@ Use Trebuchet MS with Arial/system fallbacks. Prioritise readable food names, qu
 
 Use responsive normal-flow layouts from 320px phones to desktop, labelled bottom navigation and a desktop sidebar. No fixed phone canvas or clipped scrolling. Bottom navigation must not obscure the final content. Let enlarged/translated text wrap.
 
-Primary actions use lime/dark text. Give fields visible labels and boundaries, preserve input values and put concise errors beside the relevant task. Avoid oversized slogan/introductory cards and repeated technical disclosures. Use local route illustration only to support delivery tracking, with equivalent text directions and clearly estimated arrival times. The header notification bell opens role-specific updates from existing local delivery records, with delivery links and saved read status. No fake chat, push-notification service or live vehicle movement.
+Primary actions use lime/dark text. Give fields visible labels and boundaries, preserve input values and put concise errors beside the relevant task. Avoid oversized slogan/introductory cards and repeated technical disclosures. Use local route illustration only to support delivery tracking, with equivalent text directions and clearly estimated arrival times. The header notification bell opens role-specific updates from existing local delivery records, with delivery links and saved read status. Recipient food chat is a disclosed UI simulation; do not imply person-to-person messaging, a push-notification service or live vehicle movement.
 
 ## Accessibility, privacy and content
 

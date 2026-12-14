@@ -6,11 +6,13 @@ Date: 14 December 2026, Asia/Colombo.
 
 ## Purpose and current status
 
-This document records the AI feature discussion and the scope to develop next. It is a planning document, not evidence that the proposed interfaces have been built.
+This document records the agreed AI features, their implemented simulation and their limits. It does not establish that a live AI service or real-world outcomes have been validated.
 
 The two core features are **recipient food-finding chat** and **volunteer delivery recommendations**. Keep additions tied to a real user need rather than adding AI for its own sake.
 
 The team intends to demonstrate AI behavior through an interactive UI with fictional data and clearly disclosed simulation. No live AI connection or model training is planned for this prototype. This document does not authorize implementation changes.
+
+Implementation update, 14 December: both core interfaces are implemented as disclosed simulations. Volunteer recommendations include editable preferences, visible fit reasons, alternatives, excluded/no-match states and preference-aware acceptance with saved delivery plans. Recipient `/recipient/chat` includes the agreed 14-message conversation, a scrollable history, current-listing recommendation cards linked to real food-details/reservation pages, suggested questions and a scripted message composer. History/scroll are retained per account in the browser tab. Responses cover supported topics rather than general language understanding. All availability and pickup information comes from the shared local records; no food is reserved by the chat itself. Browser/visual review is left to the user, and no Chrome use is allowed unless explicitly requested. The descriptions below distinguish demonstrated intent from real-service capabilities.
 
 ## What the organizers expect
 
@@ -33,7 +35,7 @@ The active app already implements rule-based checks in [model.ts](../prototype/a
 | Fit explanations | Return concrete rejection reasons and support the volunteer's "Why this delivery fits" explanation. |
 | Active delivery restriction | Prevent the represented volunteer from accepting a second active delivery. |
 
-These are supporting rules, not separate trained AI capabilities. The existing matching function evaluates a selected delivery; it does not rank several candidates. Available deliveries are not currently ranked by suitability. Travel estimates are illustrative, custom addresses are not geocoded, and there is no live traffic or learned delay prediction.
+These are supporting rules, not separate trained AI capabilities. The selected-delivery matching function is now supplemented by comparison/ranking in the volunteer recommendation workspace. Ranking prioritises feasible options with at least ten minutes of pickup slack, then shorter estimated total commitment, remaining pickup slack and a stable ID tie-breaker. Travel estimates are illustrative, custom addresses are not geocoded, and there is no live traffic or learned delay prediction.
 
 ## 1. Recipient food-finding chat
 
@@ -95,7 +97,7 @@ The UI should show why an option fits, any tight timing and the delivery details
 - Volunteer capacity, availability and active assignment status.
 - Estimated travel times and the time remaining before pickup closes.
 
-Capacity and timing rules remain hard constraints. In a real service, a model could estimate trip duration or missed-window risk from operational data and help rank eligible deliveries. A transparent rule-based ranking with fictional inputs is sufficient for this prototype. The ranking policy is still to be decided; there is no approved score or weighting yet.
+Capacity and timing rules remain hard constraints. In a real service, a model could estimate trip duration or missed-window risk from operational data and help rank eligible deliveries. The implemented prototype uses the transparent ranking described above with fictional area-based travel inputs, without an AI score or invented confidence percentage.
 
 ### Limits
 
@@ -126,8 +128,8 @@ For recipient chat, demonstrate a match, an ambiguous request requiring clarific
 
 Keep fictional-data and simulation explanations in Reviewer tools and submission materials, as required by the product guidance. Normal role screens should remain useful service screens without claiming live tracking or unsupported capabilities.
 
-Suggested report wording, once the corresponding UI behavior is actually implemented:
+Suggested report wording:
 
 > Food Relay demonstrates recipient food discovery through a conversational interface and volunteer delivery recommendations. The prototype simulates these AI behaviors using fictional data and explicit rules. It does not connect to a live AI model. Stock, capacity and timing constraints are enforced separately, and users confirm their own selections and actions.
 
-Until then, describe the chat and recommendation ranking as planned, and only the existing matching checks and explanations as implemented.
+Describe both interfaces as implemented simulations, with recipient chat using a prepared conversation and scripted follow-ups. Do not claim live conversational understanding or prediction. Real-person usability and visual validation remain unverified for these changes.

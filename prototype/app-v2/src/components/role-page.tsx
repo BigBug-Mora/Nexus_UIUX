@@ -8,6 +8,7 @@ import { Runs, VolunteerDeliveries, VolunteerDeliveryDetails } from "./volunteer
 import { Browse, FoodDetails, Delivery, DeliveryDetails } from "./recipient";
 import { Impact, Activity } from "./impact";
 import { Badges } from "./badges";
+import { RecipientChat } from "./recipient-chat";
 const headings: Record<string, [
     string,
     string
@@ -18,6 +19,7 @@ const headings: Record<string, [
     deliveries: ["Your deliveries", "Manage pickup checks and follow each handoff to receipt."],
     runs: ["Find your next delivery", "A little of your time. A meaningful handoff."],
     request: ["Available food", "Choose food and the quantity that work for you."],
+    chat: ["Find food with Food Relay", "Tell us what works for you."],
     food: ["Food details", "Review the food, then choose your quantity and delivery location."],
     delivery: ["My deliveries", "Follow your food from reservation to receipt."],
     impact: ["Your achievements", "The difference you make, one handoff at a time."],
@@ -48,6 +50,6 @@ export function RolePage({ role, screen, listingId }: {
     else if (role === "volunteer")
         content = screen === "delivery" ? <VolunteerDeliveryDetails key={listingId} deliveryId={listingId}/> : screen === "deliveries" ? <VolunteerDeliveries/> : <Runs />;
     else
-        content = screen === "food" ? <FoodDetails key={listingId} listingId={listingId}/> : screen === "request" ? <Browse /> : listingId !== undefined ? <DeliveryDetails key={listingId} deliveryId={listingId}/> : <Delivery />;
+        content = screen === "chat" ? <RecipientChat /> : screen === "food" ? <FoodDetails key={listingId} listingId={listingId}/> : screen === "request" ? <Browse /> : listingId !== undefined ? <DeliveryDetails key={listingId} deliveryId={listingId}/> : <Delivery />;
     return <Shell role={role} screen={screen} title={title} subtitle={subtitle} deliveryId={listingId}>{content}</Shell>;
 }

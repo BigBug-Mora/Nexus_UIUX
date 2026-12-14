@@ -8,6 +8,12 @@ Follow the [current experience](../../round%202/browse-first-experience.md), [ro
 
 Larger task text, shorter copy, compact welcome/Browse, retained filters and browse position, actions before maps, labelled confirmations, grouped blank offer entry with field errors, neutral dietary labels, read-only account wording and Yes/No feedback are implemented. Recipients enter an exact delivery address or meeting place plus optional directions. Volunteers see that destination before acceptance; donors do not. Existing saved locations remain compatible. Custom addresses are not geocoded; maps and journey estimates are illustrative.
 
+## Recipient food chat
+
+Recipient Browse includes a chat entry opening `/recipient/chat`. It starts with a scrollable 14-message food-finding conversation. Text-only recommendation cards use current donor listings, stock and pickup windows and open `/recipient/food?id=<listing-id>` for the existing quantity/location/review/reservation flow. Closed, expired or depleted food links back to current Browse instead of offering a reservation.
+
+Suggested questions and the message composer support scripted follow-ups about ingredients, vegetarian alternatives, vegan options, quantity, delivery and reserving. This is a UI simulation without a live language model. The conversation never reserves food automatically or promises allergy safety or delivery before volunteer acceptance. History and scroll position are retained per account in the current browser tab. Reviewer tools disclose these limits. Visual review is left to the user; do not open Chrome unless explicitly requested.
+
 ## Run and check
 
 From this directory, run these commands individually:

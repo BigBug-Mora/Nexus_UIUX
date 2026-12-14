@@ -356,7 +356,7 @@ export function reduce(s: State, a: Action): State {
         if (s.listings.find(l => l.id === a.listingId)?.closed) return s;
         if (a.reservationKey && s.deliveries.some(d => d.reservationKey === a.reservationKey)) return s;
         const blank = seed();
-        const fresh = { ...s, volunteerPlan: undefined, volunteerId: undefined, volunteerOwner: undefined, status: blank.status, selectedId: null, request: blank.request, late: false, picked: 0, received: 0, issue: "", feedback: [], events: [] };
+        const fresh = { ...s, volunteerPlan: undefined, volunteerId: undefined, volunteerOwner: undefined, vehicle: blank.vehicle, status: blank.status, selectedId: null, request: blank.request, late: false, picked: 0, received: 0, issue: "", feedback: [], events: [] };
         const next = reduceCurrent(fresh, a);
         if (next === fresh) return s;
         const id = `FR-${String(41 + s.deliveries.length).padStart(3, "0")}`;

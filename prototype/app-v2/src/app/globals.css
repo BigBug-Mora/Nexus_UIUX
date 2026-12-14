@@ -2820,3 +2820,95 @@ p, .food-card p, .current-stop p, .delivery-summary p { font-size: 16px; }
   .product-header:has(.level-badge) { gap: 8px; padding-inline: 16px; }
   .product-header:has(.level-badge) .mobile-brand { gap: 6px; font-size: 18px; }
 }
+
+/* Recipient food discovery conversation. */
+.recipient-chat-entry { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border: 1px solid #bbccad; border-radius: 18px; background: var(--sage); color: var(--teal); }
+.recipient-chat-entry > span:nth-child(2) { flex: 1; min-width: 0; }
+.recipient-chat-entry strong, .recipient-chat-entry small { display: block; }
+.recipient-chat-entry strong { font-size: 18px; }
+.recipient-chat-entry small { font-size: 14px; margin-top: 4px; color: var(--muted); }
+.recipient-chat-entry:hover { background: #dce8d1; border-color: var(--teal); }
+.chat-entry-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: var(--teal); color: var(--lime); flex-shrink: 0; }
+.recipient-chat-layout .screen-heading { display: none; }
+.recipient-chat-layout .product-main { padding-top: 24px; width: 100%; }
+.recipient-chat-layout .back-link { margin-bottom: 10px; }
+.recipient-chat-layout .product-footer { margin-top: 16px; }
+.recipient-chat { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: calc(100dvh - 215px); min-height: 480px; max-height: 1100px; border: 1px solid var(--line); border-radius: 24px; background: #fffdf9; overflow: hidden; }
+.recipient-chat-header { display: flex; align-items: center; gap: 14px; padding: 22px 28px; border-bottom: 1px solid var(--line); background: #fffdf9; }
+.recipient-chat-header > div { flex: 1; min-width: 0; }
+.recipient-chat-header h1 { font-size: 23px; letter-spacing: -.7px; margin: 0 0 4px; line-height: 1.2; }
+.recipient-chat-header p { font-size: 14px; margin: 0; }
+.chat-assistant-avatar { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: var(--teal); color: var(--lime); flex-shrink: 0; }
+.chat-header-icon { color: var(--teal); }
+.recipient-chat-messages { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 28px; background: #f8f7ef; }
+.chat-conversation-label { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 30px; font-size: 11px; font-weight: bold; letter-spacing: 1.5px; color: var(--muted); }
+.chat-conversation-label span { width: 44px; height: 1px; background: var(--line); }
+.chat-message { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 28px; }
+.chat-message:last-child { margin-bottom: 4px; }
+.chat-message.recipient { justify-content: flex-end; padding-left: 60px; }
+.chat-message-content { min-width: 0; max-width: 660px; }
+.chat-message.recipient .chat-message-content { max-width: 80%; }
+.chat-message-avatar { display: grid; place-items: center; width: 32px; height: 32px; margin-top: 23px; border-radius: 11px; background: var(--teal); color: var(--paper); flex-shrink: 0; }
+.chat-speaker { display: block; font-size: 12px; font-weight: bold; color: var(--muted); margin: 0 0 7px 2px; }
+.chat-message.recipient .chat-speaker { text-align: right; margin-right: 2px; }
+.chat-message-bubble { font-size: 16px; line-height: 1.65; margin: 0; padding: 16px 20px; border-radius: 4px 18px 18px; background: #fffdf9; border: 1px solid #e5e5d9; color: var(--ink); overflow-wrap: anywhere; white-space: pre-wrap; }
+.chat-message.recipient .chat-message-bubble { background: var(--teal); color: var(--paper); border-color: var(--teal); border-radius: 18px 4px 18px 18px; }
+.chat-recommendations { display: grid; gap: 14px; margin-top: 14px; max-width: 490px; }
+.chat-food-card { display: block; padding: 22px; border: 1px solid #a7b99b; border-radius: 18px; background: #fffdf9; box-shadow: 0 4px 14px #282f2406; transition: border-color .15s, box-shadow .15s; }
+.chat-food-card:hover { border-color: var(--teal); box-shadow: 0 5px 20px #174d4512; }
+.chat-food-card:focus-visible { outline-offset: -4px; }
+.chat-food-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; color: var(--teal); margin-bottom: 15px; }
+.chat-food-top > span { font-size: 11px; font-weight: bold; letter-spacing: 1px; }
+.chat-food-card h3 { font-size: 23px; line-height: 1.2; letter-spacing: -.5px; margin-bottom: 7px; }
+.chat-food-card .chat-food-dietary { font-size: 14px; margin-bottom: 16px; }
+.chat-food-card .chat-food-contents { color: var(--ink); font-size: 16px; margin-bottom: 6px; }
+.chat-food-stock { font-size: 15px; color: var(--teal); }
+.chat-food-meta { display: grid; gap: 8px; padding: 17px 0; margin-top: 8px; }
+.chat-food-meta > span { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--muted); }
+.chat-food-meta svg { margin-top: 3px; }
+.chat-food-card .chat-food-reason { display: grid; gap: 4px; background: var(--sage); color: var(--ink); border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.55; margin: 0 0 13px; }
+.chat-food-reason strong { color: var(--teal); }
+.chat-food-card .chat-food-ingredients { font-size: 14px; line-height: 1.6; margin-bottom: 15px; }
+.chat-food-action { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 46px; padding: 10px 14px; background: var(--lime); border-radius: 9px; color: var(--ink); font-size: 15px; font-weight: bold; }
+.chat-food-card.unavailable { border-color: #c7c7b9; }
+.chat-food-card.unavailable .chat-food-stock { color: #57362b; }
+.chat-food-card.unavailable .chat-food-action { background: var(--panel); }
+.chat-no-results { padding: 16px; background: var(--panel); font-size: 15px; margin-top: 12px; border-radius: 12px; }
+.chat-no-results a { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--teal); font-weight: bold; }
+.recipient-chat-composer { border-top: 1px solid var(--line); padding: 16px 24px 13px; background: #fffdf9; }
+.chat-followups { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; }
+.chat-followups button { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; min-height: 44px; border: 1px solid #cbd4c0; background: #f0f1e5; border-radius: 24px; color: var(--teal); font-size: 14px; }
+.chat-followups button:hover { border-color: var(--teal); background: var(--sage); }
+.recipient-chat-composer form { display: flex; gap: 12px; align-items: flex-end; border: 1px solid #8e9b83; border-radius: 15px; padding: 8px; background: var(--paper); }
+.recipient-chat-composer textarea { resize: vertical; min-height: 44px; max-height: 120px; flex: 1; min-width: 0; width: auto; border: 0; background: transparent; padding: 10px 8px; margin: 0; font-size: 16px; line-height: 1.5; border-radius: 8px; }
+.recipient-chat-composer form > button { display: grid; place-items: center; width: 46px; min-height: 46px; border-radius: 11px; background: var(--teal); color: var(--paper); flex-shrink: 0; }
+.recipient-chat-composer .chat-composer-note { font-size: 12px; text-align: center; margin: 10px 0 0; }
+.recipient-chat-composer .chat-composer-error { font-size: 14px; color: #57362b; margin: 8px 0; }
+@media (max-width: 760px) {
+  .recipient-chat-entry { padding: 17px; gap: 12px; }
+  .recipient-chat-entry strong { font-size: 16px; }
+  .recipient-chat-layout .product-main { padding-top: 12px; padding-bottom: 110px; }
+  .recipient-chat-layout .back-link { margin: 0 0 8px; font-size: 14px; }
+  .recipient-chat { height: calc(100dvh - 250px); min-height: 430px; border-radius: 18px; }
+  .recipient-chat-header { padding: 16px; gap: 12px; }
+  .recipient-chat-header h1 { font-size: 20px; }
+  .chat-assistant-avatar { width: 42px; height: 42px; border-radius: 13px; }
+  .chat-header-icon { display: none; }
+  .recipient-chat-messages { padding: 20px 14px; scrollbar-gutter: auto; }
+  .chat-message { gap: 8px; margin-bottom: 24px; }
+  .chat-message.recipient { padding-left: 24px; }
+  .chat-message.recipient .chat-message-content { max-width: 95%; }
+  .chat-message-avatar { width: 26px; height: 28px; border-radius: 9px; }
+  .chat-message-bubble { padding: 14px; }
+  .chat-food-card { padding: 17px; }
+  .chat-food-card h3 { font-size: 22px; }
+  .chat-food-meta > span { overflow-wrap: anywhere; }
+  .recipient-chat-composer { padding: 12px; }
+  .recipient-chat-composer .chat-composer-note { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .chat-message-avatar { display: none; }
+  .recipient-chat-header h1 { font-size: 18px; }
+  .chat-food-card { padding: 15px; }
+  .recipient-chat-entry { align-items: flex-start; }
+}

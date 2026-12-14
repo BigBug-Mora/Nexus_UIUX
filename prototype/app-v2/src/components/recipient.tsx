@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, Clock, MapPin } from "lucide-react";
+import { ArrowRight, Check, Clock, MapPin, MessageCircle } from "lucide-react";
 import { useDemo } from "@/demo/provider";
 import { activeDelivery, currentListing, deliveryFit, plannedHandoff, handoffPoint, matches, reduce, donorDeadline, time, totals, type Listing } from "@/demo/model";
 import { SavedPlacePicker } from "./saved-place-picker";
@@ -48,6 +48,7 @@ export function Browse() {
     const foods = available.filter(l => (category === "All" || l.category === category) && (dietary === "All" || l.dietary === dietary || (dietary === "Vegetarian" && l.dietary === "Vegan")) && (area === "All" || l.area === area) && (pickupWindow === "All" || l.pickupEnd >= 1080));
     return <div className="browse-content" onClickCapture={e => { if ((e.target as HTMLElement).closest("a")) { try { sessionStorage.setItem("food-relay-browse-scroll", String(window.scrollY)); } catch {} } }}>
     <ActiveDeliveryCard />
+    <Link href="/recipient/chat" className="recipient-chat-entry"><span className="chat-entry-icon"><MessageCircle size={25} aria-hidden="true"/></span><span><strong>Tell us what you’re looking for</strong><small>Find food that fits, with a little help.</small></span><ArrowRight size={22} aria-hidden="true"/></Link>
     <div className="browse-toolbar"><span><MapPin size={18} aria-hidden="true"/>Choose your delivery location when reserving</span><button className="button secondary" aria-expanded={filtersOpen} aria-controls="food-filters" onClick={() => setFiltersOpen(!filtersOpen)}>Filters{selectedFilters.length > 0 ? " (" + selectedFilters.length + ")" : ""}</button></div>
     {selectedFilters.length > 0 && <div className="filter-chips" aria-label="Selected filters">{selectedFilters.map(([key, value]) => <button key={key} onClick={() => updateFilter(key as keyof typeof filters, "All")} aria-label={"Remove filter: " + value}>{value === "later" ? "Until 18:00 or later" : value} ×</button>)}<button onClick={clearFilters}>Clear all</button></div>}
     <div id="food-filters" hidden={!filtersOpen}>

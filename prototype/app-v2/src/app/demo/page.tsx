@@ -68,6 +68,7 @@ export default function Page() {
             figures are sample results, not measured community outcomes.
             The interface is currently available in English. The catalogue supports separate reservations and delivery records; the sample volunteer handles one assigned delivery at a time; publishing does not create independent donor accounts. The food scenario has no real-time clock.
           </p>
+          <p>Recipient food chat opens with a prepared 14-message conversation. Follow-up questions use scripted topic rules, not a live language model. Recommendation cards read current listing availability and open the actual reservation pages. Chat history and its scroll position are retained per account in this browser tab. Allergen answers repeat donor information and do not certify food safety.</p>
         </details>
       </main>
       <dialog ref={dialog} className="reset-dialog">
