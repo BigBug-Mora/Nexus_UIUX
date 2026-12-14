@@ -9,6 +9,7 @@ import {
 import { sampleActivity, isUntouchedPreviousActivity, addPendingDonorRequest } from "./sample-activity";
 import { seed, restore, reduce, STORAGE_KEY, type State, type Action } from "./model";
 import {
+  achievementOwner,
   demoAccounts,
   demoPassword,
   mergedAccounts,
@@ -25,6 +26,8 @@ type Store = {
   account: Account | null;
   ready: boolean;
   notice: string;
+  readNotifications: string[];
+  markNotificationsRead: (ids: string[]) => void;
   act: (a: Action) => void;
   login: (email: string, password: string) => Promise<Account | null>;
   updateProfile: (details: ProfileDetails) => Promise<string | null>;
@@ -40,16 +43,24 @@ type Store = {
 };
 const Context = createContext<Store | null>(null);
 const ACTIVITY_INITIALIZED_KEY = "food-relay-shared-activity-initialized-v2";
+const NOTIFICATION_READ_KEY = "food-relay-notification-reads-v1";
 export function DemoProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState(sampleActivity),
     [account, setAccount] = useState<Account | null>(null),
     [accounts, setAccounts] = useState<Account[]>([]),
     [ready, setReady] = useState(false),
     [notice, setNotice] = useState("");
+  const [notificationReads, setNotificationReads] = useState<Record<string, string[]>>({});
+  const notificationOwner = account ? `${account.role}:${account.originalDemoEmail || account.email}` : "";
   useEffect(() => {
     queueMicrotask(() => {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
+        try {
+          const reads: unknown = JSON.parse(localStorage.getItem(NOTIFICATION_READ_KEY) || "{}");
+          if (reads && typeof reads === "object" && !Array.isArray(reads))
+            setNotificationReads(Object.fromEntries(Object.entries(reads).filter(([, ids]) => Array.isArray(ids) && ids.every(id => typeof id === "string"))));
+        } catch { /* Invalid read history does not prevent opening the app. */ }
         const restored = restore(saved);
         const original = seed();
         const untouched = !restored.deliveries.length && restored.now === original.now && original.listings.every(listing =>
@@ -86,6 +97,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       localStorage.setItem("food-relay-v2-accounts", JSON.stringify(accounts));
+      localStorage.setItem(NOTIFICATION_READ_KEY, JSON.stringify(notificationReads));
       if (account)
         sessionStorage.setItem("food-relay-v2-session", account.email);
       else sessionStorage.removeItem("food-relay-v2-session");
@@ -94,7 +106,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         setNotice("Changes could not be saved. Keep this page open."),
       );
     }
-  }, [state, accounts, account, ready]);
+  }, [state, accounts, account, ready, notificationReads]);
   async function login(email: string, password: string) {
     const canonical = email.trim().toLowerCase();
     const found = mergedAccounts(accounts).find(a => a.email === canonical);
@@ -116,6 +128,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     if (mergedAccounts(accounts).some((a) => a.email === email))
       return "An account with this email already exists. Sign in.";
     const next = {
+      activityKey: crypto.randomUUID(),
       name: name.trim(),
       email,
       role,
@@ -135,7 +148,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     if (error) return error;
     const email = details.email.trim().toLowerCase();
     if (mergedAccounts(accounts).some(a => a.email === email && a.email !== account.email)) return "This email address is already in use.";
-    const next: Account = { ...account, ...details, name: details.name.trim(), email, phone: details.phone.trim(), savedPlaces: details.savedPlaces.map(p => ({ ...p, label: p.label.trim(), address: p.address.trim(), directions: p.directions.trim() })), digest: account.digest || await passwordDigest(demoPassword), originalDemoEmail: account.originalDemoEmail || (!account.digest ? demoAccounts.find(a => a.email === account.email)?.email : undefined) };
+    const next: Account = { ...account, activityKey: achievementOwner(account), ...details, name: details.name.trim(), email, phone: details.phone.trim(), savedPlaces: details.savedPlaces.map(p => ({ ...p, label: p.label.trim(), address: p.address.trim(), directions: p.directions.trim() })), digest: account.digest || await passwordDigest(demoPassword), originalDemoEmail: account.originalDemoEmail || (!account.digest ? demoAccounts.find(a => a.email === account.email)?.email : undefined) };
     setAccounts(current => [...current.filter(a => a.email !== account.email && (!next.originalDemoEmail || a.originalDemoEmail !== next.originalDemoEmail)), next]);
     setAccount(next);
     return null;
@@ -148,6 +161,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       next = reduce(next, { type: "accept" });
     }
     setState(next);
+    setNotificationReads({});
     // An explicit empty reset must stay empty after refresh, even before first save.
     try { localStorage.setItem(ACTIVITY_INITIALIZED_KEY, "true"); } catch { /* State still works in memory. */ }
   }
@@ -158,7 +172,9 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         account,
         ready,
         notice,
-        act: (a) => setState((s) => reduce(s, a)),
+        readNotifications: notificationReads[notificationOwner] || [],
+        markNotificationsRead: ids => setNotificationReads(current => ({ ...current, [notificationOwner]: [...new Set([...(current[notificationOwner] || []), ...ids])] })),
+        act: (a) => setState((s) => reduce(s, account && (a.type === "offer" || a.type === "accept") ? { ...a, owner: achievementOwner(account) } : a)),
         login,
         register,
         updateProfile,

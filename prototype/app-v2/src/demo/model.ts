@@ -9,6 +9,7 @@ export type Listing = {
     storage: string;
     dietary: "Not specified" | "Vegan" | "Vegetarian" | "Contains meat or fish";
     donor: string;
+    donorOwner?: string;
     area: "Pettah" | "Maradana";
     pickupPoint: string;
     pickupStart: number;
@@ -30,6 +31,7 @@ export const volunteers = [
 ] as const;
 export type State = {
     volunteerId?: string;
+    volunteerOwner?: string;
     version: 4;
     deliveries: DeliveryRecord[];
     deliveryId: string | null;
@@ -57,10 +59,10 @@ export type State = {
         text: string;
     }[];
 };
-export type DeliveryRecord = Pick<State, "volunteerId" | "status" | "selectedId" | "request" | "vehicle" | "late" | "now" | "picked" | "received" | "issue" | "feedback" | "events"> & { id: string; reservationKey?: string };
+export type DeliveryRecord = Pick<State, "volunteerId" | "volunteerOwner" | "status" | "selectedId" | "request" | "vehicle" | "late" | "now" | "picked" | "received" | "issue" | "feedback" | "events"> & { id: string; reservationKey?: string };
 function record(s: State, id: string): DeliveryRecord {
-    const { volunteerId, status, selectedId, request, vehicle, late, now, picked, received, issue, feedback, events } = s;
-    return { id, volunteerId, status, selectedId, request, vehicle, late, now, picked, received, issue, feedback, events };
+    const { volunteerId, volunteerOwner, status, selectedId, request, vehicle, late, now, picked, received, issue, feedback, events } = s;
+    return { id, volunteerId, volunteerOwner, status, selectedId, request, vehicle, late, now, picked, received, issue, feedback, events };
 }
 export const STORAGE_KEY = "food-relay-v3-browse-state";
 export const time = (m: number) => `${Math.floor(m / 60).toString().padStart(2, "0")}:${(m % 60).toString().padStart(2, "0")}`;
@@ -140,6 +142,7 @@ export type Action = { type: "select-delivery"; id: string } | {
     listingId: string;
 } | {
     type: "offer";
+    owner?: string;
     listing: Omit<Listing, "id">;
 } | {
     type: "reserve";
@@ -152,6 +155,7 @@ export type Action = { type: "select-delivery"; id: string } | {
     reviewed: boolean;
     reservationKey?: string;
 } | {
+    owner?: string;
     type: "accept" | "handover" | "pickup" | "arrive" | "cancel" | "decline";
 } | {
     type: "receive";
@@ -169,6 +173,7 @@ const integer = (v: unknown, min: number, max: number): v is number => Number.is
 export function validListing(l: Listing) {
     return !!l && [l.id, l.name, l.contents, l.ingredients, l.storage, l.donor, l.pickupPoint].every(v => typeof v === "string" && v.trim().length > 0 && v.length <= 1000)
         && ["Bakery", "Produce", "Prepared food"].includes(l.category) && ["Not specified", "Vegan", "Vegetarian", "Contains meat or fish"].includes(l.dietary)
+        && (l.donorOwner === undefined || (typeof l.donorOwner === "string" && l.donorOwner.length <= 254))
         && ["Pettah", "Maradana"].includes(l.area) && integer(l.quantity, 1, 40) && l.sealed === true && (l.closed === undefined || typeof l.closed === "boolean")
         && integer(l.pickupStart, 1050, 1140) && integer(l.pickupEnd, l.pickupStart + 5, 1170);
 }
@@ -176,7 +181,7 @@ function reduceCurrent(s: State, a: Action): State {
     let next = s, message = "", stamp = s.now;
     const listing = currentListing(s), fit = matches(s)[0];
     if (a.type === "offer" && s.listings.length < 12) {
-        const nextListing = { ...a.listing, id: `offer-${s.listings.length + 1}` };
+        const nextListing = { ...a.listing, donorOwner: a.owner, id: `offer-${s.listings.length + 1}` };
         if (!validListing(nextListing) || nextListing.pickupEnd <= s.now)
             return s;
         next = { ...s, listings: [...s.listings, nextListing] };
@@ -203,7 +208,7 @@ function reduceCurrent(s: State, a: Action): State {
         message = expired ? "Donor confirmation expired; hold released and offer closed to new requests" : "Donor declined preparation; hold released and offer closed to new requests";
     }
     if (a.type === "accept" && s.status === "reserved" && fit?.eligible) {
-        next = { ...s, volunteerId: "nimali", status: "assigned", request: { ...s.request, plannedAt: s.now } };
+        next = { ...s, volunteerId: "nimali", volunteerOwner: a.owner, status: "assigned", request: { ...s.request, plannedAt: s.now } };
         message = `Nimali accepted the ${s.request.confirmed}-pack delivery`;
         stamp = 1052;
     }
@@ -256,6 +261,7 @@ function restoreSingle(raw: string | null): State {
             return seed();
         if (!Array.isArray(s.listings) || s.listings.length < 3 || s.listings.length > 12 || !s.listings.every(validListing) || new Set(s.listings.map(l => l.id)).size !== s.listings.length)
             return seed();
+        if (s.volunteerOwner !== undefined && (typeof s.volunteerOwner !== "string" || s.volunteerOwner.length > 254)) return seed();
         if (s.volunteerId !== undefined && !volunteers.some(v => v.id === s.volunteerId)) return seed();
         if (!integer(s.vehicle, 1, 40) || !integer(s.now, 1050, 1439) || typeof s.late !== "boolean" || typeof s.issue !== "string")
             return seed();
@@ -330,7 +336,7 @@ export function reduce(s: State, a: Action): State {
         if (s.listings.find(l => l.id === a.listingId)?.closed) return s;
         if (a.reservationKey && s.deliveries.some(d => d.reservationKey === a.reservationKey)) return s;
         const blank = seed();
-        const fresh = { ...s, volunteerId: undefined, status: blank.status, selectedId: null, request: blank.request, late: false, picked: 0, received: 0, issue: "", feedback: [], events: [] };
+        const fresh = { ...s, volunteerId: undefined, volunteerOwner: undefined, status: blank.status, selectedId: null, request: blank.request, late: false, picked: 0, received: 0, issue: "", feedback: [], events: [] };
         const next = reduceCurrent(fresh, a);
         if (next === fresh) return s;
         const id = `FR-${String(41 + s.deliveries.length).padStart(3, "0")}`;

@@ -13,6 +13,7 @@ import { useDemo } from "@/demo/provider";
 import { type Role } from "@/demo/accounts";
 import { Brand } from "./ui";
 import { roleDetails } from "./auth";
+import { Notifications } from "./notifications";
 export const navigation = {
   donor: [
     { label: "Offers", screen: "home", icon: Package },
@@ -141,6 +142,8 @@ export function Shell({
             <span className="desktop-breadcrumb">
               Colombo community <span>/</span> {roleDetails[role].title}
             </span>
+            <div className="header-actions">
+            <Notifications role={role} />
             <Link
               className="profile-button"
               aria-label="Open profile"
@@ -148,6 +151,7 @@ export function Shell({
             >
               {account.name.slice(0, 1).toUpperCase()}
             </Link>
+            </div>
           </header>
           <main id="content" className="product-main">
             {screen !== "home" && (

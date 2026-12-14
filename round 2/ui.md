@@ -36,7 +36,7 @@ Use Trebuchet MS with Arial/system fallbacks. Prioritise readable food names, qu
 
 Use responsive normal-flow layouts from 320px phones to desktop, labelled bottom navigation and a desktop sidebar. No fixed phone canvas or clipped scrolling. Bottom navigation must not obscure the final content. Let enlarged/translated text wrap.
 
-Primary actions use lime/dark text. Give fields visible labels and boundaries, preserve input values and put concise errors beside the relevant task. Avoid oversized slogan/introductory cards and repeated technical disclosures. Use local route illustration only to support delivery tracking, with equivalent text directions and clearly estimated arrival times. No fake chat, notifications or live vehicle movement.
+Primary actions use lime/dark text. Give fields visible labels and boundaries, preserve input values and put concise errors beside the relevant task. Avoid oversized slogan/introductory cards and repeated technical disclosures. Use local route illustration only to support delivery tracking, with equivalent text directions and clearly estimated arrival times. The header notification bell opens role-specific updates from existing local delivery records, with delivery links and saved read status. No fake chat, push-notification service or live vehicle movement.
 
 ## Accessibility, privacy and content
 

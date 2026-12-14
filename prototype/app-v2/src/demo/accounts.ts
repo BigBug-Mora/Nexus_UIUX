@@ -6,6 +6,7 @@ export type Account = {
   phone?: string;
   savedPlaces?: SavedPlace[];
   originalDemoEmail?: string;
+  activityKey?: string;
   name: string;
   email: string;
   role: Role;
@@ -58,6 +59,7 @@ export function restoreAccounts(raw: string | null): Account[] {
             isRole(a.role) &&
             typeof a.name === "string" &&
             isEmail(a.email) &&
+            (a.activityKey === undefined || (typeof a.activityKey === "string" && a.activityKey.length > 0 && a.activityKey.length <= 254)) &&
             (a.originalDemoEmail === undefined || demoAccounts.some(d => d.email === a.originalDemoEmail && d.role === a.role)) &&
             !profileError({ name: a.name, email: a.email, phone: a.phone ?? "", savedPlaces: a.savedPlaces ?? [] }) &&
             typeof a.digest === "string" &&
@@ -68,3 +70,5 @@ export function restoreAccounts(raw: string | null): Account[] {
     return [];
   }
 }
+
+export const achievementOwner = (account: Account) => account.activityKey || account.originalDemoEmail || account.email;

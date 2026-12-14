@@ -63,7 +63,13 @@ Implemented navigation: **Available · My deliveries · Impact · Profile**. /vo
 - After-pickup failure leaves carried food unconfirmed without automatic stock return or success credit. Do not imply a real recovery/disposal/support operation.
 - Preserve compatible local accounts and handle incompatible scenario persistence explicitly. Never silently attach a restored reservation to another listing.
 
+## Personal achievements
+
+Donor and Volunteer Impact focuses on the signed-in account: all-time care points (20 per positive recipient-confirmed handoff), actual packs received, confirmed handoffs, an encouraging personal story, pickup areas, next milestone and badges at 1/5/10 handoffs. Further milestones begin at 25 handoffs. Credit uses persisted account ownership; existing untagged bread/Nimali activity belongs only to the matching built-in account. New accounts start without shared achievement credit. Partial receipt counts only actual packs, and each completed handoff is credited once. No unique-person counts, daily averages, percentile claims or public rankings without supporting records. Recipients retain their existing food summary without achievement mechanics.
+
 ## Visual, inclusion and recognition requirements
+
+14 December notifications: a bell beside Profile opens two prioritised role-specific updates from existing local delivery records. Donor preparation and handover checks appear here as well as the delivery navigation count. Recipient arrival/collection and Volunteer pickup/available-delivery updates link to their own delivery. Read status is saved per local account; these are in-app updates, without a push or real-time notification service.
 
 Keep readable cream/olive/lime/teal styling unless a tested reason supports changing it. The old proposal is not a layout constraint. Reduce oversized introductory cards, slogans and repeated reassurance. Prioritise food, units, times, status and actions; no food imagery.
 
