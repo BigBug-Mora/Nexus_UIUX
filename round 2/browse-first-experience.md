@@ -6,6 +6,8 @@ Date: 13 December 2026, Asia/Colombo. Status: implemented frontend; current host
 
 ## Decision and precedence
 
+Location selection UI: saved-place cards recall the account’s Home/Work/custom address and directions. Use my current location and Choose on map open a local illustrated picker with selectable places, local search, address/directions editing and explicit confirmation. Save this place stores a named location inline, with an optional default; Profile keeps editing/removal/default management. Recipient defaults still prefill reservations; existing delivery addresses remain independent snapshots. Donor pickup and Profile place entry reuse the controls. Volunteer Open in Maps opens a local location preview for the current stop. These are UI interactions only: no device location, Google Maps, external navigation or geocoding is connected.
+
 14 December UI decisions: recipients choose an exact address or meeting place, with optional directions. Volunteers may review the exact destination before accepting; donors do not see it. Existing saved meeting places remain compatible. Custom locations are not geocoded: route art and times remain illustrative. This supersedes the earlier public-only/location-disclosure rules.
 
 Recipients browse available food as **text-only cards**, open a listing, choose quantity and a delivery location, reserve, then track volunteer delivery and confirm actual receipt. **No food photos, representative images, image placeholders or image-upload requirement.** Familiar food-browsing and delivery-tracking patterns inform the interaction; do not copy or reskin Uber branding or screens.

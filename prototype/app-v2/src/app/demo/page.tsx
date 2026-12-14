@@ -60,7 +60,7 @@ export default function Page() {
           <p>
             This submission uses sample people, food, locations and activity.
             Profiles, contact details, saved places and activity are saved only in this browser. Email/phone updates are not verified and no verification messages are sent. Saved addresses are not geocoded. There is no
-            cross-device synchronization or production authentication.
+            cross-device synchronization or production authentication. Location buttons and map selection use local illustrative places; no device location, Google Maps, geocoding or external navigation is connected. Saved places can be reused and saved within the forms.
           </p>
           <p>
             Matching uses rules and illustrative route estimates. No live AI,

@@ -4,6 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { ConfirmAction, HandoffFeedback } from "./task-controls";
 import { DeliveryList } from "./delivery-list";
 import { VolunteerMap } from "./volunteer-map";
+import { OpenInMaps } from "./location-map-dialog";
 import { useDeliveryRecord } from "./use-delivery-record";
 import { currentListing, handoffPoint, matches, time } from "@/demo/model";
 import { packCount, ButtonLink, CareNote, Empty, RunSummary, Status } from "./ui";
@@ -21,6 +22,7 @@ export function VolunteerDeliveryDetails({ deliveryId }: { deliveryId?: string }
     <div className="delivery-main">
       {s.status === "reserved" && <section className="card"><h2>Delivery available</h2><RunSummary state={s}/><p>{packCount(s.request.quantity)} · insulated carrier</p>{busy && <p role="status">Finish your current delivery before accepting another.</p>}<button className="button primary" disabled={!fit.eligible || busy} onClick={() => act({ type: "accept" })}>Accept delivery <ArrowRight size={18}/></button></section>}
       {assigned && <section className="current-stop"><span className="eyebrow">{["assigned", "ready"].includes(s.status) ? "CURRENT STOP · PICKUP" : "CURRENT STOP · DELIVERY"}</span><h2>{["assigned", "ready"].includes(s.status) ? food.donor : point.name}</h2><p>{["assigned", "ready"].includes(s.status) ? `${food.area} · ${food.pickupPoint} · ${time(food.pickupStart)}–${time(food.pickupEnd)}` : `${point.directions}${point.directions ? " · " : ""}Estimated arrival ${time(fit.arrival)}`}</p>
+        <OpenInMaps address={["assigned", "ready"].includes(s.status) ? `${food.donor}, ${food.area}, ${food.pickupPoint}` : point.name} directions={["assigned", "ready"].includes(s.status) ? "" : point.directions}/>
         {s.status === "assigned" && <p>Ask the donor to check the agreed {s.request.confirmed} packs and confirm handover before you collect.</p>}
         {s.status === "ready" && <><label className="checkbox-label"><input type="checkbox" checked={checked} onChange={e => setChecked(e.target.checked)}/>The agreed quantity, packaging and labels match the donor’s handover.</label><button className="button primary" disabled={!checked} onClick={() => act({ type: "pickup" })}>Confirm pickup <Check size={18}/></button></>}
         {s.status === "transit" && <><p>{s.picked} packs collected. Estimated arrival {time(fit.arrival)}.</p><button className="button primary" onClick={() => act({ type: "arrive" })}>I’ve arrived <Check size={18}/></button></>}

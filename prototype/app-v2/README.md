@@ -61,6 +61,10 @@ Recipient timing is service-led: choose food, quantity and delivery location, wi
 
 Donors and volunteers can select their current-level badge in the top bar to open /donor/badges or /volunteer/badges. This is the only navigation entry to the catalogue; the main Impact item remains unchanged. Each role has four distinct badges, with earned/locked/current state, point requirements, next-level progress and the existing Impact content at the bottom. Levels unlock at 20, 100, 200 and 500 care points, earned through 1, 5, 10 and 25 recipient-confirmed handoffs. Recipients have no badge button or badge route.
 
+## Location picker
+
+Saved places appear as selectable cards in delivery/pickup forms. Use my current location and Choose on map open a local map-style confirmation dialog, including saved-place/meeting-point search, selectable pins and editable address/directions. Save this place offers Home, Work or a custom name and an optional default without leaving the form. Profile uses the same location controls. Volunteer Open in Maps opens a local current-stop location preview. These are UI-only interactions: device location, Google Maps, external navigation and geocoding are not connected.
+
 ## Profile and saved places
 
 All roles use /<role>/profile; older /<role>/account links still open Profile. Edit name, email and optional phone. Email changes also change the sign-in email while retaining the password, places and role. Built-in reviewer profiles retain edits across role switching. Home, Work and custom places support addresses, optional directions, editing, removal and one default (up to 10). Recipient reservations prefill the default and can select another saved place or enter a different location. Donor pickup forms can reuse saved addresses and directions. Reservations copy the selected address: later profile edits/removal do not change existing deliveries. Profiles and places remain browser-local and are scoped to the signed-in account; no phone/email verification or geocoding is implemented.

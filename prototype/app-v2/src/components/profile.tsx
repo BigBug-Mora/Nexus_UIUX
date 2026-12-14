@@ -6,6 +6,7 @@ import { ArrowRight, LogOut, MapPin } from "lucide-react";
 import { useDemo } from "@/demo/provider";
 import { type Role, type SavedPlace } from "@/demo/accounts";
 import { roleDetails } from "./auth";
+import { SavedPlacePicker } from "./saved-place-picker";
 
 export function ProfilePage({ role }: { role: Role }) {
     const { account, updateProfile, logout } = useDemo();
@@ -50,6 +51,7 @@ export function ProfilePage({ role }: { role: Role }) {
         {editing !== null && <form className="place-form" onSubmit={async e => { e.preventDefault(); const next: SavedPlace = { id: editing || (typeof crypto.randomUUID === "function" ? crypto.randomUUID() : "place-" + Date.now().toString(36) + Math.random().toString(36).slice(2)), label: kind === "Custom" ? label.trim() : kind, address: address.trim(), directions: directions.trim(), isDefault }; const updated = [...places.filter(p => p.id !== editing).map(p => isDefault ? { ...p, isDefault: false } : p), next]; if (await persistPlaces(updated, "Place saved.")) setEditing(null); }}><h3>{editing ? "Edit place" : "Add a place"}</h3>
           <label>Place type<select value={kind} onChange={e => setKind(e.target.value)} disabled={busy}><option>Home</option><option>Work</option><option>Custom</option></select></label>
           {kind === "Custom" && <label>Place name<input value={label} onChange={e => setLabel(e.target.value)} placeholder="e.g. My sister’s house" maxLength={50} required disabled={busy}/></label>}
+          <SavedPlacePicker address={address} directions={directions} allowSave={false} onSelect={place => { setAddress(place?.address || ""); setDirections(place?.directions || ""); }}/>
           <label>Address or meeting place<textarea autoComplete="street-address" rows={2} value={address} onChange={e => setAddress(e.target.value)} maxLength={200} required disabled={busy}/></label>
           <label>Directions <span className="optional">Optional</span><textarea rows={2} value={directions} onChange={e => setDirections(e.target.value)} placeholder="Entrance, floor or landmark" maxLength={300} disabled={busy}/></label>
           <label className="checkbox-label"><input type="checkbox" checked={isDefault} onChange={e => setDefault(e.target.checked)} disabled={busy}/>Use as my default place</label>
