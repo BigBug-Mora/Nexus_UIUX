@@ -6,7 +6,7 @@ Submission materials belong in `submission/`. Its [technical report](submission/
 
 ## Submission agenda reminders
 
-Read the [submission agenda and reminder template](prototype/docs/submission-agenda.md). Start future project replies with a short reminder of its unchecked submission tasks, even when a teammate asks about something else, then handle the requested work. Do not block work for the reminder or repeat completed tasks. Keep the agenda current with evidence. The team will convert Markdown to PDF and perform browser checks; do not open Chrome unless explicitly requested.
+Read the [submission agenda and reminder template](prototype/docs/submission-agenda.md). Start future project replies with a short reminder of its unchecked submission tasks, even when a teammate asks about something else, then handle the requested work. Do not block work for the reminder or repeat completed tasks. Keep the agenda current with evidence. Preserve the Markdown report source; a checked five-page PDF is now in `submission/`. The team performs browser checks; do not open Chrome unless explicitly requested.
 
 ## Video submission scripts
 

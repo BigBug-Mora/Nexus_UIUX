@@ -2,7 +2,9 @@
 
 **NEXUS 2026 UI/UX Round 2 prototype**
 
-Open [https://nexus-uiux.vercel.app/](https://nexus-uiux.vercel.app/) in a browser. No installation or registration is required: choose **Donor**, **Volunteer** or **Recipient** under **Explore without signing up**. No login credentials are needed for this entry.
+**Working prototype:** [https://nexus-uiux.vercel.app/](https://nexus-uiux.vercel.app/)
+
+Open the link in a browser. No installation or registration is required: choose **Donor**, **Volunteer** or **Recipient** under **Explore without signing up**. No login credentials are needed for this entry.
 
 Recipient Browse opens available food and the food-finding chat. Chat recommendations link to the selected food's quantity, delivery-location and reservation flow. Donors confirm preparation and handover; volunteers review recommendations, accept, collect and record arrival; recipients confirm the quantity actually received.
 
