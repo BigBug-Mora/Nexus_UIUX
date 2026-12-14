@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Plus } from "lucide-react";
 import Link from "next/link";
 import { VolunteerTrackingMap } from "./volunteer-tracking-map";
-import { deliveryExample, deliveryExamples } from "@/demo/delivery-examples";
 import { useDemo } from "@/demo/provider";
 import { activeDelivery, currentListing, donorDeadline, matches, reduce, seed, time, totals, validListing, type Action, type Listing } from "@/demo/model";
 import { ButtonLink, Empty, Progress, Status, Tag, statusNames } from "./ui";
@@ -53,11 +52,10 @@ export function NewOffer({ listingId }: { listingId?: string }) {
 }
 export function DonorDeliveryDetails({ deliveryId }: { deliveryId?: string }) {
     const { state, act: dispatch } = useDemo();
-    const example = deliveryExample(deliveryId);
-    const delivery = example?.deliveries[0] || state.deliveries.find(d => d.id === deliveryId);
-    const s = example || (delivery ? reduce(state, { type: "select-delivery", id: delivery.id }) : state);
+    const delivery = state.deliveries.find(d => d.id === deliveryId);
+    const s = delivery ? reduce(state, { type: "select-delivery", id: delivery.id }) : state;
     const act = (action: Action) => {
-        if (!delivery || example) return;
+        if (!delivery) return;
         dispatch({ type: "select-delivery", id: delivery.id });
         dispatch(action);
     };
@@ -66,20 +64,19 @@ export function DonorDeliveryDetails({ deliveryId }: { deliveryId?: string }) {
     if (!delivery) return <Empty title="Delivery unavailable">This delivery may have been cleared. Return to Deliveries to choose an existing record.</Empty>;
     const selected = currentListing(s), fit = matches(s)[0];
     return <div className="browse-content">
-    {example && <p className="alert" role="status">Example delivery · read-only snapshot. This does not change your stock, deliveries or impact.</p>}
     {selected && <section className="card pickup-panel"><div className="card-heading"><h2>{s.status === "pending_donor" ? "Confirm food is ready" : s.status === "assigned" ? "Pickup needs your check" : s.status === "received" ? "Receipt outcome" : ["closed", "rejected"].includes(s.status) ? "Delivery outcome" : "Current handoff"}</h2><Status state={s}/></div><h3>{selected.name} · {s.request.quantity} packs</h3><p>{delivery.id} · {selected.donor}<br />Pickup {time(selected.pickupStart)}–{time(selected.pickupEnd)} · {selected.pickupPoint}</p>
       {s.status === "pending_donor" && <>
         <p>Confirm by {time(donorDeadline(s))}. Check the requested food, quantity, packaging and pickup window before inviting a volunteer.</p>
-        <label className="checkbox-label"><input type="checkbox" checked={prepared} disabled={!!example} onChange={e => setPrepared(e.target.checked)}/>All {s.request.quantity} packs are packed, labelled and ready for pickup at {selected.pickupPoint}, {time(selected.pickupStart)}–{time(selected.pickupEnd)}.</label>
-        <button className="button primary" disabled={!!example || !prepared || s.now >= donorDeadline(s) || !fit.eligible} onClick={() => act({ type: "confirm-ready", ready: prepared })}>Confirm ready for pickup <Check size={18}/></button>
-        {s.now >= donorDeadline(s) && <div className="alert error"><p>The response deadline has passed. This request cannot be confirmed.</p><button className="button secondary" disabled={!!example} onClick={() => act({ type: "expire-donor" })}>Close expired request</button></div>}
-        <button className="button secondary" disabled={!!example} onClick={() => act({ type: "donor-unavailable" })}>Cannot prepare this food</button><p className="fine-print">Declining releases this hold and closes the offer to new requests. Other existing requests still need your response.</p>
+        <label className="checkbox-label"><input type="checkbox" checked={prepared} onChange={e => setPrepared(e.target.checked)}/>All {s.request.quantity} packs are packed, labelled and ready for pickup at {selected.pickupPoint}, {time(selected.pickupStart)}–{time(selected.pickupEnd)}.</label>
+        <button className="button primary" disabled={!prepared || s.now >= donorDeadline(s) || !fit.eligible} onClick={() => act({ type: "confirm-ready", ready: prepared })}>Confirm ready for pickup <Check size={18}/></button>
+        {s.now >= donorDeadline(s) && <div className="alert error"><p>The response deadline has passed. This request cannot be confirmed.</p><button className="button secondary" onClick={() => act({ type: "expire-donor" })}>Close expired request</button></div>}
+        <button className="button secondary" onClick={() => act({ type: "donor-unavailable" })}>Cannot prepare this food</button><p className="fine-print">Declining releases this hold and closes the offer to new requests. Other existing requests still need your response.</p>
       </>}
       {s.status === "reserved" && <p>Next step: wait for a volunteer to accept. The food is reserved; delivery is not confirmed yet.</p>}
-      {s.status === "assigned" && <><p>{fit.name} · {fit.vehicle}. Estimated pickup {time(fit.pickup)} at {selected.pickupPoint}.</p><label className="checkbox-label"><input type="checkbox" checked={checked} disabled={!!example} onChange={e => setChecked(e.target.checked)}/>I checked the packaging, labels and agreed {s.request.confirmed}-pack quantity with the volunteer.</label><button className="button primary" disabled={!!example || !checked} onClick={() => act({ type: "handover" })}>Confirm pickup handover <Check size={18}/></button></>}
+      {s.status === "assigned" && <><p>{fit.name} · {fit.vehicle}. Estimated pickup {time(fit.pickup)} at {selected.pickupPoint}.</p><label className="checkbox-label"><input type="checkbox" checked={checked} onChange={e => setChecked(e.target.checked)}/>I checked the packaging, labels and agreed {s.request.confirmed}-pack quantity with the volunteer.</label><button className="button primary" disabled={!checked} onClick={() => act({ type: "handover" })}>Confirm pickup handover <Check size={18}/></button></>}
       {s.status === "ready" && <p>Your check is recorded. Next step: wait for the volunteer to confirm collection.</p>}
       {["transit", "arrived"].includes(s.status) && <p>{s.picked} packs collected. Next step: wait for the recipient to check and confirm receipt.</p>}
-      {s.status === "received" && <><p>{s.received} packs confirmed received{s.events.find(e => e.text.startsWith("Recipient confirmed")) ? " at " + s.events.find(e => e.text.startsWith("Recipient confirmed"))!.time : ""}. {(s.picked - s.received) > 0 && `${(s.picked - s.received)} collected pack(s) remain unconfirmed.`}</p><button className="button secondary" disabled={!!example || s.feedback.includes("Donor")} onClick={() => act({ type: "feedback", role: "Donor" })}>{s.feedback.includes("Donor") ? "Feedback recorded" : "Confirm handoff details were clear"}</button></>}
+      {s.status === "received" && <><p>{s.received} packs confirmed received{s.events.find(e => e.text.startsWith("Recipient confirmed")) ? " at " + s.events.find(e => e.text.startsWith("Recipient confirmed"))!.time : ""}. {(s.picked - s.received) > 0 && `${(s.picked - s.received)} collected pack(s) remain unconfirmed.`}</p><button className="button secondary" disabled={s.feedback.includes("Donor")} onClick={() => act({ type: "feedback", role: "Donor" })}>{s.feedback.includes("Donor") ? "Feedback recorded" : "Confirm handoff details were clear"}</button></>}
       {["closed", "rejected"].includes(s.status) && <p className="alert error" role="status">{s.issue} {s.picked > 0 && "Collected food remains unconfirmed; follow-up is unresolved."}</p>}
       {activeDelivery(s) && <section aria-label="Delivery progress"><h3>Delivery progress</h3><Progress state={s}/></section>}
     </section>}
@@ -139,9 +136,6 @@ export function DonorDeliveries() {
           </Link>;
         })}</div> : <p className="fine-print">{group.title === "Active" ? "No active deliveries. New reservations will appear here." : "No past deliveries yet."}</p>}
       </section>) : <Empty title="No deliveries yet">When a recipient reserves your food, the delivery record and pickup updates will appear here. Find your published food in Offers.</Empty>}
-      <section className="browse-content" aria-label="Example delivery stages">
-        <div><h2>Delivery stages · examples</h2><p>Open a card to see that stage. These are separate read-only snapshots of a sample 4-pack handoff.</p></div>
-        <div className="delivery-list">{deliveryExamples.map((example, index) => <Link className="delivery-choice donor-delivery-link" key={example.status} href={"/donor/delivery?id=example-" + example.status}><div><strong>{index < 7 ? (index + 1) + ". " : ""}{statusNames[example.status]}</strong><span>{example.note}</span><span>Example · Sealed bread packs · 4 packs</span></div><ArrowRight size={20} aria-hidden="true"/></Link>)}</div>
-      </section>
+
     </div>;
 }

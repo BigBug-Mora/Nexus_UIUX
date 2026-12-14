@@ -2,6 +2,12 @@
 
 Active frontend: [prototype/app-v2](prototype/app-v2/README.md). Read the [Round 2 instructions](round%202/agent.md), [product specification](round%202/browse-first-experience.md), [UI guide](round%202/ui.md) and [roadmap](prototype/docs/roadmap.md).
 
+## Fundamental product rule
+
+Build every role as a believable working service experience. Judges entering Donor, Volunteer or Recipient must see populated, coherent food, requests, deliveries and history, with the normal actions that role would use. Use working fictional records shared consistently across roles and preserved through navigation and refresh. Delivery lists contain deliveries that open their own actionable detail pages; never substitute numbered stage demonstrations, read-only examples or tutorials for actual records.
+
+Keep normal role screens in the user's perspective. Do not label their content or activity as "prototype", "sample", "example" or "demo", or insert reviewer explanations into task flows. Keep implementation limitations, fictional-data disclosures, simulation controls and reviewer instructions in Reviewer tools and submission documentation. Preserve honest task information such as estimated arrival, pending confirmation, food safety and unresolved outcomes; never imply an unimplemented feature works. This rule guides future design and implementation decisions.
+
 Use exactly Donor, Volunteer and Recipient. Recipients browse text-only food cards, select food/quantity/public handoff, reserve, track volunteer delivery and confirm actual receipt. No food images, receiving partner, community teams or leaderboards. Keep missions, points, badges and actual received-food impact. See the product specification for quantities, privacy and failure rules.
 
 This is a Next.js frontend prototype with fictional data and browser-local accounts/state. No production backend, authentication, messaging or live routing. Reviewer access must require no registration; Reviewer tools stays in the footer. Any valid email domain is accepted for local accounts.

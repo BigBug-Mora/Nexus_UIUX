@@ -53,7 +53,7 @@ export function FoodDetails({ listingId }: {
     const { state: s, act } = useDemo();
     const router = useRouter();
     const food = s.listings.find(l => l.id === listingId);
-    const [quantity, setQuantity] = useState(() => Math.max(1, Math.min(4, food ? totals(s, food.id).remaining : 4))), [pointId, setPointId] = useState<PointId>("library"), [end, setEnd] = useState(1100), [review, setReview] = useState(false), [error, setError] = useState("");
+    const [quantity, setQuantity] = useState(() => Math.max(1, Math.min(4, food ? totals(s, food.id).remaining : 4))), [pointId, setPointId] = useState<PointId>("library"), [end, setEnd] = useState(food && food.pickupStart >= 1100 ? 1140 : 1100), [review, setReview] = useState(false), [error, setError] = useState("");
     const [reservationKey] = useState(() => `${Date.now()}-${Math.random()}`);
     const reviewHeading = useRef<HTMLHeadingElement>(null);
     if (!food)
@@ -89,7 +89,7 @@ export function FoodDetails({ listingId }: {
         {review ? <><dl className="detail-list"><div><dt>Food</dt><dd>{food.name}</dd></div><div><dt>Quantity</dt><dd>{quantity} packs · {food.contents}</dd></div><div><dt>Public handoff point</dt><dd>{point.name}, {point.area} · {point.directions}</dd></div><div><dt>Your availability</dt><dd>17:50–{time(end)}</dd></div></dl><p>By reserving, you accept this food and quantity based on the ingredient and packaging details shown.</p></> : <>
           <label>Packs to reserve<input type="number" min="1" max={Math.min(n.remaining, 40)} value={quantity} onChange={e => setQuantity(Number(e.target.value))} required/></label>
           <label>Public handoff point<select value={pointId} onChange={e => setPointId(e.target.value as PointId)}>{handoffPoints.map(p => <option key={p.id} value={p.id}>{p.name} · {p.area}</option>)}</select></label>
-          <label>I can meet between<select value={end} onChange={e => setEnd(Number(e.target.value))}><option value={1100}>17:50–18:20</option><option value={1110}>17:50–18:30</option><option value={1080}>17:50–18:00</option></select></label>
+          <label>I can meet between<select value={end} onChange={e => setEnd(Number(e.target.value))}><option value={1100}>17:50–18:20</option><option value={1110}>17:50–18:30</option><option value={1140}>17:50–19:00</option><option value={1080}>17:50–18:00</option></select></label>
           <p className="fine-print">Someone you trust can help you review and reserve. Your home address is not needed.</p>
         </>}
         {!fit.eligible && <p className="alert error" role="alert">{fit.reasons.join(". ")}.</p>}

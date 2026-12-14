@@ -97,6 +97,7 @@ export default function Page() {
         >
           Load cancellation case
         </button>
+        <button className="button secondary" onClick={() => { reset(false, true); enterDemo("donor"); dialog.current?.close(); router.push("/donor/deliveries"); }}>Load sample deliveries</button>
         <button className="button text" onClick={() => dialog.current?.close()}>
           Keep this evening
         </button>

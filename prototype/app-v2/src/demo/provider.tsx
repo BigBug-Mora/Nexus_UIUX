@@ -6,6 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { sampleActivity } from "./sample-activity";
 import { seed, restore, reduce, STORAGE_KEY, type State, type Action } from "./model";
 import {
   demoAccounts,
@@ -31,7 +32,7 @@ type Store = {
   ) => Promise<string | null>;
   enterDemo: (role: Role) => void;
   logout: () => void;
-  reset: (exception?: boolean) => void;
+  reset: (exception?: boolean, samples?: boolean) => void;
 };
 const Context = createContext<Store | null>(null);
 export function DemoProvider({ children }: { children: ReactNode }) {
@@ -44,7 +45,11 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     queueMicrotask(() => {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        setState(restore(saved));
+        const restored = restore(saved);
+        const untouched = !restored.deliveries.length && restored.now === 1050 && JSON.stringify(restored.listings) === JSON.stringify(seed().listings);
+        const loadSamples = !saved || (untouched && !localStorage.getItem("food-relay-samples-initialized"));
+        setState(loadSamples ? sampleActivity() : restored);
+        localStorage.setItem("food-relay-samples-initialized", "true");
         if (!saved && localStorage.getItem("food-relay-v2-direct-state"))
           setNotice("Food browsing has been updated. Start a new reservation; your saved accounts are kept.");
         const custom = restoreAccounts(
@@ -118,8 +123,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   function enterDemo(role: Role) {
     setAccount(demoAccounts.find((a) => a.role === role)!);
   }
-  function reset(exception = false) {
-    let next = seed();
+  function reset(exception = false, samples = false) {
+    let next = samples ? sampleActivity() : seed();
     if (exception) {
       next = reduce(next, { type: "reserve", listingId: "bread", quantity: 4, pointId: "library", start: 1070, end: 1100, reviewed: true });
       next = reduce(next, { type: "confirm-ready", ready: true });
