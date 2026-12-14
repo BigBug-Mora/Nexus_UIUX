@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { sampleActivity, isUntouchedPreviousActivity, addPendingDonorRequest } from "./sample-activity";
+import { sampleActivity, isUntouchedPreviousActivity, addPendingDonorRequest, addRecommendationActivity } from "./sample-activity";
 import { seed, restore, reduce, STORAGE_KEY, type State, type Action } from "./model";
 import {
   achievementOwner,
@@ -45,7 +45,7 @@ const Context = createContext<Store | null>(null);
 const ACTIVITY_INITIALIZED_KEY = "food-relay-shared-activity-initialized-v2";
 const NOTIFICATION_READ_KEY = "food-relay-notification-reads-v1";
 export function DemoProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState(sampleActivity),
+  const [state, setState] = useState(() => addRecommendationActivity(sampleActivity())),
     [account, setAccount] = useState<Account | null>(null),
     [accounts, setAccounts] = useState<Account[]>([]),
     [ready, setReady] = useState(false),
@@ -71,7 +71,9 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         const populated = sampleActivity();
         const upgraded = { ...populated, listings: [...populated.listings, ...restored.listings.filter(l => !populated.listings.some(p => p.id === l.id))] };
         const current = loadSamples ? restored.deliveryId ? reduce(upgraded, { type: "select-delivery", id: restored.deliveryId }) : upgraded : restored;
-        setState(localStorage.getItem("food-relay-donor-request-populated-v1") ? current : addPendingDonorRequest(current));
+        const withRequests = localStorage.getItem("food-relay-donor-request-populated-v1") ? current : addPendingDonorRequest(current);
+        setState(localStorage.getItem("food-relay-volunteer-choices-v1") ? withRequests : addRecommendationActivity(withRequests));
+        localStorage.setItem("food-relay-volunteer-choices-v1", "true");
         localStorage.setItem("food-relay-donor-request-populated-v1", "true");
         localStorage.setItem(ACTIVITY_INITIALIZED_KEY, "true");
         if (!saved && localStorage.getItem("food-relay-v2-direct-state"))
@@ -154,7 +156,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     return null;
   }
   function reset(exception = false, samples = false) {
-    let next = samples ? sampleActivity() : seed();
+    let next = samples ? addRecommendationActivity(sampleActivity()) : seed();
     if (exception) {
       next = reduce(next, { type: "reserve", listingId: "bread", quantity: 4, pointId: "library", start: 1070, end: 1100, reviewed: true });
       next = reduce(next, { type: "confirm-ready", ready: true });

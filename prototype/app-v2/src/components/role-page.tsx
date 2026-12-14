@@ -16,7 +16,7 @@ const headings: Record<string, [
     edit: ["Edit offer", "Correct food and pickup details before anyone reserves."],
     offers: ["Published offers", "Manage the food you’ve shared and its availability."],
     deliveries: ["Your deliveries", "Manage pickup checks and follow each handoff to receipt."],
-    runs: ["Available deliveries", "Choose a delivery that fits your time and carrying capacity."],
+    runs: ["Find your next delivery", "A little of your time. A meaningful handoff."],
     request: ["Available food", "Choose food and the quantity that work for you."],
     food: ["Food details", "Review the food, then choose your quantity and delivery location."],
     delivery: ["My deliveries", "Follow your food from reservation to receipt."],
@@ -31,7 +31,7 @@ export function RolePage({ role, screen, listingId }: {
     screen: string;
     listingId?: string;
 }) {
-    const [title, subtitle] = screen === "home" ? role === "recipient" ? ["Food available near you", "Choose what works for your household."] : role === "donor" ? ["Published offers", "Manage the food you’ve shared and its availability."] : ["Available deliveries", "Choose a delivery that fits your time and carrying capacity."] : role === "donor" && screen === "delivery" ? ["Delivery details", "Pickup information and the next step for this handoff."] : role === "recipient" && screen === "delivery" && listingId !== undefined ? ["Delivery details", "Follow this reservation from pickup to receipt."] : role === "volunteer" && screen === "delivery" ? ["Delivery details", "Review this delivery and focus on your next stop."] : role === "volunteer" && screen === "deliveries" ? ["My deliveries", "Your active deliveries and past handoffs."] : role === "recipient" && screen === "impact" ? ["Your shared impact", "Recipient-confirmed food and completed handoffs."] : headings[screen];
+    const [title, subtitle] = screen === "home" ? role === "recipient" ? ["Food available near you", "Choose what works for your household."] : role === "donor" ? ["Published offers", "Manage the food you’ve shared and its availability."] : ["Find your next delivery", "A little of your time. A meaningful handoff."] : role === "donor" && screen === "delivery" ? ["Delivery details", "Pickup information and the next step for this handoff."] : role === "recipient" && screen === "delivery" && listingId !== undefined ? ["Delivery details", "Follow this reservation from pickup to receipt."] : role === "volunteer" && screen === "delivery" ? ["Delivery details", "Review this delivery and focus on your next stop."] : role === "volunteer" && screen === "deliveries" ? ["My deliveries", "Your active deliveries and past handoffs."] : role === "recipient" && screen === "impact" ? ["Your shared impact", "Recipient-confirmed food and completed handoffs."] : headings[screen];
     let content: React.ReactNode = null;
     if (screen === "home")
         content = <Dashboard role={role}/>;

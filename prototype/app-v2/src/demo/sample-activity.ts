@@ -56,6 +56,26 @@ export function isUntouchedPreviousActivity(state: State): boolean {
         && JSON.stringify(state.deliveries, clean) === JSON.stringify(previous.deliveries, clean);
 }
 
+// Additional donor-confirmed requests make volunteer comparisons meaningful.
+// Add once, preserve existing activity, and never refill acted-on requests.
+export function addRecommendationActivity(state: State): State {
+    if (!state.deliveries.length || state.now > 1110 || state.listings.length > 10 || state.deliveries.some(d => d.reservationKey?.startsWith("volunteer-choice-v1"))) return state;
+    const selected = state.deliveryId;
+    let next = state;
+    for (const [index, template] of [
+        { name: "Seasonal vegetable packs", contents: "Carrots, beans and pumpkin · 500 g per pack", quantity: 6, category: "Produce" as const, area: "Maradana" as const, load: 3, delay: 5, window: 35 },
+        { name: "Sealed bread roll packs", contents: "4 plain bread rolls per pack", quantity: 8, category: "Bakery" as const, area: "Pettah" as const, load: 6, delay: 10, window: 50 },
+    ].entries()) {
+        const base = seed().listings[template.category === "Produce" ? 1 : 0];
+        next = reduce(next, { type: "offer", listing: { ...base, name: template.name, contents: template.contents, quantity: template.quantity,
+            area: template.area, pickupStart: state.now + template.delay, pickupEnd: state.now + template.window } });
+        const food = next.listings.at(-1)!;
+        next = reduce(next, { type: "reserve", listingId: food.id, quantity: template.load, pointId: index === 0 ? "library" : "station", reviewed: true, reservationKey: `volunteer-choice-v1-${index}` });
+        next = reduce(next, { type: "confirm-ready", ready: true });
+    }
+    return selected ? reduce(next, { type: "select-delivery", id: selected }) : next;
+}
+
 // One-time population for existing review sessions; never replaces a working record.
 export function addPendingDonorRequest(state: State): State {
     if (state.deliveries.some(d => d.status === "pending_donor")) return state;
