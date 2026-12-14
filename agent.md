@@ -1,6 +1,6 @@
 # Food Relay: repository guidance
 
-Active frontend: [prototype/app-v2](prototype/app-v2/README.md). Read the [Round 2 instructions](round%202/agent.md), [product specification](round%202/browse-first-experience.md), [UI guide](round%202/ui.md) and [roadmap](prototype/docs/roadmap.md).
+Active frontend: [prototype/app-v2](prototype/app-v2/README.md). Read the [Round 2 instructions](round%202/agent.md), [product specification](round%202/browse-first-experience.md), [UI guide](round%202/ui.md), [AI features and simulation scope](round%202/ai-features.md) and [roadmap](prototype/docs/roadmap.md).
 
 ## Fundamental product rule
 
