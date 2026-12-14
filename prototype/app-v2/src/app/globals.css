@@ -241,6 +241,9 @@ textarea:focus-visible {
   max-width: 460px;
   overflow: hidden;
 }
+@media (max-width: 760px) {
+  .welcome-desktop-art { display: none; }
+}
 .orbit {
   position: absolute;
   border: 1px dashed #abb99b;

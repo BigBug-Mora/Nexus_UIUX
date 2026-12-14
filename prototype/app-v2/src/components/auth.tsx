@@ -109,6 +109,7 @@ export function Welcome() {
         <div className="welcome-story">
           <h1>Good food.<br /><em>Worth sharing.</em></h1>
           <p>Share food, make a delivery or find what you need.</p>
+          <div className="welcome-desktop-art"><WelcomeArt /></div>
         </div>
         <div className="welcome-actions">
           <h2>Choose how to take part</h2>
