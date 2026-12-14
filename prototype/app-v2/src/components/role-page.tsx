@@ -1,6 +1,7 @@
 "use client";
 import { type Role } from "@/demo/accounts";
-import { Shell, AccountPage } from "./shell";
+import { Shell } from "./shell";
+import { ProfilePage } from "./profile";
 import { Dashboard } from "./dashboards";
 import { NewOffer, Offers, DonorDeliveries, DonorDeliveryDetails } from "./donor";
 import { Runs, VolunteerDeliveries, VolunteerDeliveryDetails } from "./volunteer";
@@ -16,10 +17,11 @@ const headings: Record<string, [
     deliveries: ["Your deliveries", "Manage pickup checks and follow each handoff to receipt."],
     runs: ["Available deliveries", "Choose a delivery that fits your time and carrying capacity."],
     request: ["Available food", "Choose food and the quantity that work for you."],
-    food: ["Food details", "Review the food, then choose your quantity and public handoff."],
+    food: ["Food details", "Review the food, then choose your quantity and delivery location."],
     delivery: ["My deliveries", "Follow your food from reservation to receipt."],
     impact: ["Your shared impact", "Recipient-confirmed food and completed handoffs."],
-    account: ["Your account", "Manage your details and review your activity."],
+    account: ["Your profile", "Your details, saved places and activity."],
+    profile: ["Your profile", "Your details, saved places and activity."],
     activity: ["Your activity", "Offers, reservations, pickups and deliveries."],
 };
 export function RolePage({ role, screen, listingId }: {
@@ -31,8 +33,8 @@ export function RolePage({ role, screen, listingId }: {
     let content: React.ReactNode = null;
     if (screen === "home")
         content = <Dashboard role={role}/>;
-    else if (screen === "account")
-        content = <AccountPage role={role}/>;
+    else if (screen === "account" || screen === "profile")
+        content = <ProfilePage role={role}/>;
     else if (screen === "impact")
         content = <Impact role={role}/>;
     else if (screen === "activity")

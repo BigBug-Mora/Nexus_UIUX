@@ -11,10 +11,10 @@ Use prototype/app-v2 as the only application. Keep prototype/docs/roadmap.md as 
 ## Working rules
 
 - Exactly Donor, Volunteer and Recipient; text-only food cards with no food images.
-- One listing per reservation and direct delivery; recipients may keep multiple independent reservations and delivery records. Quantity, food identity and public handoff details remain consistent across roles.
+- One listing per reservation and direct delivery; recipients may keep multiple independent reservations and delivery records. Quantity, food identity and delivery details remain consistent across roles.
 - Donor checks handover before volunteer collection; volunteer records arrival before recipient confirms actual receipt. Only actual positive receipt awards completion/impact once.
 - Keep stock finite, partial actual receipt explicit, cancellation release correct and carried-but-unreceived food unconfirmed. No false stock return or completion credit.
-- No receiving-partner distribution, public recipient list, home address or hardship ranking.
+- No receiving-partner distribution, public recipient list or hardship ranking. Recipients choose an exact delivery address or meeting place; volunteers can review it before acceptance. Donors do not see recipient addresses.
 - Missions, points, badges and impact remain. Teams/leaderboards were explicitly removed by the user; disclose this intentional departure from the official brief.
 - No-registration reviewer entry remains visible. Reviewer role switching/reset/disclosures stay at /demo, linked in the footer. Registration permits any valid email domain; accounts remain local, without production authentication.
 - No automated test suites or Playwright configuration. Do not add/run them unless the user asks. Use browser interaction/visual review, responsive checks, lint/TypeScript/build checks as appropriate. Real-person usability sessions are separate.

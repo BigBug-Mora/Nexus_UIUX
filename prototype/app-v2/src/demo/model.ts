@@ -7,7 +7,7 @@ export type Listing = {
     quantity: number;
     ingredients: string;
     storage: string;
-    dietary: "Vegan" | "Vegetarian";
+    dietary: "Not specified" | "Vegan" | "Vegetarian" | "Contains meat or fish";
     donor: string;
     area: "Pettah" | "Maradana";
     pickupPoint: string;
@@ -20,6 +20,7 @@ export const handoffPoints = [
     { id: "library", area: "Maradana", name: "Library forecourt", directions: "Beside the noticeboard", extraMinutes: 0 },
     { id: "station", area: "Maradana", name: "Station public forecourt", directions: "Beside the public information board", extraMinutes: 5 },
 ] as const;
+export type DeliveryLocation = { name: string; directions: string };
 export type PointId = typeof handoffPoints[number]["id"];
 export const volunteers = [
     { id: "nimali", name: "Nimali" },
@@ -39,6 +40,7 @@ export type State = {
         quantity: number;
         confirmed: number;
         pointId: PointId;
+        location?: DeliveryLocation;
         start: number;
         end: number;
         plannedAt?: number;
@@ -76,7 +78,10 @@ export function seed(): State {
     };
 }
 export const currentListing = (s: State) => s.listings.find(l => l.id === s.selectedId);
-export const handoffPoint = (s: State) => handoffPoints.find(p => p.id === s.request.pointId)!;
+export const handoffPoint = (s: State) => s.request.location
+    ? { ...s.request.location, area: "", extraMinutes: 0 }
+    : handoffPoints.find(p => p.id === s.request.pointId)!;
+const validLocation = (location: DeliveryLocation) => !!location && typeof location.name === "string" && location.name.trim().length > 0 && location.name.length <= 200 && typeof location.directions === "string" && location.directions.length <= 300;
 export const activeDelivery = (s: State) => ["pending_donor", "reserved", "assigned", "ready", "transit", "arrived"].includes(s.status);
 export const donorDeadline = (s: State) => Math.min((s.request.plannedAt ?? s.now) + 5, (currentListing(s)?.pickupEnd ?? s.now) - 10);
 export function totals(s: State, id = s.selectedId) {
@@ -141,6 +146,7 @@ export type Action = { type: "select-delivery"; id: string } | {
     listingId: string;
     quantity: number;
     pointId: PointId;
+    location?: DeliveryLocation;
     start?: number;
     end?: number;
     reviewed: boolean;
@@ -156,11 +162,13 @@ export type Action = { type: "select-delivery"; id: string } | {
 } | {
     type: "feedback";
     role: string;
+    answer: "Yes" | "No";
+    comment?: string;
 };
 const integer = (v: unknown, min: number, max: number): v is number => Number.isInteger(v) && (v as number) >= min && (v as number) <= max;
 export function validListing(l: Listing) {
     return !!l && [l.id, l.name, l.contents, l.ingredients, l.storage, l.donor, l.pickupPoint].every(v => typeof v === "string" && v.trim().length > 0 && v.length <= 1000)
-        && ["Bakery", "Produce", "Prepared food"].includes(l.category) && ["Vegan", "Vegetarian"].includes(l.dietary)
+        && ["Bakery", "Produce", "Prepared food"].includes(l.category) && ["Not specified", "Vegan", "Vegetarian", "Contains meat or fish"].includes(l.dietary)
         && ["Pettah", "Maradana"].includes(l.area) && integer(l.quantity, 1, 40) && l.sealed === true && (l.closed === undefined || typeof l.closed === "boolean")
         && integer(l.pickupStart, 1050, 1140) && integer(l.pickupEnd, l.pickupStart + 5, 1170);
 }
@@ -176,12 +184,12 @@ function reduceCurrent(s: State, a: Action): State {
     }
     if (a.type === "reserve" && s.status === "available" && !s.selectedId && a.reviewed === true) {
         const food = s.listings.find(l => l.id === a.listingId);
-        if (!food) return s;
+        if (!food || (a.location !== undefined && !validLocation(a.location))) return s;
         const planning = plannedHandoff(s, food, a.pointId);
         const start = a.start ?? planning.start, end = a.end ?? planning.end;
         if (!deliveryFit(s, food, a.quantity, a.pointId, start, end).eligible) return s;
         if (Math.min(s.now + 5, food.pickupEnd - 10) <= s.now) return s;
-        next = { ...s, selectedId: food.id, status: "pending_donor", request: { quantity: a.quantity, confirmed: a.quantity, pointId: a.pointId, start, end, plannedAt: s.now } };
+        next = { ...s, selectedId: food.id, status: "pending_donor", request: { quantity: a.quantity, confirmed: a.quantity, pointId: a.pointId, ...(a.location ? { location: { name: a.location.name.trim(), directions: a.location.directions.trim() } } : {}), start, end, plannedAt: s.now } };
         message = `Recipient reserved ${a.quantity} packs of ${food.name}; waiting for donor confirmation`;
     }
     if (a.type === "confirm-ready" && s.status === "pending_donor" && a.ready && s.now < donorDeadline(s) && fit?.eligible) {
@@ -211,7 +219,7 @@ function reduceCurrent(s: State, a: Action): State {
     }
     if (a.type === "arrive" && s.status === "transit") {
         next = { ...s, status: "arrived" };
-        message = "Volunteer arrived at the agreed public point; awaiting recipient receipt";
+        message = "Volunteer arrived at the delivery location; awaiting recipient receipt";
         stamp = fit.arrival;
     }
     if (a.type === "receive" && s.status === "arrived" && integer(a.quantity, 1, s.picked)) {
@@ -232,9 +240,9 @@ function reduceCurrent(s: State, a: Action): State {
         next = { ...s, status: "rejected", request: { ...s.request, confirmed: 0 }, issue: a.reason.trim() };
         message = `Delivery stopped: ${a.reason.trim()}. No receipt recorded`;
     }
-    if (a.type === "feedback" && s.status === "received" && ["Donor", "Volunteer", "Recipient"].includes(a.role) && !s.feedback.includes(a.role)) {
+    if (a.type === "feedback" && ["Yes", "No"].includes(a.answer) && s.status === "received" && ["Donor", "Volunteer", "Recipient"].includes(a.role) && !s.feedback.includes(a.role)) {
         next = { ...s, feedback: [...s.feedback, a.role] };
-        message = `${a.role} confirmed handoff details were clear`;
+        message = `${a.role} feedback · Details clear: ${a.answer}${a.comment?.trim() ? ". " + a.comment.trim().slice(0, 500) : ""}`;
     }
     if (!message)
         return s;
@@ -254,6 +262,7 @@ function restoreSingle(raw: string | null): State {
         const r = s.request, l = currentListing(s);
         if (!r || !integer(r.quantity, 0, 40) || !integer(r.confirmed, 0, r.quantity) || !handoffPoints.some(p => p.id === r.pointId) || !integer(r.start, 1070, 1199) || !integer(r.end, r.start + 1, 1200))
             return seed();
+        if (r.location !== undefined && !validLocation(r.location)) return seed();
         if (r.plannedAt !== undefined && !integer(r.plannedAt, 1050, s.now)) return seed();
         if (!integer(s.picked, 0, l?.quantity || 0) || !integer(s.received, 0, s.picked))
             return seed();

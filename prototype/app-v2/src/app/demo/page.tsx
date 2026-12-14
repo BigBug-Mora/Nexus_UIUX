@@ -59,7 +59,7 @@ export default function Page() {
           <summary>Prototype information</summary>
           <p>
             This submission uses sample people, food, locations and activity.
-            Accounts and activity are saved only in this browser, with no
+            Profiles, contact details, saved places and activity are saved only in this browser. Email/phone updates are not verified and no verification messages are sent. Saved addresses are not geocoded. There is no
             cross-device synchronization or production authentication.
           </p>
           <p>

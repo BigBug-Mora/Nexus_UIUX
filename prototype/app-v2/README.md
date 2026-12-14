@@ -1,8 +1,12 @@
 # Food Relay · Prototype 2
 
-Mobile-first Next.js / TypeScript prototype with **Donor, Volunteer and Recipient**. Recipients browse **text-only available-food cards, without food images**, choose an exact quantity and public handoff point, reserve, then track volunteer delivery and confirm actual receipt.
+Mobile-first Next.js / TypeScript prototype with **Donor, Volunteer and Recipient**. Recipients browse **text-only available-food cards, without food images**, choose an exact quantity and delivery location, reserve, then track volunteer delivery and confirm actual receipt.
 
 Follow the [current experience](../../round%202/browse-first-experience.md), [roadmap](../docs/roadmap.md). V1 and obsolete development archives were removed; Git history retains earlier versions. The original proposal does not dictate this version's journey.
+
+## Mobile UI update · 14 December
+
+Larger task text, shorter copy, compact welcome/Browse, retained filters and browse position, actions before maps, labelled confirmations, grouped blank offer entry with field errors, neutral dietary labels, read-only account wording and Yes/No feedback are implemented. Recipients enter an exact delivery address or meeting place plus optional directions. Volunteers see that destination before acceptance; donors do not. Existing saved locations remain compatible. Custom addresses are not geocoded; maps and journey estimates are illustrative.
 
 ## Run and check
 
@@ -39,9 +43,9 @@ Registration accepts a display name, any valid email address (no domain restrict
 
 | Role | Primary navigation | Task routes |
 | --- | --- | --- |
-| Recipient | Browse · My deliveries · Account | /recipient, /recipient/food?id=bread (or another listing ID), /recipient/delivery, /recipient/delivery?id=<delivery-id>, /recipient/account |
-| Donor | Offers · Deliveries · Impact · Account | /donor, /donor/deliveries, /donor/delivery?id=<delivery-id>, /donor/new, /donor/impact, /donor/account |
-| Volunteer | Available · My deliveries · Impact · Account | /volunteer, /volunteer/deliveries, /volunteer/delivery?id=<delivery-id>, /volunteer/impact, /volunteer/account |
+| Recipient | Browse · My deliveries · Profile | /recipient, /recipient/food?id=bread (or another listing ID), /recipient/delivery, /recipient/delivery?id=<delivery-id>, /recipient/profile |
+| Donor | Offers · Deliveries · Impact · Profile | /donor, /donor/deliveries, /donor/delivery?id=<delivery-id>, /donor/new, /donor/impact, /donor/profile |
+| Volunteer | Available · My deliveries · Impact · Profile | /volunteer, /volunteer/deliveries, /volunteer/delivery?id=<delivery-id>, /volunteer/impact, /volunteer/profile |
 
 All roles retain /activity and /impact access from Account. Existing /donor/offers and /volunteer/runs open the same current task workspace. /recipient/request is a compatibility entry to Browse; it no longer contains a generic request form. Missing food IDs show an unavailable state; retired /partner routes return 404.
 
@@ -51,15 +55,19 @@ Volunteer Available lists reservations waiting for acceptance; My deliveries sep
 
 Donors can edit open offers with no reservation history at /donor/edit?id=<listing-id>, using the existing review form. Food and pickup details are locked once a reservation exists. Close offer asks for confirmation, hides the food from new reservations and retains existing deliveries and stock commitments; it does not cancel a delivery or reopen an offer. Closed offers persist on refresh. Deliveries displays the number needing a pickup check, lists those first and gives plain next-step messages. Completed handoffs show the actual received quantity and recorded receipt time.
 
-Recipient timing is service-led: choose food, quantity and public point, with no meeting-time selector. Arrival remains pending before volunteer assignment; after acceptance, the delivery page shows estimated arrival and subsequent collection/arrival updates. The donor pickup window remains visible as donor collection information. Older saved timing values are internal planning bounds.
+Recipient timing is service-led: choose food, quantity and delivery location, with no meeting-time selector. Arrival remains pending before volunteer assignment; after acceptance, the delivery page shows estimated arrival and subsequent collection/arrival updates. The donor pickup window remains visible as donor collection information. Older saved timing values are internal planning bounds.
+
+## Profile and saved places
+
+All roles use /<role>/profile; older /<role>/account links still open Profile. Edit name, email and optional phone. Email changes also change the sign-in email while retaining the password, places and role. Built-in reviewer profiles retain edits across role switching. Home, Work and custom places support addresses, optional directions, editing, removal and one default (up to 10). Recipient reservations prefill the default and can select another saved place or enter a different location. Donor pickup forms can reuse saved addresses and directions. Reservations copy the selected address: later profile edits/removal do not change existing deliveries. Profiles and places remain browser-local and are scoped to the signed-in account; no phone/email verification or geocoding is implemented.
 
 ## Complete the browse-first journey
 
 1. Enter Recipient without signing up. Browse the three available listings: bread, mixed vegetables and vegetable rice. Category, dietary preference, pickup area and window filters change the list; clear filters from an empty result.
-2. Open bread, review contents/ingredients/storage, choose 4 packs and a public point, then Review reservation → Reserve 4 packs. This reserves once; no second suggestion acceptance. Eight packs remain available. Return to Browse to reserve another food while this reservation waits, then select either record in My deliveries. **Finding a volunteer** is distinct from confirmed volunteer assignment.
-3. Reviewer tools → Donor → Deliveries: open the new request, check and pack the requested food, tick ready for pickup and Confirm ready for pickup. Then Reviewer tools → Volunteer → Available: open a delivery card, then review the selected food/load, pickup window and estimated arrival, illustrative map preview and your fit explanation; Accept delivery. The map stop summary reveals exact public-point details after assignment and follows pickup/handoff status. It is a static UI illustration, without live tracking or Google Maps integration. Default estimates: pickup 17:45, arrival 18:03.
+2. Open bread, review contents/ingredients/storage, choose 4 packs, enter an exact address or meeting place and optional directions, then Review reservation → Reserve 4 packs. This reserves once; no second suggestion acceptance. Eight packs remain available. Return to Browse to reserve another food while this reservation waits, then select either record in My deliveries. **Finding a volunteer** is distinct from confirmed volunteer assignment.
+3. Reviewer tools → Donor → Deliveries: open the new request, check and pack the requested food, tick ready for pickup and Confirm ready for pickup. Then Reviewer tools → Volunteer → Available: open a delivery card, then review the selected food/load, pickup window and estimated arrival, illustrative map preview and your fit explanation; Accept delivery. The delivery summary shows the exact destination before acceptance and follows pickup/delivery status. It is a static UI illustration, without live tracking or Google Maps integration. Default estimates: pickup 17:45, arrival 18:03.
 4. Reviewer tools → Donor → Deliveries: select a delivery card to open its details and view the volunteer’s illustrative approach-to-pickup map, then review the handoff, check packaging/labels/agreed quantity and Confirm pickup handover. The donor map shows only pickup and disappears after collection; recipient handoff details remain private.
-5. Reviewer tools → Volunteer → My deliveries: open the accepted delivery, separately check and Confirm pickup, then record arrival at the public point. Recipient → My deliveries → select that delivery shows a volunteer marker from assignment through arrival, with position and text changing by delivery stage. Positions are illustrative, not live GPS. Arrival creates no receipt or completed impact.
+5. Reviewer tools → Volunteer → My deliveries: open the accepted delivery, separately check and Confirm pickup, then record arrival at the delivery location. Recipient → My deliveries → select that delivery shows a volunteer marker from assignment through arrival, with position and text changing by delivery stage. Positions are illustrative, not live GPS. Arrival creates no receipt or completed impact.
 6. Reviewer tools → Recipient → My deliveries: open the delivery card, inspect food and actual quantity, then Confirm food received. Partial actual receipt records only received packs. Donor/volunteer Impact awards 20 care points, mission and badge once per positive recipient-confirmed handoff.
 7. Optional: start as Donor → Share food. Enter food name/category, pack contents, quantity, ingredients/allergens, packaging/storage, collection details and pickup window; review and publish. The new listing appears in Browse and selecting it carries its own ID/details/stock through all roles.
 8. Reviewer tools → Reset activity → Load cancellation case. Cancel the assigned delivery and confirm. The reservation releases at the pickup deadline, delivery closes with no backup, expired food disappears from Browse, recipient is told not to travel and no completion credit appears.
@@ -68,7 +76,7 @@ A recipient can cancel before collection. Volunteers can stop for unsuitable foo
 
 ## State and boundaries
 
-Recipients can keep **multiple independent reservations and deliveries**, each selecting one listing from the synthetic catalogue. My deliveries lists ongoing and past records; each has its own quantity, point/window, progress, cancellation and receipt. Stock aggregates all records, including repeated reservations of the same food. Each volunteer handles one assigned delivery at a time; other reservations wait without losing their food. There is no multi-donor cart or receiving partner. Donor publishing adds listings to this shared sample community, not independent business accounts. Handoff points are fictional public locations in Maradana; pickup areas are Pettah/Maradana. Dietary labels are donor-provided preferences, not allergy guarantees.
+Recipients can keep **multiple independent reservations and deliveries**, each selecting one listing from the synthetic catalogue. My deliveries lists ongoing and past records; each has its own quantity, point/window, progress, cancellation and receipt. Stock aggregates all records, including repeated reservations of the same food. Each volunteer handles one assigned delivery at a time; other reservations wait without losing their food. There is no multi-donor cart or receiving partner. Donor publishing adds listings to this shared sample community, not independent business accounts. Existing records use fictional meeting places in Maradana; new reservations accept an exact address or meeting place. Pickup areas are Pettah/Maradana. Dietary labels are donor-provided preferences, not allergy guarantees.
 
 New requests hold stock in Waiting for donor confirmation. Donors must tick ready for pickup and confirm before volunteers see or accept the delivery. Decline or response expiry releases the hold and closes the offer; the five-minute scenario deadline is capped ten minutes before pickup closes. Reviewer tools explicitly simulates no response because there is no live clock or notification service. Old unassigned saved reservations move to donor confirmation; in-flight deliveries keep their stage.
 

@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useDemo } from "@/demo/provider";
-import { activeDelivery, matches, reduce, time } from "@/demo/model";
-import { ButtonLink, Empty, deliveryStatusLabel } from "./ui";
+import { activeDelivery, handoffPoint, matches, reduce, time } from "@/demo/model";
+import { packCount, ButtonLink, Empty, deliveryStatusLabel } from "./ui";
 export function DeliveryList({ role, available = false }: { role: "recipient" | "volunteer"; available?: boolean }) {
     const { state: s } = useDemo();
     const records = role === "recipient" ? s.deliveries : s.deliveries.filter(d => available ? d.status === "reserved" : (d.volunteerId ?? "nimali") === "nimali" && d.events.some(e => e.text.includes("accepted the")));
@@ -19,11 +19,12 @@ export function DeliveryList({ role, available = false }: { role: "recipient" | 
         <div className="list-heading"><h2>{group.title}</h2><span>{group.records.length} {group.records.length === 1 ? "delivery" : "deliveries"}</span></div>
         {group.records.length ? <div className="delivery-list">{group.records.map(d => {
             const food = s.listings.find(l => l.id === d.selectedId);
-            const fit = matches(reduce(s, { type: "select-delivery", id: d.id }))[0];
+            const selected = reduce(s, { type: "select-delivery", id: d.id });
+            const fit = matches(selected)[0], point = handoffPoint(selected);
             return <Link className="delivery-choice donor-delivery-link" key={d.id} href={"/" + role + "/delivery?id=" + encodeURIComponent(d.id)}>
-              <div><strong>{food?.name || "Food delivery"}</strong><span>{d.status === "received" ? d.received + " packs received" : d.request.quantity + " packs · " + deliveryStatusLabel(d)}</span>
+              <div><strong>{food?.name || "Food delivery"}</strong><span>{d.status === "received" ? packCount(d.received) + " received" : packCount(d.request.quantity) + " · " + deliveryStatusLabel(d)}</span>
                 <span>{role === "recipient" ? (["assigned", "ready", "transit"].includes(d.status) ? "Estimated arrival " + time(fit!.arrival) : d.status === "arrived" ? "Volunteer has arrived" : d.status === "received" ? "Receipt confirmed" : ["closed", "rejected"].includes(d.status) ? "Delivery closed" : "Arrival time pending volunteer assignment") : "Pickup " + (food ? time(food.pickupStart) + "–" + time(food.pickupEnd) : "unavailable")} · {d.id}</span>
-                {available && food && <><span>{food.area} pickup → public handoff in Maradana · {fit ? fit.arrival - fit.pickup : "—"} min trip, estimated</span><span>Estimated handoff {fit ? time(fit.arrival) : "pending"} · insulated carrier</span></>}
+                {available && food && <><span>{food.area} pickup → {point.name} · {fit ? fit.arrival - fit.pickup : "—"} min trip, estimated</span><span>Estimated handoff {fit ? time(fit.arrival) : "pending"} · insulated carrier</span></>}
               </div><ArrowRight size={20} aria-hidden="true"/>
             </Link>;
         })}</div> : <p className="fine-print">No {group.title.toLowerCase()} deliveries.</p>}

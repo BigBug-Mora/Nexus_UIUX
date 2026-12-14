@@ -101,7 +101,7 @@ textarea:focus-visible {
 }
 .eyebrow {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: bold;
   letter-spacing: 1.8px;
   color: var(--muted);
@@ -129,7 +129,7 @@ textarea:focus-visible {
 }
 .brand small {
   display: block;
-  font-size: 7px;
+  font-size: 14px;
   letter-spacing: 2.5px;
   margin-top: 8px;
 }
@@ -168,7 +168,7 @@ textarea:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
   margin-top: 6px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .danger {
   color: #743d2a;
@@ -178,7 +178,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .tag {
   display: inline-flex;
@@ -187,19 +187,19 @@ textarea:focus-visible {
   background: var(--sage);
   border-radius: 30px;
   padding: 6px 10px;
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.4;
   color: var(--ink);
 }
 .fine-print {
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.7;
   color: var(--muted);
   margin: 18px 0 0;
 }
 .muted {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 .public-header {
   padding: 26px 32px;
@@ -275,7 +275,7 @@ textarea:focus-visible {
   box-shadow: 0 12px 35px #52613d12;
 }
 .bread-card > span {
-  font-size: 8px;
+  font-size: 14px;
   letter-spacing: 1.8px;
 }
 .heart-card {
@@ -300,7 +300,7 @@ textarea:focus-visible {
   border: 1px solid var(--line);
   border-radius: 30px;
   padding: 8px 13px;
-  font-size: 11px;
+  font-size: 14px;
   z-index: 2;
 }
 .art-note.top {
@@ -327,7 +327,7 @@ textarea:focus-visible {
 .welcome-values {
   display: flex;
   gap: 28px;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted);
 }
 .welcome-values > span {
@@ -352,7 +352,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 12px;
   margin: 28px 0 18px;
-  font-size: 10px;
+  font-size: 14px;
   color: var(--muted);
   text-align: center;
 }
@@ -392,11 +392,11 @@ textarea:focus-visible {
   min-width: 0;
 }
 .role-choice strong {
-  font-size: 13px;
+  font-size: 14px;
   display: block;
 }
 .role-choice small {
-  font-size: 10px;
+  font-size: 14px;
   color: var(--muted);
   display: block;
   margin-top: 3px;
@@ -412,7 +412,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 10px;
   padding: 35px;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted);
 }
 fieldset {
@@ -445,7 +445,7 @@ fieldset {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   max-width: 350px;
 }
@@ -459,15 +459,15 @@ fieldset {
   font-size: 30px;
 }
 .auth-card > p {
-  font-size: 13px;
+  font-size: 14px;
 }
 label {
   display: block;
   font-weight: bold;
-  font-size: 13px;
+  font-size: 14px;
   margin: 22px 0;
 }
-input:not([type="checkbox"]),
+input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
   background: var(--sage);
@@ -500,7 +500,7 @@ textarea {
   background: none;
 }
 .role-fieldset legend {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: bold;
   margin-bottom: 10px;
 }
@@ -514,7 +514,7 @@ textarea {
   min-height: 44px;
   border: 1px solid var(--line);
   border-radius: 9px;
-  font-size: 12px;
+  font-size: 14px;
   background: var(--paper);
 }
 .role-pills button.selected {
@@ -522,7 +522,7 @@ textarea {
   border-color: var(--teal);
 }
 .auth-switch {
-  font-size: 12px;
+  font-size: 14px;
   text-align: center;
   margin: 25px 0 18px;
 }
@@ -535,7 +535,7 @@ textarea {
   border-left: 3px solid var(--teal);
   padding: 16px;
   border-radius: 0 10px 10px 0;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink);
   margin: 18px 0;
   line-height: 1.7;
@@ -585,7 +585,7 @@ textarea {
   margin: 38px 0 26px;
 }
 .sidebar-community .eyebrow {
-  font-size: 8px;
+  font-size: 14px;
   letter-spacing: 1.4px;
   margin-bottom: 12px;
 }
@@ -595,7 +595,7 @@ textarea {
 }
 .sidebar-community small {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 6px;
 }
@@ -630,13 +630,13 @@ textarea {
   margin: 18px 0 12px;
 }
 .sidebar-bottom p {
-  font-size: 11px;
+  font-size: 14px;
 }
 .sidebar-bottom a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: 14px;
 }
 .product-workspace {
   flex: 1;
@@ -652,7 +652,7 @@ textarea {
   gap: 15px;
 }
 .desktop-breadcrumb {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 .desktop-breadcrumb > span {
@@ -666,7 +666,7 @@ textarea {
   background: var(--sage);
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: bold;
 }
 .mobile-brand {
@@ -689,17 +689,17 @@ textarea {
   overflow-wrap: anywhere;
 }
 .screen-heading p {
-  font-size: 13px;
+  font-size: 14px;
   margin-bottom: 0;
 }
 .screen-heading .eyebrow {
-  font-size: 9px;
+  font-size: 14px;
 }
 .back-link {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 12px;
+  font-size: 14px;
   min-height: 44px;
   margin: -10px 0 18px;
   color: var(--muted);
@@ -765,7 +765,7 @@ textarea {
 }
 .feature-card .eyebrow {
   color: var(--lime);
-  font-size: 9px;
+  font-size: 14px;
 }
 .feature-card h2 {
   font-size: 36px;
@@ -775,7 +775,7 @@ textarea {
 }
 .feature-card p {
   color: #e3e9db;
-  font-size: 13px;
+  font-size: 14px;
   max-width: 440px;
 }
 .feature-card .button {
@@ -799,7 +799,7 @@ textarea {
 .feature-card .tag {
   background: #ffffff16;
   color: var(--paper);
-  font-size: 10px;
+  font-size: 14px;
 }
 .metric-grid {
   display: grid;
@@ -831,7 +831,7 @@ textarea {
 }
 .metric > span {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 9px;
 }
@@ -854,7 +854,7 @@ textarea {
   margin-bottom: 5px;
 }
 .run-head p {
-  font-size: 12px;
+  font-size: 14px;
   margin: 0;
 }
 .row-link {
@@ -864,7 +864,7 @@ textarea {
   gap: 15px;
   padding: 15px 0 0;
   border-top: 1px solid var(--line);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: bold;
   min-height: 48px;
 }
@@ -893,7 +893,7 @@ textarea {
   min-width: 0;
 }
 .mission .eyebrow {
-  font-size: 8px;
+  font-size: 14px;
   letter-spacing: 1.1px;
   margin-bottom: 8px;
 }
@@ -902,7 +902,7 @@ textarea {
   margin-bottom: 7px;
 }
 .mission p {
-  font-size: 11px;
+  font-size: 14px;
   margin: 0;
 }
 .care-note {
@@ -910,7 +910,7 @@ textarea {
   align-items: flex-start;
   justify-content: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted);
   margin: 8px 0;
   line-height: 1.7;
@@ -929,18 +929,18 @@ textarea {
   place-items: center;
   border-radius: 50%;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 14px;
 }
 .how-card p {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
 }
 .product-footer {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 10px;
+  font-size: 14px;
   color: var(--muted);
   border-top: 1px solid var(--line);
   margin-top: 38px;
@@ -967,11 +967,11 @@ textarea {
 }
 .stop strong {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
 }
 .stop small {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -996,13 +996,13 @@ textarea {
   font-size: 19px;
 }
 .empty-inline p {
-  font-size: 13px;
+  font-size: 14px;
 }
 .light-link {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--paper);
   min-height: 44px;
   text-decoration: underline;
@@ -1030,7 +1030,7 @@ textarea {
   line-height: 1.15;
 }
 .quantity-ticket > span {
-  font-size: 8px;
+  font-size: 14px;
   letter-spacing: 1px;
   margin-top: 7px;
 }
@@ -1060,14 +1060,14 @@ textarea {
 }
 .request-overview small {
   display: block;
-  font-size: 8px;
+  font-size: 14px;
   letter-spacing: 1px;
   margin-top: 10px;
   color: var(--muted);
   font-weight: normal;
 }
 .request-state {
-  font-size: 12px;
+  font-size: 14px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1094,7 +1094,7 @@ textarea {
   font-size: 20px;
 }
 .support-card p {
-  font-size: 13px;
+  font-size: 14px;
   margin: 0;
 }
 .form-card {
@@ -1107,7 +1107,7 @@ textarea {
   margin: 0 0 25px;
 }
 .form-section-title > span {
-  font-size: 10px;
+  font-size: 14px;
   background: var(--sage);
   padding: 7px 9px;
   border-radius: 8px;
@@ -1117,7 +1117,7 @@ textarea {
   margin-bottom: 7px;
 }
 .form-section-title p {
-  font-size: 12px;
+  font-size: 14px;
   margin: 0;
 }
 .form-section-title:not(:first-child) {
@@ -1135,24 +1135,24 @@ textarea {
   margin: 20px 0;
 }
 .info-box strong {
-  font-size: 12px;
+  font-size: 14px;
   display: block;
 }
 .info-box small {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted);
   display: block;
   margin-top: 5px;
 }
 .info-box p {
-  font-size: 12px;
+  font-size: 14px;
   margin: 0;
 }
 .checkbox-label {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.8;
   font-weight: normal;
 }
@@ -1179,7 +1179,7 @@ textarea {
 }
 .offer-quantity small {
   display: block;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -1192,7 +1192,7 @@ textarea {
   display: flex;
   gap: 14px;
   position: relative;
-  padding-bottom: 33px;
+  padding-bottom: 20px;
 }
 .timeline > li:last-child {
   padding-bottom: 0;
@@ -1213,7 +1213,7 @@ textarea {
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 14px;
   flex-shrink: 0;
 }
 .timeline > li.done > span {
@@ -1222,12 +1222,12 @@ textarea {
   border-color: var(--teal);
 }
 .timeline strong {
-  font-size: 13px;
+  font-size: 14px;
   display: block;
 }
 .timeline small {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 5px;
 }
@@ -1243,7 +1243,7 @@ textarea {
   font-size: 23px;
 }
 .empty p {
-  font-size: 13px;
+  font-size: 14px;
 }
 .route-card {
   padding: 0;
@@ -1273,17 +1273,17 @@ details {
   margin: 18px 0;
 }
 summary {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: bold;
-  min-height: 32px;
+  min-height: 48px;
   cursor: pointer;
 }
 details > p {
-  font-size: 12px;
+  font-size: 14px;
   margin: 16px 0;
 }
 details label {
-  font-size: 12px;
+  font-size: 14px;
 }
 .candidate {
   padding: 15px;
@@ -1292,21 +1292,21 @@ details label {
   margin: 13px 0;
 }
 .candidate strong {
-  font-size: 12px;
+  font-size: 14px;
   display: block;
 }
 .candidate small {
-  font-size: 10px;
+  font-size: 14px;
   display: block;
   color: var(--muted);
   margin-top: 6px;
 }
 .candidate p {
-  font-size: 12px;
+  font-size: 14px;
   margin: 12px 0 0;
 }
 .trip-card p {
-  font-size: 13px;
+  font-size: 14px;
 }
 .reset-dialog {
   max-width: 450px;
@@ -1334,14 +1334,14 @@ details label {
   font-size: 14px;
 }
 .queue-item p {
-  font-size: 12px;
+  font-size: 14px;
 }
 .collection-success {
   display: flex;
   align-items: center;
   gap: 8px;
   color: var(--teal);
-  font-size: 12px;
+  font-size: 14px;
 }
 .assisted-response {
   border-top: 1px solid var(--line);
@@ -1349,10 +1349,10 @@ details label {
   padding-top: 20px;
 }
 .assisted-response > strong {
-  font-size: 13px;
+  font-size: 14px;
 }
 .assisted-response p {
-  font-size: 12px;
+  font-size: 14px;
 }
 .collection-card {
   padding: 30px;
@@ -1362,7 +1362,7 @@ details label {
 }
 .collection-card .eyebrow {
   color: var(--lime);
-  font-size: 9px;
+  font-size: 14px;
 }
 .collection-card h2 {
   font-size: 36px;
@@ -1389,7 +1389,7 @@ details label {
   background: var(--lime);
 }
 .impact-feature small {
-  font-size: 11px;
+  font-size: 14px;
 }
 .badge {
   display: flex;
@@ -1413,7 +1413,7 @@ details label {
   margin-bottom: 9px;
 }
 .badge p {
-  font-size: 12px;
+  font-size: 14px;
   margin: 0;
 }
 .badge.earned {
@@ -1441,7 +1441,7 @@ details label {
   overflow-wrap: anywhere;
 }
 .profile-card p {
-  font-size: 12px;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 .setting-row {
@@ -1456,11 +1456,11 @@ details label {
   padding-bottom: 0;
 }
 .setting-row strong {
-  font-size: 13px;
+  font-size: 14px;
   display: block;
 }
 .setting-row small {
-  font-size: 11px;
+  font-size: 14px;
   display: block;
   color: var(--muted);
   margin-top: 6px;
@@ -1478,13 +1478,13 @@ details label {
   border-top: 1px solid var(--line);
 }
 .activity-list time {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--teal);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .activity-list p {
-  font-size: 13px;
+  font-size: 14px;
   margin: 0;
 }
 .loading {
@@ -1611,7 +1611,7 @@ details label {
     font-size: 31px;
   }
   .metric-grid.three .metric > span {
-    font-size: 10px;
+    font-size: 14px;
   }
 }
 @media (max-width: 760px) {
@@ -1622,7 +1622,7 @@ details label {
     font-size: 23px;
   }
   .public-header .quiet-link {
-    font-size: 12px;
+    font-size: 14px;
   }
   .welcome-content {
     display: flex;
@@ -1657,7 +1657,7 @@ details label {
     width: 59px;
   }
   .bread-card > span {
-    font-size: 6px;
+    font-size: 14px;
   }
   .heart-card {
     left: 181px;
@@ -1694,7 +1694,7 @@ details label {
     font-size: 30px;
   }
   .welcome-values {
-    font-size: 10px;
+    font-size: 14px;
     gap: 23px;
     justify-content: center;
   }
@@ -1709,7 +1709,7 @@ details label {
   }
   .public-footer {
     padding: 28px;
-    font-size: 10px;
+    font-size: 14px;
   }
   .auth-layout {
     display: block;
@@ -1728,7 +1728,7 @@ details label {
     font-size: 30px;
   }
   .auth-card .eyebrow {
-    font-size: 9px;
+    font-size: 14px;
   }
   .product-layout {
     display: block;
@@ -1777,12 +1777,12 @@ details label {
     line-height: 1.15;
   }
   .screen-heading .eyebrow {
-    font-size: 8px;
+    font-size: 14px;
     letter-spacing: 1.5px;
     margin-bottom: 12px;
   }
   .screen-heading p {
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
   }
   .bottom-nav {
@@ -1804,7 +1804,7 @@ details label {
     flex-direction: column;
     gap: 5px;
     min-height: 48px;
-    font-size: 10px;
+    font-size: 14px;
     color: var(--muted);
     border-radius: 12px;
     padding: 4px 0;
@@ -1827,15 +1827,15 @@ details label {
     letter-spacing: -1.1px;
   }
   .feature-card p {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.7;
   }
   .feature-card .eyebrow {
-    font-size: 8px;
+    font-size: 14px;
     letter-spacing: 1.3px;
   }
   .feature-card .button {
-    font-size: 13px;
+    font-size: 14px;
   }
   .feature-illustration {
     min-width: 72px;
@@ -1866,7 +1866,7 @@ details label {
     flex-wrap: wrap;
   }
   .card-heading .tag {
-    font-size: 9px;
+    font-size: 14px;
   }
   .metric-grid {
     gap: 13px;
@@ -1878,7 +1878,7 @@ details label {
     font-size: 33px;
   }
   .metric > span {
-    font-size: 11px;
+    font-size: 14px;
   }
   .metric > svg {
     right: 16px;
@@ -1893,7 +1893,7 @@ details label {
     margin-bottom: 12px;
   }
   .metric-grid.three .metric > span {
-    font-size: 9px;
+    font-size: 14px;
   }
   .metric-grid.three .metric > strong {
     font-size: 28px;
@@ -1911,20 +1911,20 @@ details label {
     font-size: 16px;
   }
   .mission p {
-    font-size: 10px;
+    font-size: 14px;
   }
   .mission .eyebrow {
-    font-size: 7px;
+    font-size: 14px;
     letter-spacing: 1px;
   }
   .care-note {
-    font-size: 10px;
+    font-size: 14px;
   }
   .run-head h3 {
     font-size: 16px;
   }
   .run-head p {
-    font-size: 11px;
+    font-size: 14px;
   }
   .run-head {
     gap: 12px;
@@ -1937,7 +1937,7 @@ details label {
     margin: 20px 0;
   }
   .how-card p {
-    font-size: 12px;
+    font-size: 14px;
   }
   .dashboard-pair {
     grid-template-columns: 1fr;
@@ -1953,7 +1953,7 @@ details label {
     font-size: 40px;
   }
   .quantity-ticket > span {
-    font-size: 6px;
+    font-size: 14px;
   }
   .quantity-ticket > svg {
     width: 20px;
@@ -1966,10 +1966,10 @@ details label {
     font-size: 40px;
   }
   .request-overview small {
-    font-size: 7px;
+    font-size: 14px;
   }
   .request-state {
-    font-size: 11px;
+    font-size: 14px;
   }
   .support-card {
     padding: 23px 20px;
@@ -1979,16 +1979,16 @@ details label {
     font-size: 18px;
   }
   .support-card p {
-    font-size: 12px;
+    font-size: 14px;
   }
   .product-footer {
-    font-size: 9px;
+    font-size: 14px;
     margin-top: 30px;
     padding: 25px 0;
   }
   .back-link {
     margin: -10px 0 20px;
-    font-size: 11px;
+    font-size: 14px;
   }
   .detail-grid {
     gap: 20px;
@@ -2003,29 +2003,29 @@ details label {
     font-size: 19px;
   }
   .form-section-title p {
-    font-size: 11px;
+    font-size: 14px;
   }
   .info-box {
     padding: 15px 13px;
     gap: 11px;
   }
   .info-box strong {
-    font-size: 12px;
+    font-size: 14px;
   }
   .info-box small {
-    font-size: 10px;
+    font-size: 14px;
   }
   .checkbox-label {
-    font-size: 12px;
+    font-size: 14px;
   }
   .offer-quantity > strong {
     font-size: 55px;
   }
   .offer-quantity > div {
-    font-size: 13px;
+    font-size: 14px;
   }
   .offer-quantity small {
-    font-size: 10px;
+    font-size: 14px;
   }
   .route-card {
     padding: 0;
@@ -2040,10 +2040,10 @@ details label {
     gap: 9px;
   }
   .stop strong {
-    font-size: 11px;
+    font-size: 14px;
   }
   .stop small {
-    font-size: 9px;
+    font-size: 14px;
   }
   .stop b {
     font-size: 16px;
@@ -2061,7 +2061,7 @@ details label {
     font-size: 32px;
   }
   .collection-card p {
-    font-size: 13px;
+    font-size: 14px;
   }
   .badge {
     padding: 18px 14px;
@@ -2078,7 +2078,7 @@ details label {
     font-size: 16px;
   }
   .badge p {
-    font-size: 11px;
+    font-size: 14px;
   }
   .demo-content {
     padding: 20px 22px 45px;
@@ -2088,7 +2088,7 @@ details label {
     font-size: 39px;
   }
   .demo-content > p {
-    font-size: 13px;
+    font-size: 14px;
   }
   .demo-content .card {
     padding: 23px 18px;
@@ -2100,13 +2100,13 @@ details label {
     font-size: 20px;
   }
   .demo-page .quiet-link {
-    font-size: 10px;
+    font-size: 14px;
   }
   .auth-page .public-header {
     gap: 15px;
   }
   .auth-page .public-header .quiet-link {
-    font-size: 10px;
+    font-size: 14px;
   }
   .access-page {
     margin: 20px auto;
@@ -2122,7 +2122,7 @@ details label {
     gap: 15px;
   }
   .activity-list p {
-    font-size: 12px;
+    font-size: 14px;
   }
 }
 @media (max-width: 350px) {
@@ -2151,10 +2151,10 @@ details label {
     width: 37px;
   }
   .brand small {
-    font-size: 6px;
+    font-size: 14px;
   }
   .public-header .quiet-link {
-    font-size: 11px;
+    font-size: 14px;
   }
   .product-main {
     padding-left: 16px;
@@ -2195,17 +2195,17 @@ details label {
     gap: 12px;
   }
   .request-state {
-    font-size: 10px;
+    font-size: 14px;
   }
   .role-choice {
     gap: 10px;
     padding: 13px 10px;
   }
   .role-choice strong {
-    font-size: 12px;
+    font-size: 14px;
   }
   .role-choice small {
-    font-size: 9px;
+    font-size: 14px;
   }
   .auth-layout {
     padding: 10px 16px;
@@ -2254,13 +2254,13 @@ details label {
 }
 .explore-entry > h3 {
   margin: 8px 0 16px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .reviewer-info > summary {
   cursor: pointer;
   min-height: 44px;
   align-content: center;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: bold;
 }
 .product-footer,
@@ -2285,7 +2285,7 @@ details label {
 .browse-location { display: flex; gap: 12px; align-items: center; color: var(--teal); }
 .browse-location small { display: block; color: var(--muted); margin-top: 3px; }
 .filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 20px; background: var(--sage); border-radius: 16px; }
-.filter-grid label { margin: 0; font-size: 13px; min-width: 0; }
+.filter-grid label { margin: 0; font-size: 14px; min-width: 0; }
 .filter-grid select { margin-bottom: 0; background: var(--paper); font-size: 14px; }
 .list-heading, .section-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .list-heading h2, .section-toolbar p { margin: 0; }
@@ -2296,14 +2296,14 @@ details label {
 .food-card h3, .food-card h2 { font-size: 23px; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
 .food-card h3 a:hover, .card-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .food-card p { margin: 0; }
-.food-card-top, .food-card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; }
-.food-card-top .tag { font-size: 12px; }
+.food-card-top, .food-card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+.food-card-top .tag { font-size: 14px; }
 .availability { font-weight: bold; color: var(--teal); }
 .pack-contents { color: var(--ink); font-size: 16px; }
-.food-meta { display: grid; gap: 9px; color: var(--muted); font-size: 13px; }
+.food-meta { display: grid; gap: 9px; color: var(--muted); font-size: 14px; }
 .food-meta span { display: flex; gap: 8px; align-items: flex-start; }
 .food-meta svg { margin-top: 3px; }
-.allergen-preview { border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; }
+.allergen-preview { border-top: 1px solid var(--line); padding-top: 14px; font-size: 14px; }
 .food-card-bottom { margin-top: auto; }
 .dietary-label { color: var(--teal); font-weight: bold; }
 .card-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: bold; min-height: 44px; }
@@ -2311,23 +2311,23 @@ details label {
 .active-delivery .eyebrow { color: var(--lime); margin-bottom: 8px; }
 .active-delivery strong { display: block; font-size: 19px; }
 .active-delivery small { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
-.active-delivery .tag { background: #fdf9f3; font-size: 11px; }
+.active-delivery .tag { background: #fdf9f3; font-size: 14px; }
 .active-delivery:focus-visible, .current-stop :focus-visible { outline-color: var(--lime); }
 .detail-list { margin: 18px 0 24px; }
 .detail-list > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.detail-list dt { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+.detail-list dt { font-size: 14px; color: var(--muted); margin-bottom: 5px; }
 .detail-list dd { margin: 0; font-size: 16px; font-weight: bold; overflow-wrap: anywhere; }
 .detail-list dd small { display: block; font-weight: normal; margin-top: 5px; }
 .food-details .card > .tag { margin-bottom: 16px; }
 .reservation-panel { align-self: start; }
 .reservation-note { background: var(--sage); padding: 16px; border-radius: 12px; margin-top: 20px; }
 .reservation-note strong { font-size: 14px; }
-.reservation-note p { margin: 8px 0 0; font-size: 13px; }
+.reservation-note p { margin: 8px 0 0; font-size: 14px; }
 .field-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
 .field-pair label { min-width: 0; }
 .stock-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .stock-grid strong { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
-.stock-grid small { display: block; font-size: 11px; overflow-wrap: anywhere; color: var(--muted); }
+.stock-grid small { display: block; font-size: 14px; overflow-wrap: anywhere; color: var(--muted); }
 .delivery-main { display: grid; gap: 22px; align-content: start; min-width: 0; }
 .delivery-summary, .current-stop { padding: 28px; border-radius: 18px; background: var(--teal); color: var(--paper); }
 .delivery-summary h2, .current-stop h2 { font-size: 28px; }
@@ -2346,34 +2346,34 @@ details label {
 .volunteer-map-drawing { display: block; width: 100%; height: auto; }
 .map-heading { position: absolute; z-index: 1; top: 18px; left: 18px; right: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .map-kicker, .map-estimate { padding: 9px 12px; border-radius: 24px; background: var(--paper); color: var(--ink); box-shadow: 0 2px 8px #282f2410; }
-.map-kicker { font-size: 10px; font-weight: 700; letter-spacing: .1em; }
-.map-estimate { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
-.map-illustration-label { position: absolute; bottom: 22px; left: 16px; padding: 4px 8px; background: #fdf9f3ed; border-radius: 6px; font-size: 11px; color: var(--muted); }
+.map-kicker { font-size: 14px; font-weight: 700; letter-spacing: .1em; }
+.map-estimate { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; }
+.map-illustration-label { position: absolute; bottom: 22px; left: 16px; padding: 4px 8px; background: #fdf9f3ed; border-radius: 6px; font-size: 14px; color: var(--muted); }
 .map-trip-sheet { position: relative; margin-top: -12px; padding: 12px 24px 20px; border-radius: 22px 22px 0 0; background: var(--paper); }
 .map-sheet-handle { width: 36px; height: 4px; background: var(--line); border-radius: 4px; margin: 0 auto 20px; }
 .map-trip-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .map-trip-heading h2 { font-size: 22px; margin: 7px 0 20px; overflow-wrap: anywhere; }
-.map-trip-heading .eyebrow { font-size: 10px; color: var(--teal); }
-.map-load { display: inline-flex; gap: 6px; align-items: center; flex-shrink: 0; padding: 8px 10px; border-radius: 10px; background: var(--sage); font-size: 12px; font-weight: 700; }
+.map-trip-heading .eyebrow { font-size: 14px; color: var(--teal); }
+.map-load { display: inline-flex; gap: 6px; align-items: center; flex-shrink: 0; padding: 8px 10px; border-radius: 10px; background: var(--sage); font-size: 14px; font-weight: 700; }
 .map-stop-list { list-style: none; padding: 0; margin: 0; }
 .map-stop-list li:not(.map-stop-connector) { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: start; }
-.map-stop-icon { display: grid; place-items: center; width: 26px; height: 26px; background: var(--ink); color: var(--paper); border-radius: 50%; font-size: 11px; }
+.map-stop-icon { display: grid; place-items: center; width: 26px; height: 26px; background: var(--ink); color: var(--paper); border-radius: 50%; font-size: 14px; }
 .map-stop-icon.handoff { border-radius: 8px; background: var(--lime); color: var(--teal); }
 .map-stop-list strong { display: block; font-size: 14px; overflow-wrap: anywhere; }
-.map-stop-list p { margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
-.map-stop-time { text-align: right; font-size: 12px; font-weight: 700; }
-.map-stop-time small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; font-weight: 400; }
+.map-stop-list p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.map-stop-time { text-align: right; font-size: 14px; font-weight: 700; }
+.map-stop-time small { display: block; margin-top: 5px; color: var(--muted); font-size: 14px; font-weight: 400; }
 .map-stop-connector { display: flex; width: 26px; justify-content: center; color: var(--muted); margin: 6px 0; }
-.map-trip-note { border-top: 1px solid var(--line); margin: 18px 0 0; padding-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.map-trip-note { border-top: 1px solid var(--line); margin: 18px 0 0; padding-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .tracking-map { width: 100%; max-width: 760px; }
-.tracking-vehicle { margin: -8px 0 20px; color: var(--muted); font-size: 13px; }
+.tracking-vehicle { margin: -8px 0 20px; color: var(--muted); font-size: 14px; }
 .tracking-destination { display: flex; align-items: flex-start; gap: 12px; }
 .tracking-destination > svg { flex-shrink: 0; color: var(--teal); }
 .tracking-destination strong { font-size: 15px; overflow-wrap: anywhere; }
-.tracking-destination p { margin: 4px 0 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.tracking-destination p { margin: 4px 0 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
 @media (max-width: 480px) {
   .map-heading { top: 12px; left: 12px; right: 12px; gap: 6px; }
-  .map-kicker, .map-estimate { padding: 7px 8px; font-size: 10px; }
+  .map-kicker, .map-estimate { padding: 7px 8px; font-size: 14px; }
   .volunteer-map-drawing { min-height: 235px; }
   .map-trip-sheet { padding: 12px 16px 18px; }
   .map-trip-heading { flex-wrap: wrap; margin-bottom: 16px; }
@@ -2404,7 +2404,7 @@ details label {
 .delivery-list { display: grid; gap: 12px; }
 .delivery-choice { display: grid; gap: 6px; width: 100%; text-align: left; padding: 16px; border: 2px solid #DEDED1; border-radius: 16px; background: #FDF9F3; color: #282F24; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
 .delivery-choice[aria-pressed="true"] { border-color: #174D45; background: #E6ECDE; }
-.delivery-choice span { font-size: .9rem; }
+.delivery-choice span { font-size: 1rem; }
 
 @media (max-width: 760px) { .bottom-nav.donor-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
@@ -2416,4 +2416,122 @@ details label {
 .offer-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .offer-actions .button { width: auto; margin: 0; min-height: 44px; }
 .offer-stock-summary { color: var(--teal); }
-.pickup-count { display: inline-grid; place-items: center; min-width: 20px; min-height: 20px; padding: 1px 5px; border-radius: 12px; background: var(--teal); color: var(--paper); font-size: 11px; line-height: 1.2; }
+.pickup-count { display: inline-grid; place-items: center; min-width: 20px; min-height: 20px; padding: 1px 5px; border-radius: 12px; background: var(--teal); color: var(--paper); font-size: 14px; line-height: 1.2; }
+
+/* Mobile task hierarchy: readable content, compact summaries, actions before maps. */
+[hidden] { display: none !important; }
+body { line-height: 1.5; }
+p, .food-card p, .current-stop p, .delivery-summary p { font-size: 16px; }
+.eyebrow { font-size: 12px; letter-spacing: .06em; margin-bottom: 8px; }
+.brand small { font-size: 12px; letter-spacing: .08em; margin-top: 4px; }
+.button, label, .detail-list dt, .timeline strong, .card-link { font-size: 16px; }
+.fine-print, .field-hint, .muted, .timeline small, .food-meta, .detail-list dd small { font-size: 14px; }
+.tag { font-size: 13px; }
+.screen-heading { margin-bottom: 24px; }
+.screen-heading h1 { font-size: 32px; letter-spacing: -1px; }
+.screen-heading p { font-size: 16px; }
+.card p:last-child, .delivery-summary p:last-child { margin-bottom: 0; }
+.welcome-content { max-width: 1020px; gap: 64px; padding-top: 36px; }
+.welcome-story > h1 { font-size: 52px; letter-spacing: -2px; }
+.welcome-story > p { font-size: 18px; }
+.welcome-actions { padding: 28px; }
+.welcome-actions > h2 { font-size: 24px; }
+.explore-entry { margin: 0 0 24px; padding: 0; border: 0; }
+.explore-entry > h3 { font-size: 16px; margin-bottom: 16px; }
+.role-choice strong { font-size: 17px; }
+.role-choice small { font-size: 14px; }
+.role-choice { min-height: 80px; }
+.welcome-actions > .button.primary { display: flex; }
+.role-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.role-pills button { font-size: 14px; overflow-wrap: anywhere; }
+.browse-content { gap: 20px; }
+.browse-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.browse-toolbar > span { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.browse-toolbar .button { width: auto; min-width: 104px; margin: 0; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-chips button { background: var(--sage); padding: 10px 14px; min-height: 44px; border-radius: 24px; font-size: 14px; }
+.compact-delivery { padding: 16px 20px; }
+.compact-delivery .eyebrow { display: none; }
+.compact-delivery strong { font-size: 16px; }
+.food-meta, .allergen-preview { font-size: 15px; }
+.food-card { gap: 12px; }
+.food-card h2, .food-card h3 { font-size: 24px; }
+.detail-list { margin: 16px 0 20px; }
+.detail-list dd { font-weight: 600; }
+.field-hint { margin: -14px 0 20px; }
+.optional { font-size: 14px; font-weight: normal; color: var(--muted); }
+.field-error { display: block; color: #743d2a; font-size: 14px; font-weight: normal; margin-top: 8px; }
+[aria-invalid="true"] { border: 2px solid #743d2a !important; }
+.offer-section { padding-top: 24px; margin-top: 24px; border-top: 1px solid var(--line); }
+.offer-section legend, .handoff-feedback legend { font-size: 20px; font-weight: bold; padding-right: 12px; }
+.offer-section label:first-of-type { margin-top: 12px; }
+.checkbox-label { font-size: 16px; min-height: 48px; align-items: center; padding: 8px 0; }
+.checkbox-label > input { width: 24px; height: 24px; margin: 0; }
+.volunteer-workspace { max-width: 760px; }
+.delivery-support { margin: 0; }
+.delivery-support summary { font-size: 16px; min-height: 44px; align-content: center; }
+.delivery-support label { margin-top: 12px; }
+.delivery-support p { font-size: 14px; }
+.delivery-main > .button { margin-top: 0; }
+.current-stop .button.secondary { color: var(--paper); border-color: var(--paper); }
+.current-stop .button.secondary:hover { background: #ffffff15; }
+.reset-dialog { width: min(480px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 24px; }
+.reset-dialog::backdrop { background: #282f2477; }
+.reset-dialog p { font-size: 16px; }
+.handoff-feedback { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 24px; }
+.feedback-options { display: flex; gap: 12px; margin-top: 12px; }
+.feedback-options label { margin: 0; display: flex; gap: 10px; align-items: center; padding: 12px 20px; min-height: 48px; border: 1px solid #75836a; border-radius: 10px; }
+.feedback-options input { width: 20px; height: 20px; accent-color: var(--teal); }
+@media (max-width: 760px) {
+  .public-header { padding: 16px 20px; }
+  .welcome-content { padding: 12px 20px 28px; gap: 20px; }
+  .welcome-story > h1 { font-size: 36px; letter-spacing: -1px; margin: 8px 0 12px; }
+  .welcome-story > p { font-size: 16px; margin-bottom: 0; }
+  .welcome-actions { padding: 20px; margin: 0; }
+  .welcome-actions > h2 { display: none; }
+  .role-choice { padding: 12px; }
+  .product-main { padding: 24px 20px calc(120px + env(safe-area-inset-bottom)); }
+  .screen-heading h1 { font-size: 28px; }
+  .screen-heading .eyebrow { display: none; }
+  .screen-heading p { font-size: 16px; }
+  .bottom-nav { padding-left: 8px; padding-right: 8px; }
+  .bottom-nav a { font-size: 13px; min-height: 56px; gap: 4px; line-height: 1.25; justify-content: center; }
+  .bottom-nav a > span { text-align: center; overflow-wrap: anywhere; }
+  .browse-toolbar { align-items: center; gap: 8px; }
+  .browse-toolbar > span { font-size: 14px; }
+  .filter-grid { grid-template-columns: minmax(0, 1fr); }
+  .filter-grid label { font-size: 16px; }
+  .card, .food-card { padding: 20px; }
+  .volunteer-map { padding: 0; }
+  .delivery-summary, .current-stop { padding: 20px; }
+  .delivery-summary h2, .current-stop h2 { font-size: 26px; }
+  .metric-grid.three { grid-template-columns: minmax(0, 1fr); }
+  .metric-grid.three .metric { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 16px; }
+  .metric-grid.three .metric > svg { display: none; }
+  .metric-grid.three .metric > strong { grid-column: 2; grid-row: 1; font-size: 28px; }
+  .metric-grid.three .metric > span { grid-column: 1; grid-row: 1; font-size: 16px; margin: 0; }
+}
+@media (max-width: 350px) {
+  .product-main { padding-left: 16px; padding-right: 16px; }
+  .field-pair { grid-template-columns: minmax(0, 1fr); }
+  .brand small { display: none; }
+}
+
+.timeline > li:not([aria-current="step"]) small { display: none; }
+@media (max-width: 760px) {
+  .profile-button { width: 48px; height: 48px; }
+  .field-pair { grid-template-columns: minmax(0, 1fr); }
+  .bottom-nav .pickup-count { min-width: 18px; min-height: 18px; padding: 1px 4px; font-size: 12px; }
+}
+
+.stop > div { min-width: 0; flex: 1; }
+.stop strong, .stop small, .current-stop h2, .current-stop p, .delivery-summary h2, .delivery-summary p, .setting-row, .profile-card p { overflow-wrap: anywhere; }
+.stop b { flex-shrink: 0; }
+.map-sheet-handle { display: none; }
+
+.profile-content { display: grid; gap: 24px; }
+.saved-places { display: grid; gap: 16px; margin: 20px 0; }
+.saved-place { padding-bottom: 20px; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+.saved-place h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.saved-place p { margin: 8px 0 16px; }
+.place-form { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }

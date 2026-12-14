@@ -19,17 +19,17 @@ import { roles, type Role } from "@/demo/accounts";
 export const roleDetails = {
   donor: {
     title: "Donor",
-    description: "Give surplus a second table.",
+    description: "Share surplus food.",
     icon: Package,
   },
   volunteer: {
     title: "Volunteer",
-    description: "Make the connection happen.",
+    description: "Collect and deliver food.",
     icon: Route,
   },
   recipient: {
     title: "Recipient",
-    description: "Find what works for you.",
+    description: "Find food for your household.",
     icon: HandHeart,
   },
 };
@@ -107,41 +107,11 @@ export function Welcome() {
       </header>
       <main className="welcome-content">
         <div className="welcome-story">
-          <span className="eyebrow">ONE NEIGHBOURHOOD. MORE POSSIBILITY.</span>
-          <h1>
-            Good food.
-            <br />
-            Another table.
-            <br />
-            <em>A shared evening.</em>
-          </h1>
-          <p>
-            A little surplus and a little time can bring a community together.
-            Let’s make the next handoff a thoughtful one.
-          </p>
-          <Link href="/register" className="button primary welcome-start">
-            Get started <ArrowRight size={18} />
-          </Link>
-          <WelcomeArt />
-          <div className="welcome-values">
-            <span>
-              <Check size={15} /> Shared with care
-            </span>
-            <span>
-              <Check size={15} /> Community first
-            </span>
-          </div>
+          <h1>Good food.<br /><em>Worth sharing.</em></h1>
+          <p>Share food, make a delivery or find what you need.</p>
         </div>
         <div className="welcome-actions">
-          <span className="eyebrow">WELCOME TO FOOD RELAY</span>
-          <h2>Small acts start here.</h2>
-          <p>Join your Colombo community, in a way that works for you.</p>
-          <Link href="/register" className="button primary">
-            Get started <ArrowRight size={18} />
-          </Link>
-          <Link href="/login" className="button secondary">
-            I already have an account <ArrowRight size={18} />
-          </Link>
+          <h2>Choose how to take part</h2>
           <section className="explore-entry" aria-labelledby="explore-heading">
             <h3 id="explore-heading">Explore without signing up</h3>
             <fieldset disabled={!ready}>
@@ -149,6 +119,13 @@ export function Welcome() {
               <RoleChoices onChoose={start} />
             </fieldset>
           </section>
+          <Link href="/register" className="button primary">
+            Get started <ArrowRight size={18} />
+          </Link>
+          <Link href="/login" className="button secondary">
+            Sign in <ArrowRight size={18} />
+          </Link>
+
         </div>
       </main>
       <footer className="public-footer">
@@ -242,7 +219,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
                 <label>
                   Display name
                   <input
-                    autoComplete="off"
+                    autoComplete="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Neighbourhood Bakery"
@@ -272,7 +249,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
               Email address
               <input
                 type="email"
-                autoComplete="off"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={

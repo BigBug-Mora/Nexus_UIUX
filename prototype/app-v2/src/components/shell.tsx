@@ -1,16 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
   ChartNoAxesColumn,
-  LogOut,
   Package,
   Route,
-  Settings2,
   UserRound,
-  Users,
   HandHeart,
 } from "lucide-react";
 import { useDemo } from "@/demo/provider";
@@ -22,18 +18,18 @@ export const navigation = {
     { label: "Offers", screen: "home", icon: Package },
     { label: "Deliveries", screen: "deliveries", icon: Route },
     { label: "Impact", screen: "impact", icon: ChartNoAxesColumn },
-    { label: "Account", screen: "account", icon: UserRound },
+    { label: "Profile", screen: "profile", icon: UserRound },
   ],
   volunteer: [
     { label: "Available", screen: "home", icon: HandHeart },
     { label: "My deliveries", screen: "deliveries", icon: Route },
     { label: "Impact", screen: "impact", icon: ChartNoAxesColumn },
-    { label: "Account", screen: "account", icon: UserRound },
+    { label: "Profile", screen: "profile", icon: UserRound },
   ],
   recipient: [
     { label: "Browse", screen: "home", icon: HandHeart },
     { label: "My deliveries", screen: "delivery", icon: Package },
-    { label: "Account", screen: "account", icon: UserRound },
+    { label: "Profile", screen: "profile", icon: UserRound },
   ],
 };
 export const url = (role: Role, screen = "home") =>
@@ -87,7 +83,7 @@ export function Shell({
   const selectedDelivery = state.deliveries.find(d => d.id === deliveryId);
   const volunteerAvailable = role === "volunteer" && screen === "delivery" && selectedDelivery?.status === "reserved";
   const detailPage = screen === "delivery" && (role !== "recipient" || deliveryId !== undefined);
-  const activeScreen = detailPage && role !== "recipient" ? volunteerAvailable ? "home" : "deliveries" : ["new", "edit", "offers", "runs", "food", "request"].includes(screen) ? "home" : screen === "activity" ? "account" : screen;
+  const activeScreen = detailPage && role !== "recipient" ? volunteerAvailable ? "home" : "deliveries" : ["new", "edit", "offers", "runs", "food", "request"].includes(screen) ? "home" : ["activity", "account"].includes(screen) ? "profile" : screen;
   const backScreen = detailPage ? role === "recipient" ? "delivery" : volunteerAvailable ? "home" : "deliveries" : "home";
   const backLabel = detailPage ? volunteerAvailable ? "Available" : role === "donor" ? "Deliveries" : "My deliveries" : role === "recipient" ? "Browse" : role === "donor" ? "Offers" : "Available";
   return (
@@ -147,8 +143,8 @@ export function Shell({
             </span>
             <Link
               className="profile-button"
-              aria-label="Open account"
-              href={url(role, "account")}
+              aria-label="Open profile"
+              href={url(role, "profile")}
             >
               {account.name.slice(0, 1).toUpperCase()}
             </Link>
@@ -202,59 +198,5 @@ export function Shell({
         </div>
       </div>
     </>
-  );
-}
-export function AccountPage({ role }: { role: Role }) {
-  const { account, logout } = useDemo();
-  const router = useRouter();
-  return (
-    <div className="narrow-content">
-      <section className="card profile-card">
-        <span className="large-avatar">{account?.name[0]}</span>
-        <h2>{account?.name}</h2>
-        <p>{account?.email}</p>
-        <span className="tag">{roleDetails[role].title}</span>
-      </section>
-      <section className="card">
-        <h2>Your community</h2>
-        <div className="setting-row">
-          <div>
-            <strong>Colombo neighbourhood</strong>
-            <small>Pettah → Maradana catchment</small>
-          </div>
-          <Users size={20} />
-        </div>
-        <div className="setting-row">
-          <div>
-            <strong>Language</strong>
-            <small>English</small>
-          </div>
-          <Settings2 size={20} />
-        </div>
-        <Link className="setting-row" href={url(role, "activity")}>
-          <div>
-            <strong>Evening activity</strong>
-            <small>Review confirmed updates and timestamps</small>
-          </div>
-          <ArrowRight size={18} />
-        </Link>
-        <Link className="setting-row" href={url(role, "impact")}>
-          <div>
-            <strong>Community impact</strong>
-            <small>Recipient-confirmed deliveries and recognition</small>
-          </div>
-          <ChartNoAxesColumn size={20} />
-        </Link>
-      </section>
-      <button
-        className="button text"
-        onClick={() => {
-          logout();
-          router.push("/login");
-        }}
-      >
-        <LogOut size={17} /> Sign out
-      </button>
-    </div>
   );
 }

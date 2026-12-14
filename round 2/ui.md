@@ -6,9 +6,9 @@
 
 Recipients never choose a meeting-time window; arrival estimates appear after volunteer acceptance.
 
-Recipient: Browse → food details → quantity/public point → review/reserve → delivery tracking → actual receipt. Use text-only food cards without photos, representative images or placeholders. Cards show name, pack contents/unit, availability, area, relevant window and dietary/allergen details. Keep active delivery accessible. A request first waits for donor confirmation with its quantity held. The donor ticks that the exact packs are ready and confirms pickup readiness before volunteers can accept. Keep this separate from the physical pickup handover check.
+Recipient: Browse → food details → quantity/delivery location → review/reserve → delivery tracking → actual receipt. Use text-only food cards without photos, representative images or placeholders. Cards show name, pack contents/unit, availability, area, relevant window and dietary/allergen details. Keep active delivery accessible. A request first waits for donor confirmation with its quantity held. The donor ticks that the exact packs are ready and confirms pickup readiness before volunteers can accept. Keep this separate from the physical pickup handover check.
 
-Donor: Offers / Deliveries / Impact / Account, with Share food prominent. Keep publishing and stock quantities in Offers; group Deliveries into Needs your confirmation / Awaiting volunteer / Active deliveries / Past deliveries. Keep exact stages on the delivery cards, with no redundant attention banners inside the list. A delivery card opens a dedicated details page for status, pickup checks and outcomes, with Back to Deliveries. Keep the next action above the pickup map and show delivery progress in full without a dropdown. Volunteer: Available / My deliveries / Impact / Account. Keep available reservations separate from active/past accepted handoffs. Recipient navigation: Browse / My deliveries / Account, with Active/Past sections inside My deliveries. For both, selecting a card opens a dedicated delivery page with its existing map and next action; Back returns to the list. No named-volunteer ranking or recipient ranking.
+Donor: Offers / Deliveries / Impact / Profile, with Share food prominent. Keep publishing and stock quantities in Offers; group Deliveries into Needs your confirmation / Awaiting volunteer / Active deliveries / Past deliveries. Keep exact stages on the delivery cards, with no redundant attention banners inside the list. A delivery card opens a dedicated details page for status, pickup checks and outcomes, with Back to Deliveries. Keep the next action above the pickup map and show delivery progress in full without a dropdown. Volunteer: Available / My deliveries / Impact / Profile. Keep available reservations separate from active/past accepted handoffs. Recipient navigation: Browse / My deliveries / Profile, with Active/Past sections inside My deliveries. For both, selecting a card opens a dedicated delivery page with its existing map and next action; Back returns to the list. No named-volunteer ranking or recipient ranking.
 
 ## Palette
 
@@ -30,6 +30,8 @@ The palette originated in earlier concept work. The current product specificatio
 
 ## Components and layout
 
+14 December polish: task text is 16px, supporting text at least 14px, mobile navigation 13px, and interactive targets at least 44px. Keep current actions ahead of maps, filters collapsed with removable selections, factual new-offer fields empty, errors beside fields and consequential actions in labelled confirmation dialogs. Feedback offers Yes/No with an optional comment.
+
 Use Trebuchet MS with Arial/system fallbacks. Prioritise readable food names, quantities, units, times, status and the next action. Use a 4/8px spacing rhythm, 16–20px phone gutters, comfortable card padding and large labelled controls. Aim for at least 44px touch targets. Keep essential information as text.
 
 Use responsive normal-flow layouts from 320px phones to desktop, labelled bottom navigation and a desktop sidebar. No fixed phone canvas or clipped scrolling. Bottom navigation must not obscure the final content. Let enlarged/translated text wrap.
@@ -42,9 +44,9 @@ Keep semantic controls, visible keyboard focus, meaningful headings, clear statu
 
 Show ingredients/allergens and packaging/storage details before reservation. Dietary preference labels do not certify allergy safety. Show reduced available quantity before acceptance; never silently reduce a confirmed reservation. Keep decline/cancellation, unsuitable-food refusal and problem reporting accessible without score penalties.
 
-Do not expose recipient names, home addresses or hardship rankings. Reveal exact fictional public-point directions only to the recipient and assigned volunteer. Recognition is secondary and follows actual receipt; no speed/volume incentives.
+Do not expose recipient names or hardship rankings. Recipients enter an exact delivery address or meeting place and optional directions. Volunteers see the destination before acceptance; donor screens omit it. Recognition is secondary and follows actual receipt; no speed/volume incentives.
 
-## Account and reviewer entry
+## Profile and reviewer entry
 
 Use normal account labels and concise task wording. All three roles are immediately visible under Explore without signing up. Keep role switching/reset and prototype limitations in /demo Reviewer tools, linked quietly in footers. Any valid email domain is allowed for browser-local accounts. Avoid repeated demo disclosures on task pages while preserving food checks, privacy, estimated times and honest failure outcomes.
 

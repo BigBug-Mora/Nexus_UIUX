@@ -11,6 +11,9 @@ import { seed, restore, reduce, STORAGE_KEY, type State, type Action } from "./m
 import {
   demoAccounts,
   demoPassword,
+  mergedAccounts,
+  profileError,
+  type ProfileDetails,
   isEmail,
   passwordDigest,
   restoreAccounts,
@@ -24,6 +27,7 @@ type Store = {
   notice: string;
   act: (a: Action) => void;
   login: (email: string, password: string) => Promise<Account | null>;
+  updateProfile: (details: ProfileDetails) => Promise<string | null>;
   register: (
     name: string,
     email: string,
@@ -67,7 +71,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         setAccounts(custom);
         const email = sessionStorage.getItem("food-relay-v2-session");
         setAccount(
-          [...demoAccounts, ...custom].find((a) => a.email === email) || null,
+          mergedAccounts(custom).find((a) => a.email === email) || null,
         );
       } catch {
         setNotice(
@@ -93,16 +97,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   }, [state, accounts, account, ready]);
   async function login(email: string, password: string) {
     const canonical = email.trim().toLowerCase();
-    const demo = demoAccounts.find((a) => a.email === canonical);
-    if (demo && password === demoPassword) {
-      setAccount(demo);
-      return demo;
-    }
-    const custom = accounts.find((a) => a.email === canonical);
-    if (custom && custom.digest === (await passwordDigest(password))) {
-      setAccount(custom);
-      return custom;
-    }
+    const found = mergedAccounts(accounts).find(a => a.email === canonical);
+    if (found && (found.digest ? found.digest === await passwordDigest(password) : password === demoPassword)) { setAccount(found); return found; }
     return null;
   }
   async function register(
@@ -117,7 +113,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     if (!isEmail(email)) return "Enter a valid email address.";
     if (password.length < 8)
       return "Use at least 8 characters for your password.";
-    if ([...demoAccounts, ...accounts].some((a) => a.email === email))
+    if (mergedAccounts(accounts).some((a) => a.email === email))
       return "An account with this email already exists. Sign in.";
     const next = {
       name: name.trim(),
@@ -130,7 +126,19 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     return null;
   }
   function enterDemo(role: Role) {
-    setAccount(demoAccounts.find((a) => a.role === role)!);
+    const original = demoAccounts.find(a => a.role === role)!;
+    setAccount(accounts.find(a => a.originalDemoEmail === original.email) || original);
+  }
+  async function updateProfile(details: ProfileDetails) {
+    if (!account) return "Sign in to edit your profile.";
+    const error = profileError(details);
+    if (error) return error;
+    const email = details.email.trim().toLowerCase();
+    if (mergedAccounts(accounts).some(a => a.email === email && a.email !== account.email)) return "This email address is already in use.";
+    const next: Account = { ...account, ...details, name: details.name.trim(), email, phone: details.phone.trim(), savedPlaces: details.savedPlaces.map(p => ({ ...p, label: p.label.trim(), address: p.address.trim(), directions: p.directions.trim() })), digest: account.digest || await passwordDigest(demoPassword), originalDemoEmail: account.originalDemoEmail || (!account.digest ? demoAccounts.find(a => a.email === account.email)?.email : undefined) };
+    setAccounts(current => [...current.filter(a => a.email !== account.email && (!next.originalDemoEmail || a.originalDemoEmail !== next.originalDemoEmail)), next]);
+    setAccount(next);
+    return null;
   }
   function reset(exception = false, samples = false) {
     let next = samples ? sampleActivity() : seed();
@@ -153,6 +161,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         act: (a) => setState((s) => reduce(s, a)),
         login,
         register,
+        updateProfile,
         enterDemo,
         logout: () => setAccount(null),
         reset,

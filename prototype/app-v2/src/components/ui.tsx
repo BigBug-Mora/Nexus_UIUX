@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { type State, time, matches, currentListing, handoffPoint } from "@/demo/model";
+export const packCount = (quantity: number) => `${quantity} ${quantity === 1 ? "pack" : "packs"}`;
 export function Brand() {
   return (
     <Link className="brand" href="/" aria-label="Food Relay welcome">
@@ -91,7 +92,7 @@ export function Status({ state }: { state: State }) { return <Tag>{deliveryStatu
 export function Progress({ state }: { state: State }) {
   const steps = ["Waiting for donor confirmation", "Finding a volunteer", "Volunteer assigned", "Pickup checked", "Food collected", "Arrived", "Receipt confirmed"];
   const index = {available:-1,pending_donor:0,reserved:1,assigned:2,ready:3,transit:4,arrived:5,received:6,closed:-1,rejected:-1}[state.status];
-  return <ol className="timeline">{steps.map((label,i)=><li key={label} className={i<=index ? "done" : ""} aria-current={i===index ? "step" : undefined}><span>{i<index ? <Check size={14} /> : i+1}</span><div><strong>{label}</strong><small>{["Requested packs held; donor must confirm they are ready", "Donor confirmed readiness; delivery not yet confirmed", "Volunteer accepted; estimated arrival available", "Donor checked the physical handover", "Volunteer confirmed collection", "Waiting for the recipient to check food", "Actual received quantity recorded"][i]}</small></div></li>)}</ol>;
+  return <ol className="timeline">{steps.map((label,i)=><li key={label} className={i<=index ? "done" : ""} aria-current={i===index ? "step" : undefined}><span>{i<index ? <Check size={14} /> : i+1}</span><div><strong>{label}</strong><small>{["Packs held until the donor confirms.", "Food ready. Waiting for a volunteer.", "Volunteer accepted. Arrival estimate available.", "Donor checked the food.", "Volunteer collected your food.", "Check your food before confirming.", "Received quantity recorded."][i]}</small></div></li>)}</ol>;
 }
 export function Mission({
   href,
@@ -129,9 +130,9 @@ export function RunSummary({ state }: { state: State }) {
   if (!food || !match) return null;
   const privateDetails = ["assigned", "ready", "transit", "arrived"].includes(state.status);
   return <>
-    <div className="run-head"><div><h3>{food.name}</h3><p>{state.request.quantity} packs · {food.contents}</p></div></div>
+    <div className="run-head"><div><h3>{food.name}</h3><p>{packCount(state.request.quantity)} · {food.contents}</p></div></div>
     <div className="stop"><MapPin size={18} aria-hidden="true" /><div><strong>{food.donor} · {food.area}</strong><small>{privateDetails ? food.pickupPoint + " · " : ""}Pickup {time(food.pickupStart)}–{time(food.pickupEnd)}</small></div><b>{time(match.pickup)}<small>Est.</small></b></div>
-    <div className="stop"><MapPin size={18} aria-hidden="true" /><div><strong>Public handoff · {point.area}</strong><small>{privateDetails ? point.name + " · " : "Exact public point available after assignment · "}Estimated arrival {time(match.arrival)}</small></div><b>{time(match.arrival)}<small>ETA</small></b></div>
+    <div className="stop"><MapPin size={18} aria-hidden="true" /><div><strong>Delivery · {point.name}{point.area ? ", " + point.area : ""}</strong><small>{point.directions}{point.directions ? " · " : ""}Estimated arrival {time(match.arrival)}</small></div><b>{time(match.arrival)}<small>ETA</small></b></div>
   </>;
 }
 export function CareNote() {
@@ -147,7 +148,7 @@ export function RouteArt() {
       <svg
         viewBox="0 0 600 230"
         role="img"
-        aria-label="Illustrative route between donor pickup and recipient handoff; follow the text directions"
+        aria-label="Illustrative delivery route; follow the text directions"
       >
         <rect width="600" height="230" fill="#e6ecde" />
         <path d="M0 0h140q90 110-50 180H0" fill="#c6dcd6" />
