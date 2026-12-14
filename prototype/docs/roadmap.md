@@ -4,6 +4,8 @@
 
 ## Current implementation
 
+- [x] Documented AI scope in [AI features](../../round%202/ai-features.md): recipient food-finding chat and volunteer delivery recommendations, existing rule-based foundation, simulation disclosures and excluded ideas. This records planning only; chat and recommendation ranking are not implemented. Donor listing assistance remains an optional discussed addition.
+
 - [x] UI-only location picker in recipient reservation, donor pickup and Profile: saved-place cards recall address/directions, current-location/map controls open an illustrated local selector with searchable saved/meeting places and confirm/cancel, and inline Save this place supports Home/Work/custom plus a default. Existing account validation and persistence are reused; default recipient prefill and immutable delivery addresses remain. Volunteer Open in Maps opens a local current-stop preview. No external maps, geolocation, navigation or permissions are connected; Reviewer tools documents this. Production build including TypeScript passed, and runtime inspection verified saved-place restoration, duplicate Home rejection and single-default validation. Browser visual/interaction review remains unverified: Chrome state capture reported a minimized window and the existing local preview is inaccessible.
 
 - [x] Restored the original WelcomeArt graphic beneath the desktop welcome introduction, reusing its existing artwork and styling unchanged. Kept the compact mobile welcome at 760px and below. Production build including TypeScript passed; visual review remains unverified because of the existing local-preview access issue.
