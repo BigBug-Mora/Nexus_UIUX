@@ -1,4 +1,4 @@
-import { reduce, seed, type Action, type State, type Status } from "./model";
+import { reduce, seed, totals, deliveryFit, plannedHandoff, type Action, type State, type Status } from "./model";
 
 // Working fictional activity for the prototype, shared by all three roles.
 function legacyActivity(): State {
@@ -54,4 +54,27 @@ export function isUntouchedPreviousActivity(state: State): boolean {
     const clean = (key: string, value: unknown) => key === "volunteerId" ? undefined : value;
     return state.now === previous.now && JSON.stringify(state.listings) === JSON.stringify(previous.listings)
         && JSON.stringify(state.deliveries, clean) === JSON.stringify(previous.deliveries, clean);
+}
+
+// One-time population for existing review sessions; never replaces a working record.
+export function addPendingDonorRequest(state: State): State {
+    if (state.deliveries.some(d => d.status === "pending_donor")) return state;
+    if (state.deliveries.some(d => d.reservationKey === "donor-request-population-v1")) return state;
+    const now = state.now;
+    let prepared = state;
+    let listing = state.listings.find(l => {
+        const window = plannedHandoff(state, l, "library");
+        return !l.closed && l.pickupEnd - 10 > now && totals(state, l.id).remaining >= 2
+            && deliveryFit(state, l, 2, "library", window.start, window.end).eligible;
+    });
+    if (!listing && state.listings.length < 12 && now < 1160) {
+        const start = Math.min(1140, Math.max(1100, now + 5));
+        const food = { ...seed().listings[1], name: "Fresh vegetable packs", quantity: 6, pickupStart: start, pickupEnd: Math.min(1170, Math.max(start + 20, now + 25)) };
+        prepared = reduce(state, { type: "offer", listing: food });
+        listing = prepared.listings.at(-1);
+    }
+    if (!listing) return state;
+    const next = reduce(prepared, { type: "reserve", listingId: listing.id, quantity: 2, pointId: "library", reviewed: true, reservationKey: "donor-request-population-v1" });
+    if (!next.deliveries.some(d => d.reservationKey === "donor-request-population-v1")) return state;
+    return state.deliveryId ? reduce(next, { type: "select-delivery", id: state.deliveryId }) : next;
 }

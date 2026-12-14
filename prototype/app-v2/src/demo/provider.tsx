@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { sampleActivity, isUntouchedPreviousActivity } from "./sample-activity";
+import { sampleActivity, isUntouchedPreviousActivity, addPendingDonorRequest } from "./sample-activity";
 import { seed, restore, reduce, STORAGE_KEY, type State, type Action } from "./model";
 import {
   demoAccounts,
@@ -55,7 +55,9 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         const loadSamples = !saved || isUntouchedPreviousActivity(restored) || (untouched && !localStorage.getItem(ACTIVITY_INITIALIZED_KEY));
         const populated = sampleActivity();
         const upgraded = { ...populated, listings: [...populated.listings, ...restored.listings.filter(l => !populated.listings.some(p => p.id === l.id))] };
-        setState(loadSamples ? restored.deliveryId ? reduce(upgraded, { type: "select-delivery", id: restored.deliveryId }) : upgraded : restored);
+        const current = loadSamples ? restored.deliveryId ? reduce(upgraded, { type: "select-delivery", id: restored.deliveryId }) : upgraded : restored;
+        setState(localStorage.getItem("food-relay-donor-request-populated-v1") ? current : addPendingDonorRequest(current));
+        localStorage.setItem("food-relay-donor-request-populated-v1", "true");
         localStorage.setItem(ACTIVITY_INITIALIZED_KEY, "true");
         if (!saved && localStorage.getItem("food-relay-v2-direct-state"))
           setNotice("Food browsing has been updated. Start a new reservation; your saved accounts are kept.");

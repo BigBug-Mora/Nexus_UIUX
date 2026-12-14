@@ -103,13 +103,13 @@ export function deliveryFit(s: State, listing: Listing, quantity: number, pointI
         reasons.push(`The volunteer's carrier holds up to ${s.vehicle} packs`);
     if (pickup > listing.pickupEnd)
         reasons.push("The volunteer cannot reach pickup before it closes");
-    if (!point || !Number.isInteger(start) || !Number.isInteger(end) || start < 1070 || end > 1140 || start >= end || arrival < start || arrival > end)
+    if (!point || !Number.isInteger(start) || !Number.isInteger(end) || start < 1070 || end > 1200 || start >= end || arrival < start || arrival > end)
         reasons.push("Estimated arrival falls outside the supported delivery period");
     return { name: "Nimali", vehicle: "Motorcycle · insulated carrier", load: s.vehicle, pickup, arrival, buffer: end - arrival, reasons, eligible: reasons.length === 0 };
 }
 export function plannedHandoff(s: State, listing: Listing, pointId: PointId) {
-    const arrival = deliveryFit(s, listing, 1, pointId, 1070, 1140).arrival;
-    return { start: Math.max(1070, arrival - 5), end: Math.min(1140, arrival + 15) };
+    const arrival = deliveryFit(s, listing, 1, pointId, 1070, 1200).arrival;
+    return { start: Math.max(1070, arrival - 5), end: Math.min(1200, arrival + 15) };
 }
 export function matches(s: State) {
     const listing = currentListing(s);
@@ -252,7 +252,7 @@ function restoreSingle(raw: string | null): State {
         if (!integer(s.vehicle, 1, 40) || !integer(s.now, 1050, 1439) || typeof s.late !== "boolean" || typeof s.issue !== "string")
             return seed();
         const r = s.request, l = currentListing(s);
-        if (!r || !integer(r.quantity, 0, 40) || !integer(r.confirmed, 0, r.quantity) || !handoffPoints.some(p => p.id === r.pointId) || !integer(r.start, 1070, 1139) || !integer(r.end, r.start + 1, 1140))
+        if (!r || !integer(r.quantity, 0, 40) || !integer(r.confirmed, 0, r.quantity) || !handoffPoints.some(p => p.id === r.pointId) || !integer(r.start, 1070, 1199) || !integer(r.end, r.start + 1, 1200))
             return seed();
         if (r.plannedAt !== undefined && !integer(r.plannedAt, 1050, s.now)) return seed();
         if (!integer(s.picked, 0, l?.quantity || 0) || !integer(s.received, 0, s.picked))
