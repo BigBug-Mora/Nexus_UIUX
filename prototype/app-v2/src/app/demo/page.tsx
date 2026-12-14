@@ -91,7 +91,7 @@ export default function Page() {
             reset(true);
             enterDemo("volunteer");
             dialog.current?.close();
-            router.push("/volunteer/runs");
+            router.push("/volunteer/deliveries");
           }}
         >
           Load cancellation case

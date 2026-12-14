@@ -26,7 +26,7 @@ Use a few useful filters: category, dietary preference and handoff window. Searc
 
 If fewer packs are available than desired, show the actual selectable amount before reservation. Never silently reduce an accepted reservation or add a second partial-suggestion acceptance gate.
 
-Implemented navigation: **Browse · My deliveries · Account**. Impact/history is accessible from completed deliveries or Account. Routes: /recipient for Browse, /recipient/food?id=<listing-id> for food selection, /recipient/delivery for My deliveries and /recipient/account for Account. /recipient/request opens Browse as a compatibility entry.
+Implemented navigation: **Browse · My deliveries · Account**. Impact/history is accessible from completed deliveries or Account. Routes: /recipient for Browse, /recipient/food?id=<listing-id> for food selection, /recipient/delivery for the Active/Past list, /recipient/delivery?id=<delivery-id> for a dedicated delivery page and /recipient/account for Account. /recipient/request opens Browse as a compatibility entry.
 
 ## Donor: publish and manage pickups
 
@@ -44,7 +44,7 @@ Before assignment, show opportunities with approximate pickup/handoff areas, bot
 
 After acceptance, prioritise current stop, permitted directions and one next action. Donor checks handover; volunteer checks/confirms collection, transports and records arrival; recipient checks actual receipt. Keep cancellation/problem reporting accessible. Chat, live vehicle tracking and turn-by-turn navigation must not appear functional unless implemented.
 
-Target navigation: **Deliveries · Impact · Account**.
+Implemented navigation: **Available · My deliveries · Impact · Account**. /volunteer lists reservations awaiting acceptance; /volunteer/deliveries separates active and past accepted handoffs. Each card opens /volunteer/delivery?id=<delivery-id> with its map, current stop and actions. Back returns to Available before acceptance or My deliveries afterward. Keep lists separate from details, preserve record selection on refresh and show unavailable states for missing records.
 
 ## Matching, quantities, persistence and failure
 

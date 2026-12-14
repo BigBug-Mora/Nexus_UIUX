@@ -4,7 +4,8 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Clock, MapPin } from "lucide-react";
 import { useDemo } from "@/demo/provider";
-import { activeDelivery, currentListing, deliveryFit, handoffPoint, handoffPoints, matches, time, totals, type Listing, type PointId } from "@/demo/model";
+import { activeDelivery, currentListing, deliveryFit, handoffPoint, handoffPoints, matches, reduce, time, totals, type Listing, type PointId } from "@/demo/model";
+import { useDeliveryRecord } from "./use-delivery-record";
 import { DeliveryList } from "./delivery-list";
 import { ButtonLink, Empty, Progress, Tag } from "./ui";
 import { VolunteerTrackingMap } from "./volunteer-tracking-map";
@@ -77,8 +78,11 @@ export function FoodDetails({ listingId }: {
                     requestAnimationFrame(() => reviewHeading.current?.focus());
                     return;
                 }
-                act({ type: "reserve", listingId: food.id, quantity, pointId, start: 1070, end, reviewed: true, reservationKey });
-                router.push("/recipient/delivery");
+                const action = { type: "reserve" as const, listingId: food.id, quantity, pointId, start: 1070, end, reviewed: true, reservationKey };
+                const next = reduce(s, action);
+                if (next === s) { setError("This food can no longer be reserved. Return to Browse to review availability."); return; }
+                act(action);
+                router.push("/recipient/delivery?id=" + encodeURIComponent(next.deliveryId!));
             }}>
         <span className="eyebrow">{review ? "2 OF 2 · REVIEW" : "1 OF 2 · YOUR SELECTION"}</span>
         <h2 ref={reviewHeading} tabIndex={-1}>{review ? "Review your reservation" : "Choose what works for you"}</h2>
@@ -97,12 +101,12 @@ export function FoodDetails({ listingId }: {
     </section>
   </div>;
 }
-export function DeliveryDetails() {
-    const { state: s, act } = useDemo();
+export function DeliveryDetails({ deliveryId }: { deliveryId?: string }) {
+    const { state: s, act, delivery } = useDeliveryRecord(deliveryId);
     const food = currentListing(s), fit = matches(s)[0], point = handoffPoint(s);
     const [checked, setChecked] = useState(false), [quantity, setQuantity] = useState(s.picked || s.request.quantity), [cancel, setCancel] = useState(false);
-    if (!food)
-        return <section className="card narrow-content"><Empty title="No deliveries yet">Choose available food and reserve the quantity that works for you.</Empty><ButtonLink href="/recipient">Browse available food</ButtonLink></section>;
+    if (!delivery || !food)
+        return <section className="card narrow-content"><Empty title="Delivery unavailable">This delivery may have been cleared. Return to My deliveries to choose an existing record.</Empty><ButtonLink href="/recipient/delivery">My deliveries</ButtonLink></section>;
     const closed = ["closed", "rejected"].includes(s.status);
     const titles: Record<string, string> = { reserved: "Finding a volunteer", assigned: "Your volunteer is assigned", ready: "Pickup checked", transit: "Your food is on the way", arrived: "Your volunteer has arrived", received: `${s.received} packs received`, closed: "Delivery cancelled", rejected: "Delivery could not be completed" };
     return <div className="detail-grid">
@@ -131,7 +135,4 @@ export function DeliveryDetails() {
   </div>;
 }
 
-export function Delivery() {
-    const { state: s } = useDemo();
-    return <div className="browse-content"><DeliveryList /><DeliveryDetails key={s.deliveryId}/></div>;
-}
+export function Delivery() { return <DeliveryList role="recipient" />; }

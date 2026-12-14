@@ -3,16 +3,16 @@ import { useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { DeliveryList } from "./delivery-list";
 import { VolunteerMap } from "./volunteer-map";
-import { useDemo } from "@/demo/provider";
+import { useDeliveryRecord } from "./use-delivery-record";
 import { currentListing, handoffPoint, matches, time } from "@/demo/model";
 import { ButtonLink, CareNote, Empty, RunSummary, Status } from "./ui";
-function RunsDetails() {
-    const { state: s, act } = useDemo();
+export function VolunteerDeliveryDetails({ deliveryId }: { deliveryId?: string }) {
+    const { state: s, act, delivery } = useDeliveryRecord(deliveryId);
     const dialog = useRef<HTMLDialogElement>(null);
     const [checked, setChecked] = useState(false), [reason, setReason] = useState("Food or packaging is unsuitable");
     const food = currentListing(s), fit = matches(s)[0], point = handoffPoint(s);
-    if (!food)
-        return <section className="card narrow-content"><Empty title="No deliveries to accept yet">When a recipient reserves food, a suitable delivery will appear here.</Empty><CareNote /></section>;
+    if (!delivery || !food)
+        return <section className="card narrow-content"><Empty title="Delivery unavailable">Return to Available or My deliveries to choose an existing record.</Empty><CareNote /></section>;
     const busy = s.deliveries.some(d => d.id !== s.deliveryId && ["assigned", "ready", "transit", "arrived"].includes(d.status));
     const assigned = ["assigned", "ready", "transit", "arrived"].includes(s.status), closed = ["closed", "rejected"].includes(s.status);
     return <div className="detail-grid">
@@ -42,7 +42,5 @@ function RunsDetails() {
   </div>;
 }
 
-export function Runs() {
-    const { state: s } = useDemo();
-    return <div className="browse-content"><DeliveryList recipient={false}/><RunsDetails key={s.deliveryId}/></div>;
-}
+export function Runs() { return <DeliveryList role="volunteer" available />; }
+export function VolunteerDeliveries() { return <DeliveryList role="volunteer" />; }

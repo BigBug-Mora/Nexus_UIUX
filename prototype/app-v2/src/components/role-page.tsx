@@ -3,8 +3,8 @@ import { type Role } from "@/demo/accounts";
 import { Shell, AccountPage } from "./shell";
 import { Dashboard } from "./dashboards";
 import { NewOffer, Offers, DonorDeliveries, DonorDeliveryDetails } from "./donor";
-import { Runs } from "./volunteer";
-import { Browse, FoodDetails, Delivery } from "./recipient";
+import { Runs, VolunteerDeliveries, VolunteerDeliveryDetails } from "./volunteer";
+import { Browse, FoodDetails, Delivery, DeliveryDetails } from "./recipient";
 import { Impact, Activity } from "./impact";
 const headings: Record<string, [
     string,
@@ -14,7 +14,7 @@ const headings: Record<string, [
     edit: ["Edit offer", "Correct food and pickup details before anyone reserves."],
     offers: ["Published offers", "Manage the food you’ve shared and its availability."],
     deliveries: ["Your deliveries", "Manage pickup checks and follow each handoff to receipt."],
-    runs: ["Your deliveries", "Choose a delivery that fits your time and carrying capacity."],
+    runs: ["Available deliveries", "Choose a delivery that fits your time and carrying capacity."],
     request: ["Available food", "Choose food and the quantity that work for you."],
     food: ["Food details", "Review the food, then choose your quantity and public handoff."],
     delivery: ["My deliveries", "Follow your food from reservation to receipt."],
@@ -27,7 +27,7 @@ export function RolePage({ role, screen, listingId }: {
     screen: string;
     listingId?: string;
 }) {
-    const [title, subtitle] = screen === "home" ? role === "recipient" ? ["Food available near you", "Choose what works for your household."] : role === "donor" ? ["Published offers", "Manage the food you’ve shared and its availability."] : ["Your deliveries", "Choose a delivery that fits your time and carrying capacity."] : role === "donor" && screen === "delivery" ? ["Delivery details", "Pickup information and the next step for this handoff."] : headings[screen];
+    const [title, subtitle] = screen === "home" ? role === "recipient" ? ["Food available near you", "Choose what works for your household."] : role === "donor" ? ["Published offers", "Manage the food you’ve shared and its availability."] : ["Available deliveries", "Choose a delivery that fits your time and carrying capacity."] : role === "donor" && screen === "delivery" ? ["Delivery details", "Pickup information and the next step for this handoff."] : role === "recipient" && screen === "delivery" && listingId !== undefined ? ["Delivery details", "Follow this reservation from pickup to receipt."] : role === "volunteer" && screen === "delivery" ? ["Delivery details", "Review this delivery and focus on your next stop."] : role === "volunteer" && screen === "deliveries" ? ["My deliveries", "Your active deliveries and past handoffs."] : headings[screen];
     let content: React.ReactNode = null;
     if (screen === "home")
         content = <Dashboard role={role}/>;
@@ -40,8 +40,8 @@ export function RolePage({ role, screen, listingId }: {
     else if (role === "donor")
         content = screen === "new" ? <NewOffer /> : screen === "edit" ? <NewOffer key={listingId || "missing"} listingId={listingId || ""} /> : screen === "deliveries" ? <DonorDeliveries /> : screen === "delivery" ? <DonorDeliveryDetails key={listingId} deliveryId={listingId} /> : <Offers />;
     else if (role === "volunteer")
-        content = <Runs />;
+        content = screen === "delivery" ? <VolunteerDeliveryDetails key={listingId} deliveryId={listingId}/> : screen === "deliveries" ? <VolunteerDeliveries/> : <Runs />;
     else
-        content = screen === "food" ? <FoodDetails key={listingId} listingId={listingId}/> : screen === "request" ? <Browse /> : <Delivery />;
-    return <Shell role={role} screen={screen} title={title} subtitle={subtitle}>{content}</Shell>;
+        content = screen === "food" ? <FoodDetails key={listingId} listingId={listingId}/> : screen === "request" ? <Browse /> : listingId !== undefined ? <DeliveryDetails key={listingId} deliveryId={listingId}/> : <Delivery />;
+    return <Shell role={role} screen={screen} title={title} subtitle={subtitle} deliveryId={listingId}>{content}</Shell>;
 }

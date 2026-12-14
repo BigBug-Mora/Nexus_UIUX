@@ -1,13 +1,32 @@
 "use client";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useDemo } from "@/demo/provider";
-import { activeDelivery } from "@/demo/model";
-import { ButtonLink, statusNames } from "./ui";
-export function DeliveryList({ recipient = true }: { recipient?: boolean }) {
-    const { state: s, act } = useDemo();
-    if (!s.deliveries.length) return null;
-    const ongoing = s.deliveries.filter(d => activeDelivery({ ...s, ...d }));
-    return <section className="card"><div className="card-heading"><h2>{recipient ? "My deliveries" : "Delivery records"}</h2>{recipient && <ButtonLink href="/recipient" secondary>Browse more food</ButtonLink>}</div>
-        <p>{ongoing.length} ongoing · {s.deliveries.length - ongoing.length} past. Select a delivery to view its details.</p>
-        <div className="delivery-list">{[...s.deliveries].sort((a, b) => Number(activeDelivery({ ...s, ...b })) - Number(activeDelivery({ ...s, ...a }))).map(d => <button type="button" className="delivery-choice" key={d.id} aria-pressed={s.deliveryId === d.id} onClick={() => act({ type: "select-delivery", id: d.id })}><strong>{s.listings.find(l => l.id === d.selectedId)?.name}</strong><span>{d.id} · {d.request.quantity} packs · {statusNames[d.status]}</span></button>)}</div>
-    </section>;
+import { activeDelivery, matches, reduce, time } from "@/demo/model";
+import { ButtonLink, Empty, statusNames } from "./ui";
+export function DeliveryList({ role, available = false }: { role: "recipient" | "volunteer"; available?: boolean }) {
+    const { state: s } = useDemo();
+    const records = role === "recipient" ? s.deliveries : s.deliveries.filter(d => available ? d.status === "reserved" : d.events.some(e => e.text.includes("accepted the")));
+    const groups = available ? [{ title: "Available deliveries", records }] : [
+        { title: "Active", records: records.filter(d => activeDelivery({ ...s, ...d })) },
+        { title: "Past", records: records.filter(d => !activeDelivery({ ...s, ...d })) },
+    ];
+    const busy = role === "volunteer" && s.deliveries.some(d => ["assigned", "ready", "transit", "arrived"].includes(d.status));
+    return <div className="browse-content">
+      {available && busy && <p className="alert">You have a delivery in progress. Finish or close it before accepting another. <Link className="card-link" href="/volunteer/deliveries">Open My deliveries <ArrowRight size={16}/></Link></p>}
+      {role === "recipient" && <div className="section-toolbar"><p>Choose a delivery to see its updates and next step.</p><ButtonLink href="/recipient" secondary>Browse more food</ButtonLink></div>}
+      {!records.length ? <Empty title={available ? "No available deliveries" : "No deliveries yet"}>{available ? "New food reservations will appear here for you to review." : role === "recipient" ? "Browse food and reserve what works for you. Your reservations will appear here." : "Accept a delivery from Available. Your active and past deliveries will appear here."}</Empty> : groups.map(group => <section className="browse-content" key={group.title} aria-label={group.title + " deliveries"}>
+        <div className="list-heading"><h2>{group.title}</h2><span>{group.records.length} {group.records.length === 1 ? "delivery" : "deliveries"}</span></div>
+        {group.records.length ? <div className="delivery-list">{group.records.map(d => {
+            const food = s.listings.find(l => l.id === d.selectedId);
+            const fit = available ? matches(reduce(s, { type: "select-delivery", id: d.id }))[0] : undefined;
+            return <Link className="delivery-choice donor-delivery-link" key={d.id} href={"/" + role + "/delivery?id=" + encodeURIComponent(d.id)}>
+              <div><strong>{food?.name || "Food delivery"}</strong><span>{d.status === "received" ? d.received + " packs received" : d.request.quantity + " packs · " + statusNames[d.status]}</span>
+                <span>{role === "recipient" ? "Handoff " + time(d.request.start) + "–" + time(d.request.end) : "Pickup " + (food ? time(food.pickupStart) + "–" + time(food.pickupEnd) : "unavailable")} · {d.id}</span>
+                {available && food && <><span>{food.area} pickup → public handoff in Maradana · {fit ? fit.arrival - fit.pickup : "—"} min trip, estimated</span><span>Handoff {time(d.request.start)}–{time(d.request.end)} · insulated carrier</span></>}
+              </div><ArrowRight size={20} aria-hidden="true"/>
+            </Link>;
+        })}</div> : <p className="fine-print">No {group.title.toLowerCase()} deliveries.</p>}
+      </section>)}
+    </div>;
 }

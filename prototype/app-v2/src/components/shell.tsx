@@ -25,7 +25,8 @@ export const navigation = {
     { label: "Account", screen: "account", icon: UserRound },
   ],
   volunteer: [
-    { label: "Deliveries", screen: "home", icon: Route },
+    { label: "Available", screen: "home", icon: HandHeart },
+    { label: "My deliveries", screen: "deliveries", icon: Route },
     { label: "Impact", screen: "impact", icon: ChartNoAxesColumn },
     { label: "Account", screen: "account", icon: UserRound },
   ],
@@ -42,12 +43,14 @@ export function Shell({
   screen,
   title,
   subtitle,
+  deliveryId,
   children,
 }: {
   role: Role;
   screen: string;
   title: string;
   subtitle: string;
+  deliveryId?: string;
   children: React.ReactNode;
 }) {
   const { account, ready, notice, state } = useDemo();
@@ -81,8 +84,12 @@ export function Shell({
       </div>
     );
   const nav = navigation[role];
-  const activeScreen =
-    role === "donor" && screen === "delivery" ? "deliveries" : ["new", "edit", "offers", "runs", "food", "request"].includes(screen) ? "home" : screen === "activity" ? "account" : screen;
+  const selectedDelivery = state.deliveries.find(d => d.id === deliveryId);
+  const volunteerAvailable = role === "volunteer" && screen === "delivery" && selectedDelivery?.status === "reserved";
+  const detailPage = screen === "delivery" && (role !== "recipient" || deliveryId !== undefined);
+  const activeScreen = detailPage && role !== "recipient" ? volunteerAvailable ? "home" : "deliveries" : ["new", "edit", "offers", "runs", "food", "request"].includes(screen) ? "home" : screen === "activity" ? "account" : screen;
+  const backScreen = detailPage ? role === "recipient" ? "delivery" : volunteerAvailable ? "home" : "deliveries" : "home";
+  const backLabel = detailPage ? volunteerAvailable ? "Available" : role === "donor" ? "Deliveries" : "My deliveries" : role === "recipient" ? "Browse" : role === "donor" ? "Offers" : "Available";
   return (
     <>
       <a className="skip-link" href="#content">
@@ -148,8 +155,8 @@ export function Shell({
           </header>
           <main id="content" className="product-main">
             {screen !== "home" && (
-              <Link href={url(role, role === "donor" && screen === "delivery" ? "deliveries" : "home")} className="back-link">
-                <ArrowLeft size={15} /> Back to {role === "donor" && screen === "delivery" ? "Deliveries" : role === "recipient" ? "Browse" : role === "donor" ? "Offers" : "Deliveries"}
+              <Link href={url(role, backScreen)} className="back-link">
+                <ArrowLeft size={15} /> Back to {backLabel}
               </Link>
             )}
             <div className="screen-heading">
@@ -174,7 +181,7 @@ export function Shell({
               <Link href="/demo">Reviewer tools</Link>
             </footer>
           </main>
-          <nav className={`bottom-nav${role === "donor" ? " donor-nav" : ""}`} aria-label="Mobile navigation">
+          <nav className={`bottom-nav${nav.length === 4 ? " donor-nav" : ""}`} aria-label="Mobile navigation">
             {nav.map((item) => {
               const Icon = item.icon;
               return (
