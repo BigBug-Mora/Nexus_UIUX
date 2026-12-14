@@ -1,16 +1,12 @@
 "use client";
-import { Check, Heart, ShieldCheck, Sprout, Trophy, Users } from "lucide-react";
+import { Check, Heart, ShieldCheck, Trophy, Users } from "lucide-react";
 import { useDemo } from "@/demo/provider";
 import { totals } from "@/demo/model";
 import { achievementOwner, type Role } from "@/demo/accounts";
 import { personalAchievements } from "@/demo/achievements";
+import { badgeProgress, roleBadges } from "@/demo/badges";
 import { ButtonLink, Metric } from "./ui";
-
-const milestones = [
-  { target: 1, name: "First ripple", description: "Your first confirmed handoff.", icon: Sprout },
-  { target: 5, name: "Helping hand", description: "Five moments of care, followed through.", icon: Heart },
-  { target: 10, name: "Steady support", description: "Ten confirmed handoffs. A difference that adds up.", icon: ShieldCheck },
-];
+import { badgeIcons } from "./badge-symbols";
 
 export function Impact({ role }: { role: Role }) {
   const { state: s, account } = useDemo();
@@ -24,9 +20,11 @@ export function Impact({ role }: { role: Role }) {
     </div><section className="support-card"><Heart size={30}/><div><h3>Everyone belongs at the table.</h3><p>Choose the food and quantity that work for you. Your choice and privacy come first.</p></div></section></div>;
   }
   const n = personalAchievements(s, role, account ? achievementOwner(account) : "");
-  const next = milestones.find(m => n.handoffs < m.target) || { target: Math.max(25, Math.floor(n.handoffs / 25 + 1) * 25), name: "Care champion" };
-  const remaining = next.target - n.handoffs;
-  const level = n.handoffs >= 25 ? "Care champion" : [...milestones].reverse().find(m => n.handoffs >= m.target)?.name || "A new beginning";
+  const { current, next: upcoming } = badgeProgress(role, n.handoffs);
+  const next = upcoming || roleBadges[role][3];
+  const remaining = Math.max(0, next.target - n.handoffs);
+  const level = current?.name || "A new beginning";
+  const milestones = roleBadges[role].slice(0, 3).map((badge, index) => ({ ...badge, icon: badgeIcons[role][index] }));
   return <div className="dashboard-grid achievements-page">
     <section className="achievement-story">
       <span className="eyebrow">YOUR CARE, IN ACTION · ALL TIME</span>
@@ -44,9 +42,9 @@ export function Impact({ role }: { role: Role }) {
       <div className="card-heading"><h2>Your next milestone</h2><Trophy size={22} aria-hidden="true"/></div>
       <span className="tag">{level}</span>
       <h3>{next.name}</h3>
-      <p>{remaining === 1 ? "One more confirmed handoff" : remaining + " more confirmed handoffs"} to earn this achievement.</p>
-      <progress value={n.handoffs} max={next.target} aria-label={next.name + " achievement progress"}/>
-      <small>{n.handoffs} of {next.target} confirmed handoffs</small>
+      <p>{upcoming ? (remaining === 1 ? "One more confirmed handoff" : remaining + " more confirmed handoffs") + " to earn this achievement." : "All badge levels earned. Your care keeps making a difference."}</p>
+      <progress value={Math.min(n.handoffs, next.target)} max={next.target} aria-label={next.name + " achievement progress"}/>
+      <small>{Math.min(n.handoffs, next.target)} of {next.target} confirmed handoffs</small>
       <ButtonLink href={role === "donor" ? "/donor" : "/volunteer"}>{role === "donor" ? "View your offers" : "Find a delivery"}</ButtonLink>
     </section>
     <section className="card achievement-collection">

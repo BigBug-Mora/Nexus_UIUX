@@ -65,6 +65,8 @@ Implemented navigation: **Available · My deliveries · Impact · Profile**. /vo
 
 ## Personal achievements
 
+The Donor/Volunteer top-bar level badge is the only navigation entry to the separate badge catalogue at /donor/badges or /volunteer/badges. Impact stays in the main navigation with its existing layout. The catalogue shows current level, progress, all four role-specific badges and earning requirements, followed by the same personal Impact component. Donor badges: First share, Table setter, Generous heart, Sharing champion. Volunteer badges: First delivery, Helping hand, Relay regular, Relay champion. Levels require 20/100/200/500 points (1/5/10/25 confirmed handoffs). The header and catalogue use the same badge rules and icons as Impact. Recipients have no badge link or badge route.
+
 Donor and Volunteer Impact focuses on the signed-in account: all-time care points (20 per positive recipient-confirmed handoff), actual packs received, confirmed handoffs, an encouraging personal story, pickup areas, next milestone and badges at 1/5/10 handoffs. Further milestones begin at 25 handoffs. Credit uses persisted account ownership; existing untagged bread/Nimali activity belongs only to the matching built-in account. New accounts start without shared achievement credit. Partial receipt counts only actual packs, and each completed handoff is credited once. No unique-person counts, daily averages, percentile claims or public rankings without supporting records. Recipients retain their existing food summary without achievement mechanics.
 
 ## Visual, inclusion and recognition requirements

@@ -7,6 +7,7 @@ import { NewOffer, Offers, DonorDeliveries, DonorDeliveryDetails } from "./donor
 import { Runs, VolunteerDeliveries, VolunteerDeliveryDetails } from "./volunteer";
 import { Browse, FoodDetails, Delivery, DeliveryDetails } from "./recipient";
 import { Impact, Activity } from "./impact";
+import { Badges } from "./badges";
 const headings: Record<string, [
     string,
     string
@@ -20,6 +21,7 @@ const headings: Record<string, [
     food: ["Food details", "Review the food, then choose your quantity and delivery location."],
     delivery: ["My deliveries", "Follow your food from reservation to receipt."],
     impact: ["Your achievements", "The difference you make, one handoff at a time."],
+    badges: ["Your badges", "Every level celebrates the care you give."],
     account: ["Your profile", "Your details, saved places and activity."],
     profile: ["Your profile", "Your details, saved places and activity."],
     activity: ["Your activity", "Offers, reservations, pickups and deliveries."],
@@ -37,6 +39,8 @@ export function RolePage({ role, screen, listingId }: {
         content = <ProfilePage role={role}/>;
     else if (screen === "impact")
         content = <Impact role={role}/>;
+    else if (screen === "badges" && role !== "recipient")
+        content = <Badges role={role}/>;
     else if (screen === "activity")
         content = <Activity />;
     else if (role === "donor")

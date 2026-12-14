@@ -57,6 +57,10 @@ Donors can edit open offers with no reservation history at /donor/edit?id=<listi
 
 Recipient timing is service-led: choose food, quantity and delivery location, with no meeting-time selector. Arrival remains pending before volunteer assignment; after acceptance, the delivery page shows estimated arrival and subsequent collection/arrival updates. The donor pickup window remains visible as donor collection information. Older saved timing values are internal planning bounds.
 
+## Badge catalogue
+
+Donors and volunteers can select their current-level badge in the top bar to open /donor/badges or /volunteer/badges. This is the only navigation entry to the catalogue; the main Impact item remains unchanged. Each role has four distinct badges, with earned/locked/current state, point requirements, next-level progress and the existing Impact content at the bottom. Levels unlock at 20, 100, 200 and 500 care points, earned through 1, 5, 10 and 25 recipient-confirmed handoffs. Recipients have no badge button or badge route.
+
 ## Profile and saved places
 
 All roles use /<role>/profile; older /<role>/account links still open Profile. Edit name, email and optional phone. Email changes also change the sign-in email while retaining the password, places and role. Built-in reviewer profiles retain edits across role switching. Home, Work and custom places support addresses, optional directions, editing, removal and one default (up to 10). Recipient reservations prefill the default and can select another saved place or enter a different location. Donor pickup forms can reuse saved addresses and directions. Reservations copy the selected address: later profile edits/removal do not change existing deliveries. Profiles and places remain browser-local and are scoped to the signed-in account; no phone/email verification or geocoding is implemented.

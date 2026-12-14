@@ -14,6 +14,7 @@ import { type Role } from "@/demo/accounts";
 import { Brand } from "./ui";
 import { roleDetails } from "./auth";
 import { Notifications } from "./notifications";
+import { LevelBadge } from "./badges";
 export const navigation = {
   donor: [
     { label: "Offers", screen: "home", icon: Package },
@@ -143,6 +144,7 @@ export function Shell({
               Colombo community <span>/</span> {roleDetails[role].title}
             </span>
             <div className="header-actions">
+            {role !== "recipient" && <LevelBadge role={role}/>}
             <Notifications role={role} />
             <Link
               className="profile-button"
