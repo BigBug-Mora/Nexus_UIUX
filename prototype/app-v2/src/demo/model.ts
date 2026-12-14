@@ -104,8 +104,12 @@ export function deliveryFit(s: State, listing: Listing, quantity: number, pointI
     if (pickup > listing.pickupEnd)
         reasons.push("The volunteer cannot reach pickup before it closes");
     if (!point || !Number.isInteger(start) || !Number.isInteger(end) || start < 1070 || end > 1140 || start >= end || arrival < start || arrival > end)
-        reasons.push("Estimated arrival does not fit the selected handoff window");
+        reasons.push("Estimated arrival falls outside the supported delivery period");
     return { name: "Nimali", vehicle: "Motorcycle · insulated carrier", load: s.vehicle, pickup, arrival, buffer: end - arrival, reasons, eligible: reasons.length === 0 };
+}
+export function plannedHandoff(s: State, listing: Listing, pointId: PointId) {
+    const arrival = deliveryFit(s, listing, 1, pointId, 1070, 1140).arrival;
+    return { start: Math.max(1070, arrival - 5), end: Math.min(1140, arrival + 15) };
 }
 export function matches(s: State) {
     const listing = currentListing(s);
@@ -137,8 +141,8 @@ export type Action = { type: "select-delivery"; id: string } | {
     listingId: string;
     quantity: number;
     pointId: PointId;
-    start: number;
-    end: number;
+    start?: number;
+    end?: number;
     reviewed: boolean;
     reservationKey?: string;
 } | {
@@ -172,10 +176,12 @@ function reduceCurrent(s: State, a: Action): State {
     }
     if (a.type === "reserve" && s.status === "available" && !s.selectedId && a.reviewed === true) {
         const food = s.listings.find(l => l.id === a.listingId);
-        if (!food || !deliveryFit(s, food, a.quantity, a.pointId, a.start, a.end).eligible)
-            return s;
+        if (!food) return s;
+        const planning = plannedHandoff(s, food, a.pointId);
+        const start = a.start ?? planning.start, end = a.end ?? planning.end;
+        if (!deliveryFit(s, food, a.quantity, a.pointId, start, end).eligible) return s;
         if (Math.min(s.now + 5, food.pickupEnd - 10) <= s.now) return s;
-        next = { ...s, selectedId: food.id, status: "pending_donor", request: { quantity: a.quantity, confirmed: a.quantity, pointId: a.pointId, start: a.start, end: a.end, plannedAt: s.now } };
+        next = { ...s, selectedId: food.id, status: "pending_donor", request: { quantity: a.quantity, confirmed: a.quantity, pointId: a.pointId, start, end, plannedAt: s.now } };
         message = `Recipient reserved ${a.quantity} packs of ${food.name}; waiting for donor confirmation`;
     }
     if (a.type === "confirm-ready" && s.status === "pending_donor" && a.ready && s.now < donorDeadline(s) && fit?.eligible) {

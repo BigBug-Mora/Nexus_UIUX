@@ -45,7 +45,7 @@ export function VolunteerMap({ state }: { state: State }) {
       <ol className="map-stop-list">
         <li><span className="map-stop-icon"><span aria-hidden="true">●</span></span><div><strong>{preview ? `${food.area} pickup` : food.donor}</strong><p>{preview ? food.area : `${food.area} · ${food.pickupPoint}`}</p></div><span className="map-stop-time">{time(food.pickupStart)}–{time(food.pickupEnd)}<small>Pickup window</small></span></li>
         <li className="map-stop-connector" aria-hidden="true"><ArrowDown size={16} /></li>
-        <li><span className="map-stop-icon handoff"><MapPin size={18} aria-hidden="true" /></span><div><strong>{preview ? `${point.area} public handoff` : point.name}</strong><p>{preview ? "Exact point shown after acceptance" : `${point.area} · ${point.directions}`}</p></div><span className="map-stop-time">{time(state.request.start)}–{time(state.request.end)}<small>Handoff window</small></span></li>
+        <li><span className="map-stop-icon handoff"><MapPin size={18} aria-hidden="true" /></span><div><strong>{preview ? `${point.area} public handoff` : point.name}</strong><p>{preview ? "Exact point shown after acceptance" : `${point.area} · ${point.directions}`}</p></div><span className="map-stop-time">{time(fit.arrival)}<small>Estimated arrival</small></span></li>
       </ol>
       <p className="map-trip-note">{preview ? "Choose a delivery that fits your time and carrier." : arrived ? "The recipient checks the food and confirms what they received." : `Estimated handoff ${time(fit.arrival)} · Follow the stop details below.`}</p>
     </div>

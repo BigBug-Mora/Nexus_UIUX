@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Clock, MapPin } from "lucide-react";
 import { useDemo } from "@/demo/provider";
-import { activeDelivery, currentListing, deliveryFit, handoffPoint, handoffPoints, matches, reduce, donorDeadline, time, totals, type Listing, type PointId } from "@/demo/model";
+import { activeDelivery, currentListing, deliveryFit, plannedHandoff, handoffPoint, handoffPoints, matches, reduce, donorDeadline, time, totals, type Listing, type PointId } from "@/demo/model";
 import { useDeliveryRecord } from "./use-delivery-record";
 import { DeliveryList } from "./delivery-list";
 import { ButtonLink, Empty, Progress, Tag } from "./ui";
@@ -22,7 +22,7 @@ export function Browse() {
     const foods = available.filter(l => (category === "All" || l.category === category) && (dietary === "All" || l.dietary === dietary || (dietary === "Vegetarian" && l.dietary === "Vegan")) && (area === "All" || l.area === area) && (window === "All" || l.pickupEnd >= 1080));
     return <div className="browse-content">
     <ActiveDeliveryCard />
-    <div className="browse-location"><MapPin size={20} aria-hidden="true"/><div><strong>Public handoff in Maradana</strong><small>Choose your public point and time when reserving.</small></div></div>
+    <div className="browse-location"><MapPin size={20} aria-hidden="true"/><div><strong>Public handoff in Maradana</strong><small>Choose your public handoff point when reserving.</small></div></div>
     <div className="filter-grid" aria-label="Filter available food">
       <label>Food category<select value={category} onChange={e => setCategory(e.target.value)}><option>All</option><option>Bakery</option><option>Produce</option><option>Prepared food</option></select></label>
       <label>Dietary preference<select value={dietary} onChange={e => setDietary(e.target.value)}><option>All</option><option>Vegan</option><option>Vegetarian</option></select></label>
@@ -53,12 +53,13 @@ export function FoodDetails({ listingId }: {
     const { state: s, act } = useDemo();
     const router = useRouter();
     const food = s.listings.find(l => l.id === listingId);
-    const [quantity, setQuantity] = useState(() => Math.max(1, Math.min(4, food ? totals(s, food.id).remaining : 4))), [pointId, setPointId] = useState<PointId>("library"), [end, setEnd] = useState(food && food.pickupStart >= 1100 ? 1140 : 1100), [review, setReview] = useState(false), [error, setError] = useState("");
+    const [quantity, setQuantity] = useState(() => Math.max(1, Math.min(4, food ? totals(s, food.id).remaining : 4))), [pointId, setPointId] = useState<PointId>("library"), [review, setReview] = useState(false), [error, setError] = useState("");
     const [reservationKey] = useState(() => `${Date.now()}-${Math.random()}`);
     const reviewHeading = useRef<HTMLHeadingElement>(null);
     if (!food)
         return <section className="card narrow-content"><Empty title="This food listing is unavailable.">Return to Browse to choose available food.</Empty><ButtonLink href="/recipient">Browse food</ButtonLink></section>;
-    const n = totals(s, food.id), fit = deliveryFit(s, food, quantity, pointId, 1070, end), point = handoffPoints.find(p => p.id === pointId)!;
+    const planning = plannedHandoff(s, food, pointId);
+    const n = totals(s, food.id), fit = deliveryFit(s, food, quantity, pointId, planning.start, planning.end), point = handoffPoints.find(p => p.id === pointId)!;
     const unavailable = food.closed || food.pickupEnd <= s.now || n.remaining < 1;
     return <div className="detail-grid food-details">
     <section className="card"><Tag>{food.category}</Tag><h2>{food.name}</h2><p className="pack-contents">{food.contents}</p><p>{food.donor} · {food.area}</p>
@@ -78,7 +79,7 @@ export function FoodDetails({ listingId }: {
                     requestAnimationFrame(() => reviewHeading.current?.focus());
                     return;
                 }
-                const action = { type: "reserve" as const, listingId: food.id, quantity, pointId, start: 1070, end, reviewed: true, reservationKey };
+                const action = { type: "reserve" as const, listingId: food.id, quantity, pointId, reviewed: true, reservationKey };
                 const next = reduce(s, action);
                 if (!next.deliveries.some(d => d.reservationKey === reservationKey)) { setError("This food can no longer be reserved. Return to Browse to review availability."); return; }
                 act(action);
@@ -86,15 +87,14 @@ export function FoodDetails({ listingId }: {
             }}>
         <span className="eyebrow">{review ? "2 OF 2 · REVIEW" : "1 OF 2 · YOUR SELECTION"}</span>
         <h2 ref={reviewHeading} tabIndex={-1}>{review ? "Review your reservation" : "Choose what works for you"}</h2>
-        {review ? <><dl className="detail-list"><div><dt>Food</dt><dd>{food.name}</dd></div><div><dt>Quantity</dt><dd>{quantity} packs · {food.contents}</dd></div><div><dt>Public handoff point</dt><dd>{point.name}, {point.area} · {point.directions}</dd></div><div><dt>Your availability</dt><dd>17:50–{time(end)}</dd></div></dl><p>By reserving, you accept this food and quantity based on the ingredient and packaging details shown.</p></> : <>
+        {review ? <><dl className="detail-list"><div><dt>Food</dt><dd>{food.name}</dd></div><div><dt>Quantity</dt><dd>{quantity} packs · {food.contents}</dd></div><div><dt>Public handoff point</dt><dd>{point.name}, {point.area} · {point.directions}</dd></div><div><dt>Arrival time</dt><dd>Shown after a volunteer accepts</dd></div></dl><p>By reserving, you accept this food and quantity based on the ingredient and packaging details shown.</p></> : <>
           <label>Packs to reserve<input type="number" min="1" max={Math.min(n.remaining, 40)} value={quantity} onChange={e => setQuantity(Number(e.target.value))} required/></label>
           <label>Public handoff point<select value={pointId} onChange={e => setPointId(e.target.value as PointId)}>{handoffPoints.map(p => <option key={p.id} value={p.id}>{p.name} · {p.area}</option>)}</select></label>
-          <label>I can meet between<select value={end} onChange={e => setEnd(Number(e.target.value))}><option value={1100}>17:50–18:20</option><option value={1110}>17:50–18:30</option><option value={1140}>17:50–19:00</option><option value={1080}>17:50–18:00</option></select></label>
           <p className="fine-print">Someone you trust can help you review and reserve. Your home address is not needed.</p>
         </>}
         {!fit.eligible && <p className="alert error" role="alert">{fit.reasons.join(". ")}.</p>}
         {error && fit.eligible && <p className="alert error" role="alert">{error}</p>}
-        <div className="reservation-note"><strong>Volunteer delivery is not yet confirmed.</strong><p>The donor must first confirm your packs are ready. We will then look for a volunteer. Wait for assignment and arrival updates before travelling.</p></div>
+        <div className="reservation-note"><strong>Volunteer delivery is not yet confirmed.</strong><p>The donor must first confirm your packs are ready. We will then look for a volunteer. An arrival estimate will appear after a volunteer accepts. Follow delivery updates and be at the public point to meet them.</p></div>
         <button className="button primary" disabled={!fit.eligible}>{review ? `Reserve ${quantity} ${quantity === 1 ? "pack" : "packs"}` : "Review reservation"}<ArrowRight size={18} aria-hidden="true"/></button>
         {review && <button className="button text" type="button" onClick={() => setReview(false)}>Edit selection</button>}
       </form>}
@@ -128,10 +128,10 @@ export function DeliveryDetails({ deliveryId }: { deliveryId?: string }) {
       </section>}
       {!closed && <section className="card"><h2>Delivery progress</h2><Progress state={s}/></section>}
     </div>
-    <section className="card delivery-details"><h2>Handoff details</h2><dl className="detail-list"><div><dt>Your food</dt><dd>{food.name}<small>{food.contents}</small></dd></div><div><dt>Public handoff point</dt><dd>{point.name}, {point.area}<small>{point.directions}</small></dd></div><div><dt>Your availability</dt><dd>{time(s.request.start)}–{time(s.request.end)}</dd></div></dl><h3>Ingredients & allergens</h3><p>{food.ingredients}</p><h3>Packaging & storage</h3><p>{food.storage}</p>
+    <section className="card delivery-details"><h2>Handoff details</h2><dl className="detail-list"><div><dt>Your food</dt><dd>{food.name}<small>{food.contents}</small></dd></div><div><dt>Public handoff point</dt><dd>{point.name}, {point.area}<small>{point.directions}</small></dd></div><div><dt>Arrival</dt><dd>{["assigned", "ready", "transit"].includes(s.status) ? "Estimated " + time(fit.arrival) : s.status === "arrived" ? "Volunteer has arrived" : s.status === "received" ? "Food received" : closed ? "Delivery closed" : "Waiting for a volunteer to accept"}</dd></div></dl><h3>Ingredients & allergens</h3><p>{food.ingredients}</p><h3>Packaging & storage</h3><p>{food.storage}</p>
       {["pending_donor", "reserved", "assigned", "ready"].includes(s.status) && <><button className="button text" onClick={() => setCancel(!cancel)} aria-expanded={cancel}>Cancel reservation</button>{cancel && <div className="alert"><p>This releases the food reservation and stops this delivery.</p><button className="button secondary" onClick={() => act({ type: "decline" })}>Confirm cancellation</button><button className="button text" onClick={() => setCancel(false)}>Keep reservation</button></div>}</>}
       {s.status === "received" && <><button className="button secondary" disabled={s.feedback.includes("Recipient")} onClick={() => act({ type: "feedback", role: "Recipient" })}>{s.feedback.includes("Recipient") ? "Feedback recorded" : "Confirm handoff details were clear"}</button><ButtonLink href="/recipient/impact" secondary>View shared impact</ButtonLink></>}
-      <details><summary>Need help with the handoff?</summary><p>Someone you trust can help review these details. Wait for the arrival update before travelling to your agreed public point.</p></details>
+      <details><summary>Need help with the handoff?</summary><p>Someone you trust can help review these details. Use the estimated arrival to plan your trip. Meet the volunteer at your agreed public point.</p></details>
     </section>
   </div>;
 }

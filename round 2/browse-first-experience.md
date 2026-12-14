@@ -6,7 +6,7 @@ Date: 13 December 2026, Asia/Colombo. Status: implemented frontend; current host
 
 ## Decision and precedence
 
-Recipients browse available food as **text-only cards**, open a listing, choose quantity and a public handoff point/window, reserve, then track volunteer delivery and confirm actual receipt. **No food photos, representative images, image placeholders or image-upload requirement.** Familiar food-browsing and delivery-tracking patterns inform the interaction; do not copy or reskin Uber branding or screens.
+Recipients browse available food as **text-only cards**, open a listing, choose quantity and a public handoff point, reserve, then track volunteer delivery and confirm actual receipt. **No food photos, representative images, image placeholders or image-upload requirement.** Familiar food-browsing and delivery-tracking patterns inform the interaction; do not copy or reskin Uber branding or screens.
 
 This supersedes the generic request-first / suggested-quantity acceptance journey in active design guidance. The original proposal, V1 and centre-based documents are historical references, not constraints on this redesign. Retain exactly Donor, Volunteer and Recipient, direct handoff, privacy, finite quantities, food checks and recipient-confirmed impact. Missions, points, badges and impact remain; teams and leaderboards remain removed.
 
@@ -14,15 +14,17 @@ V2 now implements three distinct seed listings plus donor-published offers, text
 
 ## Recipient: browse, choose, reserve and receive
 
+Recipients do not select a meeting time or availability window. The service plans timing around donor readiness, the pickup window and volunteer travel. Before assignment, show that arrival time is pending; after acceptance, show estimated arrival, with collection and arrival updates. Existing saved timing fields remain internal planning bounds and must not be presented as recipient-chosen availability.
+
 1. **Browse:** make the recipient home the food catalogue. Show the handoff area with manual selection; location permission must not block browsing. Keep ongoing reservations/deliveries easy to reopen through a compact card; reserving additional food does not replace existing deliveries.
 2. **Food cards:** show name, pack contents/unit, available quantity, approximate donor area, relevant handoff window and key dietary/allergen information. Distinguish donor pickup windows from recipient arrival estimates; do not promise arrival before assignment.
 3. **Food details:** show full donor-provided contents, ingredients/allergens, packaging/storage details, available amount and pickup window. Missing allergen information remains explicit; preference filters do not certify allergy safety.
-4. **Selection:** choose a whole quantity within actual availability, a fictional public handoff point and recipient availability. A trusted person may assist in the same flow; no fourth role or hardship application.
-5. **Review and reserve:** show food, quantity, point and window together. Use **Reserve 4 packs**, reflecting the selected quantity/unit. Explain beside the action that volunteer delivery is not yet confirmed. This deliberate action is acceptance; remove the prior generic request form and repeated suggested-quantity acceptance gate.
+4. **Selection:** choose a whole quantity within actual availability, a fictional public handoff point. A trusted person may assist in the same flow; no fourth role or hardship application.
+5. **Review and reserve:** show food, quantity and public point together. Use **Reserve 4 packs**, reflecting the selected quantity/unit. Explain beside the action that volunteer delivery is not yet confirmed. This deliberate action is acceptance; remove the prior generic request form and repeated suggested-quantity acceptance gate.
 6. **Delivery:** Waiting for donor confirmation → Finding a volunteer → Volunteer assigned → Food collected → Arrived → Receipt confirmed. Show relevant updates, assigned volunteer details, estimated arrival when supported and a route illustration with equivalent text directions. Current status and next action dominate.
 7. **Receipt:** after arrival, check food suitability and actual received quantity. Allow partial actual receipt or unsuitable-food refusal. Only positive recipient-confirmed receipt creates completed impact, once.
 
-Use a few useful filters: category, dietary preference and handoff window. Search is optional when catalogue size justifies it. A large map is not the browsing home. Empty/unavailable/expired states explain what is available and allow changing area/filters; do not add nonfunctional alerts or subscriptions.
+Use a few useful filters: category, dietary preference and donor pickup window. Search is optional when catalogue size justifies it. A large map is not the browsing home. Empty/unavailable/expired states explain what is available and allow changing area/filters; do not add nonfunctional alerts or subscriptions.
 
 If fewer packs are available than desired, show the actual selectable amount before reservation. Never silently reduce an accepted reservation or add a second partial-suggestion acceptance gate.
 
@@ -42,7 +44,7 @@ Donor confirmation is required for each new request: hold the exact quantity, th
 
 ## Volunteer: choose a feasible delivery, then focus on the current stop
 
-Before assignment, show opportunities with approximate pickup/handoff areas, both windows, agreed load and carrying requirements, estimated journey duration and a short fit explanation. Use **Accept delivery**. Show the signed-in volunteer's fit rather than a public comparison of named candidates.
+Before assignment, show opportunities with approximate pickup/handoff areas, donor pickup window and estimated arrival, agreed load and carrying requirements, estimated journey duration and a short fit explanation. Use **Accept delivery**. Show the signed-in volunteer's fit rather than a public comparison of named candidates.
 
 After acceptance, prioritise current stop, permitted directions and one next action. Donor checks handover; volunteer checks/confirms collection, transports and records arrival; recipient checks actual receipt. Keep cancellation/problem reporting accessible. Chat, live vehicle tracking and turn-by-turn navigation must not appear functional unless implemented.
 
@@ -50,7 +52,7 @@ Implemented navigation: **Available · My deliveries · Impact · Account**. /vo
 
 ## Matching, quantities, persistence and failure
 
-- Recipient choice selects the food. Matching checks listing completeness, stated suitability, exact quantity, carrier capacity and both windows. Explain concrete reasons; no unexplained AI scores or automatic food substitutions.
+- Recipient choice selects the food. Matching checks listing completeness, stated suitability, exact quantity, carrier capacity, donor pickup timing and travel feasibility. Explain concrete reasons; no unexplained AI scores or automatic food substitutions.
 - One listing per reservation and direct delivery; no multi-donor cart, multi-stop redistribution or receiving partner. Use a small set of distinct synthetic listings with selection-dependent state, not several cards opening the same bakery run.
 - Keep the illustrative normal case: 12 offered, 4 selected/reserved, 8 available; pickup 17:45 within 17:35–17:55; estimated arrival 18:03 within 17:50–18:20. Chosen listing ID and quantity carry consistently through all roles.
 - Reservation cannot exceed available stock; guard duplicate actions. Remaining quantities aggregate all reservations and collected stock. My deliveries lists ongoing and past records; cancellation and receipt affect only the selected delivery. Each volunteer can accept one assigned delivery at a time; concurrent stages use different assigned volunteers.
