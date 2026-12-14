@@ -8,6 +8,12 @@ Submission materials belong in `submission/`. Its [technical report](submission/
 
 Read the [submission agenda and reminder template](prototype/docs/submission-agenda.md). Start future project replies with a short reminder of its unchecked submission tasks, even when a teammate asks about something else, then handle the requested work. Do not block work for the reminder or repeat completed tasks. Keep the agenda current with evidence. The team will convert Markdown to PDF and perform browser checks; do not open Chrome unless explicitly requested.
 
+## Video submission scripts
+
+Write a video submission script only when requested. Before drafting, review all project-owned source/code files in the active app and all project documentation, including the official competition brief. Prioritise the [AI features document](round%202/ai-features.md), [roadmap](prototype/docs/roadmap.md), [product specification](round%202/browse-first-experience.md), [UI guide](round%202/ui.md), [app README](prototype/app-v2/README.md), and every current file in [submission](submission/), especially the [technical report](submission/technical-report.md) and [prototype-access README](submission/README.md). Exclude dependencies and generated build files from the code review.
+
+Use the current implementation and recorded evidence to produce the requested script, rather than relying on chat memory, an old proposal or a generic template. Reconcile the narration and on-screen steps with the AI simulations, actual role flows, roadmap status and submission report. Follow the brief's five-minute limit and required video topics, accurately distinguish implemented/simulated/planned behavior, and do not invent test findings or claim unverified functionality. Do not open Chrome unless explicitly requested.
+
 ## Fundamental product rule
 
 Build every role as a believable working service experience. Judges entering Donor, Volunteer or Recipient must see populated, coherent food, requests, deliveries and history, with the normal actions that role would use. Use working fictional records shared consistently across roles and preserved through navigation and refresh. Delivery lists contain deliveries that open their own actionable detail pages; never substitute numbered stage demonstrations, read-only examples or tutorials for actual records.
