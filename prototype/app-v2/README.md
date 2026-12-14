@@ -86,3 +86,5 @@ Implementation assisted by OpenAI Codex. Dependencies: Next.js, React, TypeScrip
 
 
 Fresh sessions start with six working fictional delivery records, shared across roles: received, cancelled, stopped after collection, assigned pickup, ready food awaiting a volunteer and a request awaiting donor confirmation. These affect stock and sample impact normally and can progress through the regular actions. An extra evening listing keeps new requests feasible after the historical handoffs. Existing activity is preserved; an untouched empty catalogue is populated once. Reviewer tools → Reset activity → Load sample deliveries explicitly reloads this activity. Start from the beginning still clears delivery activity.
+
+Older catalogue-only sessions are upgraded once even if the previous initialization flag exists; extra published offers are retained. Existing deliveries are preserved, and an explicit empty reset stays empty on refresh. If browser storage is unavailable, the current page still starts with populated activity.

@@ -35,8 +35,9 @@ type Store = {
   reset: (exception?: boolean, samples?: boolean) => void;
 };
 const Context = createContext<Store | null>(null);
+const ACTIVITY_INITIALIZED_KEY = "food-relay-shared-activity-initialized-v2";
 export function DemoProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState(seed),
+  const [state, setState] = useState(sampleActivity),
     [account, setAccount] = useState<Account | null>(null),
     [accounts, setAccounts] = useState<Account[]>([]),
     [ready, setReady] = useState(false),
@@ -46,10 +47,15 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         const restored = restore(saved);
-        const untouched = !restored.deliveries.length && restored.now === 1050 && JSON.stringify(restored.listings) === JSON.stringify(seed().listings);
-        const loadSamples = !saved || (untouched && !localStorage.getItem("food-relay-samples-initialized"));
-        setState(loadSamples ? sampleActivity() : restored);
-        localStorage.setItem("food-relay-samples-initialized", "true");
+        const original = seed();
+        const untouched = !restored.deliveries.length && restored.now === original.now && original.listings.every(listing =>
+          JSON.stringify(restored.listings.find(l => l.id === listing.id)) === JSON.stringify(listing));
+        // Older catalogue-only sessions may already have the previous initialization flag.
+        // Upgrade them once, keeping published offers and every existing delivery intact.
+        const loadSamples = !saved || (untouched && !localStorage.getItem(ACTIVITY_INITIALIZED_KEY));
+        const populated = sampleActivity();
+        setState(loadSamples ? { ...populated, listings: [...populated.listings, ...restored.listings.filter(l => !populated.listings.some(p => p.id === l.id))] } : restored);
+        localStorage.setItem(ACTIVITY_INITIALIZED_KEY, "true");
         if (!saved && localStorage.getItem("food-relay-v2-direct-state"))
           setNotice("Food browsing has been updated. Start a new reservation; your saved accounts are kept.");
         const custom = restoreAccounts(
@@ -131,6 +137,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       next = reduce(next, { type: "accept" });
     }
     setState(next);
+    // An explicit empty reset must stay empty after refresh, even before first save.
+    try { localStorage.setItem(ACTIVITY_INITIALIZED_KEY, "true"); } catch { /* State still works in memory. */ }
   }
   return (
     <Context.Provider
