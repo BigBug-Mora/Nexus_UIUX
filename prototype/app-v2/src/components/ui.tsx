@@ -80,11 +80,18 @@ export function Metric({
 export const statusNames = {
   available: "Available food", pending_donor: "Waiting for donor confirmation", reserved: "Finding a volunteer", assigned: "Volunteer assigned", ready: "Pickup checked", transit: "Food collected", arrived: "Arrived", received: "Receipt confirmed", closed: "Delivery cancelled", rejected: "Delivery stopped",
 };
-export function Status({ state }: { state: State }) { return <Tag>{statusNames[state.status]}</Tag>; }
+export function deliveryStatusLabel(state: Pick<State, "status" | "events">) {
+  if (state.status === "closed") {
+    if (state.events.some(e => e.text.startsWith("Donor confirmation expired"))) return "Request expired";
+    if (state.events.some(e => e.text.startsWith("Donor declined"))) return "Request declined";
+  }
+  return statusNames[state.status];
+}
+export function Status({ state }: { state: State }) { return <Tag>{deliveryStatusLabel(state)}</Tag>; }
 export function Progress({ state }: { state: State }) {
-  const steps = ["Waiting for donor confirmation", "Finding a volunteer", "Volunteer assigned", "Food collected", "Arrived", "Receipt confirmed"];
-  const index = {available:-1,pending_donor:0,reserved:1,assigned:2,ready:2,transit:3,arrived:4,received:5,closed:-1,rejected:-1}[state.status];
-  return <ol className="timeline">{steps.map((label,i)=><li key={label} className={i<=index ? "done" : ""} aria-current={i===index ? "step" : undefined}><span>{i<index ? <Check size={14} /> : i+1}</span><div><strong>{label}</strong><small>{["Requested packs held; donor must confirm they are ready", "Donor confirmed readiness; delivery not yet confirmed", "Pickup and handoff windows agreed", "Volunteer confirmed collection", "Waiting for the recipient to check food", "Actual received quantity recorded"][i]}</small></div></li>)}</ol>;
+  const steps = ["Waiting for donor confirmation", "Finding a volunteer", "Volunteer assigned", "Pickup checked", "Food collected", "Arrived", "Receipt confirmed"];
+  const index = {available:-1,pending_donor:0,reserved:1,assigned:2,ready:3,transit:4,arrived:5,received:6,closed:-1,rejected:-1}[state.status];
+  return <ol className="timeline">{steps.map((label,i)=><li key={label} className={i<=index ? "done" : ""} aria-current={i===index ? "step" : undefined}><span>{i<index ? <Check size={14} /> : i+1}</span><div><strong>{label}</strong><small>{["Requested packs held; donor must confirm they are ready", "Donor confirmed readiness; delivery not yet confirmed", "Pickup and handoff windows agreed", "Donor checked the physical handover", "Volunteer confirmed collection", "Waiting for the recipient to check food", "Actual received quantity recorded"][i]}</small></div></li>)}</ol>;
 }
 export function Mission({
   href,

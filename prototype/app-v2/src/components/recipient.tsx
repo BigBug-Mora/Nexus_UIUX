@@ -114,7 +114,7 @@ export function DeliveryDetails({ deliveryId }: { deliveryId?: string }) {
       <section className={`delivery-summary ${closed ? "delivery-closed" : ""}`} aria-live="polite"><span className="eyebrow">YOUR DELIVERY · {s.deliveryId}</span><h2>{titles[s.status]}</h2><p>{food.name} · {closed ? s.request.quantity : s.request.confirmed} packs {s.status === "received" ? "selected" : closed ? "originally selected" : "reserved"}</p>
         {s.status === "pending_donor" && <p>Your {s.request.quantity} packs are temporarily held. The donor must confirm they are packed and ready by {time(donorDeadline(s))}. No volunteer is being sent yet. Please do not travel.</p>}
         {s.status === "reserved" && <p>Your food is reserved. The donor confirmed the packs are ready. No volunteer has accepted yet; delivery is not confirmed. Please wait.</p>}
-        {["assigned", "ready", "transit", "arrived"].includes(s.status) && <div className="volunteer-summary"><strong>Nimali</strong><span>{fit.vehicle}</span><span>Estimated arrival {time(fit.arrival)}</span></div>}
+        {["assigned", "ready", "transit", "arrived"].includes(s.status) && <div className="volunteer-summary"><strong>{fit.name}</strong><span>{fit.vehicle}</span><span>Estimated arrival {time(fit.arrival)}</span></div>}
         {closed && <p>{s.issue} {s.picked ? `${s.picked} collected packs remain unconfirmed. Follow-up is unresolved.` : "No food was recorded as received."}</p>}
         {s.status === "received" && <p>Receipt confirmed. {s.picked > s.received ? `${s.picked - s.received} collected pack(s) remain unconfirmed.` : "Thank you for completing the handoff."}</p>}
         <small>Last update {s.events.at(-1)?.time}</small>

@@ -21,7 +21,14 @@ export const handoffPoints = [
     { id: "station", area: "Maradana", name: "Station public forecourt", directions: "Beside the public information board", extraMinutes: 5 },
 ] as const;
 export type PointId = typeof handoffPoints[number]["id"];
+export const volunteers = [
+    { id: "nimali", name: "Nimali" },
+    { id: "kasun", name: "Kasun" },
+    { id: "amani", name: "Amani" },
+    { id: "ravi", name: "Ravi" },
+] as const;
 export type State = {
+    volunteerId?: string;
     version: 4;
     deliveries: DeliveryRecord[];
     deliveryId: string | null;
@@ -48,10 +55,10 @@ export type State = {
         text: string;
     }[];
 };
-export type DeliveryRecord = Pick<State, "status" | "selectedId" | "request" | "vehicle" | "late" | "now" | "picked" | "received" | "issue" | "feedback" | "events"> & { id: string; reservationKey?: string };
+export type DeliveryRecord = Pick<State, "volunteerId" | "status" | "selectedId" | "request" | "vehicle" | "late" | "now" | "picked" | "received" | "issue" | "feedback" | "events"> & { id: string; reservationKey?: string };
 function record(s: State, id: string): DeliveryRecord {
-    const { status, selectedId, request, vehicle, late, now, picked, received, issue, feedback, events } = s;
-    return { id, status, selectedId, request, vehicle, late, now, picked, received, issue, feedback, events };
+    const { volunteerId, status, selectedId, request, vehicle, late, now, picked, received, issue, feedback, events } = s;
+    return { id, volunteerId, status, selectedId, request, vehicle, late, now, picked, received, issue, feedback, events };
 }
 export const STORAGE_KEY = "food-relay-v3-browse-state";
 export const time = (m: number) => `${Math.floor(m / 60).toString().padStart(2, "0")}:${(m % 60).toString().padStart(2, "0")}`;
@@ -106,7 +113,7 @@ export function matches(s: State) {
         return [];
     // The stock is already reserved; assess the agreed load against the original availability.
     const fitState = { ...s, deliveries: [], now: ["pending_donor", "reserved"].includes(s.status) ? s.now : (s.request.plannedAt ?? 1050), late: false, status: "available" as Status, picked: 0 };
-    const fit = deliveryFit(fitState, listing, s.request.quantity, s.request.pointId, s.request.start, s.request.end);
+    const fit = { ...deliveryFit(fitState, listing, s.request.quantity, s.request.pointId, s.request.start, s.request.end), name: volunteers.find(v => v.id === s.volunteerId)?.name || "Nimali" };
     if (["closed", "rejected"].includes(s.status))
         return [{ ...fit, eligible: false, reasons: ["This delivery is closed; no replacement is promised"] }];
     return [fit];
@@ -182,7 +189,7 @@ function reduceCurrent(s: State, a: Action): State {
         message = expired ? "Donor confirmation expired; hold released and offer closed to new requests" : "Donor declined preparation; hold released and offer closed to new requests";
     }
     if (a.type === "accept" && s.status === "reserved" && fit?.eligible) {
-        next = { ...s, status: "assigned", request: { ...s.request, plannedAt: s.now } };
+        next = { ...s, volunteerId: "nimali", status: "assigned", request: { ...s.request, plannedAt: s.now } };
         message = `Nimali accepted the ${s.request.confirmed}-pack delivery`;
         stamp = 1052;
     }
@@ -235,6 +242,7 @@ function restoreSingle(raw: string | null): State {
             return seed();
         if (!Array.isArray(s.listings) || s.listings.length < 3 || s.listings.length > 12 || !s.listings.every(validListing) || new Set(s.listings.map(l => l.id)).size !== s.listings.length)
             return seed();
+        if (s.volunteerId !== undefined && !volunteers.some(v => v.id === s.volunteerId)) return seed();
         if (!integer(s.vehicle, 1, 40) || !integer(s.now, 1050, 1439) || typeof s.late !== "boolean" || typeof s.issue !== "string")
             return seed();
         const r = s.request, l = currentListing(s);
@@ -302,12 +310,12 @@ export function reduce(s: State, a: Action): State {
         const delivery = s.deliveries.find(d => d.id === a.id);
         return delivery ? { ...s, ...delivery, deliveryId: delivery.id, now: Math.max(s.now, delivery.now) } : s;
     }
-    if (a.type === "accept" && s.deliveries.some(d => d.id !== s.deliveryId && ["assigned", "ready", "transit", "arrived"].includes(d.status))) return s;
+    if (a.type === "accept" && s.deliveries.some(d => d.id !== s.deliveryId && (d.volunteerId ?? "nimali") === "nimali" && ["assigned", "ready", "transit", "arrived"].includes(d.status))) return s;
     if (a.type === "reserve") {
         if (s.listings.find(l => l.id === a.listingId)?.closed) return s;
         if (a.reservationKey && s.deliveries.some(d => d.reservationKey === a.reservationKey)) return s;
         const blank = seed();
-        const fresh = { ...s, status: blank.status, selectedId: null, request: blank.request, late: false, picked: 0, received: 0, issue: "", feedback: [], events: [] };
+        const fresh = { ...s, volunteerId: undefined, status: blank.status, selectedId: null, request: blank.request, late: false, picked: 0, received: 0, issue: "", feedback: [], events: [] };
         const next = reduceCurrent(fresh, a);
         if (next === fresh) return s;
         const id = `FR-${String(41 + s.deliveries.length).padStart(3, "0")}`;
@@ -341,7 +349,8 @@ export function restore(raw: string | null): State {
         }
         const state = { ...base, deliveries };
         if (state.listings.some(l => totals(state, l.id).remaining < 0)) return seed();
-        if (deliveries.filter(d => ["assigned", "ready", "transit", "arrived"].includes(d.status)).length > 1) return seed();
+        const busy = deliveries.filter(d => ["assigned", "ready", "transit", "arrived"].includes(d.status));
+        if (new Set(busy.map(d => d.volunteerId ?? "nimali")).size !== busy.length) return seed();
         if (!deliveries.length) return state;
         const selected = deliveries.find(d => d.id === saved.deliveryId);
         return selected ? expireDonorHolds({ ...state, ...selected, deliveryId: selected.id, now: saved.now }) : seed();

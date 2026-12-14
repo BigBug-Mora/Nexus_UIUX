@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { sampleActivity } from "./sample-activity";
+import { sampleActivity, isUntouchedPreviousActivity } from "./sample-activity";
 import { seed, restore, reduce, STORAGE_KEY, type State, type Action } from "./model";
 import {
   demoAccounts,
@@ -52,9 +52,10 @@ export function DemoProvider({ children }: { children: ReactNode }) {
           JSON.stringify(restored.listings.find(l => l.id === listing.id)) === JSON.stringify(listing));
         // Older catalogue-only sessions may already have the previous initialization flag.
         // Upgrade them once, keeping published offers and every existing delivery intact.
-        const loadSamples = !saved || (untouched && !localStorage.getItem(ACTIVITY_INITIALIZED_KEY));
+        const loadSamples = !saved || isUntouchedPreviousActivity(restored) || (untouched && !localStorage.getItem(ACTIVITY_INITIALIZED_KEY));
         const populated = sampleActivity();
-        setState(loadSamples ? { ...populated, listings: [...populated.listings, ...restored.listings.filter(l => !populated.listings.some(p => p.id === l.id))] } : restored);
+        const upgraded = { ...populated, listings: [...populated.listings, ...restored.listings.filter(l => !populated.listings.some(p => p.id === l.id))] };
+        setState(loadSamples ? restored.deliveryId ? reduce(upgraded, { type: "select-delivery", id: restored.deliveryId }) : upgraded : restored);
         localStorage.setItem(ACTIVITY_INITIALIZED_KEY, "true");
         if (!saved && localStorage.getItem("food-relay-v2-direct-state"))
           setNotice("Food browsing has been updated. Start a new reservation; your saved accounts are kept.");

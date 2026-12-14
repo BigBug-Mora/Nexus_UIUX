@@ -1,7 +1,7 @@
-import { reduce, seed, type Action, type State } from "./model";
+import { reduce, seed, type Action, type State, type Status } from "./model";
 
 // Working fictional activity for the prototype, shared by all three roles.
-export function sampleActivity(): State {
+function legacyActivity(): State {
     const reserve: Action = { type: "reserve", listingId: "bread", quantity: 1, pointId: "library", start: 1070, end: 1100, reviewed: true };
     const steps: Action[] = [reserve, { type: "confirm-ready", ready: true }, { type: "accept" }, { type: "handover" }, { type: "pickup" }, { type: "arrive" }, { type: "receive", quantity: 1 }];
     const completed = steps.reduce(reduce, seed());
@@ -21,4 +21,37 @@ export function sampleActivity(): State {
     state = reduce(state, request(2));
     state = reduce(state, { type: "confirm-ready", ready: true });
     return reduce(state, request(1));
+}
+
+export function sampleActivity(): State {
+    const original = seed();
+    const listings = original.listings.map(l => l.id === "produce" || l.id === "rice" ? { ...l, pickupStart: 1080, pickupEnd: 1120 } : l);
+    listings.push({ ...original.listings[1], id: "evening-produce", name: "Evening vegetable packs", quantity: 12, pickupStart: 1100, pickupEnd: 1130 });
+    function delivery(stage: Status, listingId: string, quantity: number, volunteerId = "nimali", now = 1050): State {
+        let state = { ...seed(), listings, now };
+        state = reduce(state, { type: "reserve", listingId, quantity, pointId: "library", start: listingId === "bread" ? 1070 : 1090, end: listingId === "bread" ? 1100 : 1140, reviewed: true });
+        const steps: Action[] = [{ type: "confirm-ready", ready: true }, { type: "accept" }, { type: "handover" }, { type: "pickup" }, { type: "arrive" }, { type: "receive", quantity }];
+        const count = { available: 0, pending_donor: 0, reserved: 1, assigned: 2, ready: 3, transit: 4, arrived: 5, received: 6, closed: 2, rejected: 4 }[stage];
+        for (const action of steps.slice(0, count)) state = reduce(state, action);
+        if (stage === "closed") state = reduce(state, { type: "cancel" });
+        if (stage === "rejected") state = reduce(state, { type: "issue", reason: "Food could not be handed over safely after collection. Collected packs remain unconfirmed." });
+        const name = { nimali: "Nimali", kasun: "Kasun", amani: "Amani", ravi: "Ravi" }[volunteerId] || "Nimali";
+        const record = { ...state.deliveries[0], volunteerId: state.deliveries[0].volunteerId ? volunteerId : undefined, events: state.deliveries[0].events.map(e => ({ ...e, text: e.text.replaceAll("Nimali", name) })) };
+        return { ...state, ...record, deliveries: [record] };
+    }
+    const history = [delivery("received", "bread", 1), delivery("closed", "bread", 1), delivery("rejected", "bread", 1),
+        reduce(delivery("pending_donor", "bread", 1), { type: "donor-unavailable" }),
+        reduce(delivery("pending_donor", "bread", 1), { type: "expire-donor" })];
+    const active = [delivery("ready", "rice", 2, "kasun"), delivery("transit", "produce", 2, "amani"), delivery("arrived", "bread", 2, "ravi")];
+    const now = Math.max(...[...history, ...active].map(d => d.now));
+    const upcoming = [delivery("pending_donor", "evening-produce", 1, "nimali", now), delivery("reserved", "evening-produce", 2, "nimali", now), delivery("assigned", "evening-produce", 4, "nimali", now)];
+    const deliveries = [...upcoming, ...active, ...history].map((d, i) => ({ ...d.deliveries[0], id: "FR-" + String([46, 45, 44, 47, 48, 49, 41, 42, 43, 50, 51][i]).padStart(3, "0") }));
+    return { ...seed(), listings: listings.map(l => l.id === "bread" ? { ...l, closed: true } : l), ...deliveries[0], now, deliveryId: deliveries[0].id, deliveries };
+}
+
+export function isUntouchedPreviousActivity(state: State): boolean {
+    const previous = legacyActivity();
+    const clean = (key: string, value: unknown) => key === "volunteerId" ? undefined : value;
+    return state.now === previous.now && JSON.stringify(state.listings) === JSON.stringify(previous.listings)
+        && JSON.stringify(state.deliveries, clean) === JSON.stringify(previous.deliveries, clean);
 }

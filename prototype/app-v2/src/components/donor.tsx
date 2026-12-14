@@ -6,7 +6,7 @@ import Link from "next/link";
 import { VolunteerTrackingMap } from "./volunteer-tracking-map";
 import { useDemo } from "@/demo/provider";
 import { activeDelivery, currentListing, donorDeadline, matches, reduce, seed, time, totals, validListing, type Action, type Listing } from "@/demo/model";
-import { ButtonLink, Empty, Progress, Status, Tag, statusNames } from "./ui";
+import { ButtonLink, Empty, Progress, Status, Tag, deliveryStatusLabel } from "./ui";
 const minutes = (value: string) => { const [h, m] = value.split(":").map(Number); return h * 60 + m; };
 export function NewOffer({ listingId }: { listingId?: string }) {
     const { state: s, account, act } = useDemo();
@@ -117,25 +117,25 @@ export function Offers() {
 
 export function DonorDeliveries() {
     const { state: s } = useDemo();
-    const checks = s.deliveries.filter(d => d.status === "assigned").length;
-    const confirmations = s.deliveries.filter(d => d.status === "pending_donor").length;
     const groups = [
-      { title: "Active", deliveries: s.deliveries.filter(d => activeDelivery({ ...s, ...d })).sort((a, b) => Number(["pending_donor", "assigned"].includes(b.status)) - Number(["pending_donor", "assigned"].includes(a.status))) },
-      { title: "Past", deliveries: s.deliveries.filter(d => !activeDelivery({ ...s, ...d })) },
+      { title: "Needs your confirmation", statuses: ["pending_donor"], empty: "No food requests waiting for your confirmation." },
+      { title: "Awaiting volunteer", statuses: ["reserved"], empty: "No confirmed requests waiting for a volunteer." },
+      { title: "Active deliveries", statuses: ["assigned", "ready", "transit", "arrived"], empty: "No deliveries currently in progress." },
+      { title: "Past deliveries", statuses: ["received", "closed", "rejected"], empty: "Completed and closed deliveries will appear here." },
     ];
-    return <div className="browse-content">
-      {confirmations > 0 && <p className="alert" role="status">{confirmations} food {confirmations === 1 ? "request needs" : "requests need"} your ready-for-pickup confirmation.</p>}
-      {checks > 0 && <p className="alert" role="status">{checks} {checks === 1 ? "pickup needs" : "pickups need"} your check. Open the delivery to confirm handover with the volunteer.</p>}
-      <p className="fine-print">Choose a delivery to view its details and next step.</p>
-      {s.deliveries.length ? groups.map(group => <section className="browse-content" key={group.title} aria-label={group.title + " deliveries"}>
-        <div className="list-heading"><h2>{group.title}</h2><span>{group.deliveries.length} deliveries</span></div>
-        {group.deliveries.length ? <div className="delivery-list">{group.deliveries.map(d => {
+    return <div className="browse-content">{groups.map(group => {
+      const records = s.deliveries.filter(d => group.statuses.includes(d.status));
+      return <section className="browse-content" key={group.title} aria-label={group.title}>
+        <div className="list-heading"><h2>{group.title}</h2><span>{records.length} {records.length === 1 ? "delivery" : "deliveries"}</span></div>
+        {records.length ? <div className="delivery-list">{records.map(d => {
           const food = s.listings.find(l => l.id === d.selectedId);
           return <Link className="delivery-choice donor-delivery-link" key={d.id} href={"/donor/delivery?id=" + encodeURIComponent(d.id)}>
-            <div><strong>{food?.name || "Food delivery"}</strong><span>{d.status === "received" ? d.received + " packs received" : d.request.quantity + " packs"} · {d.status === "assigned" ? "Pickup needs your check" : statusNames[d.status]}</span><span>{food ? "Pickup " + time(food.pickupStart) + "–" + time(food.pickupEnd) : "Pickup details unavailable"} · {d.id}</span></div><ArrowRight size={20} aria-hidden="true" />
+            <div><strong>{food?.name || "Food delivery"}</strong><span>{d.status === "received" ? d.received + " packs received" : d.request.quantity + " packs"} · {deliveryStatusLabel(d)}</span><span>{food ? "Pickup " + time(food.pickupStart) + "–" + time(food.pickupEnd) : "Pickup details unavailable"} · {d.id}</span>
+              {d.status === "pending_donor" && <span>Confirm packed food by {time(donorDeadline({ ...s, ...d }))}</span>}
+              {d.status === "assigned" && <span>Check food with the volunteer at pickup</span>}
+            </div><ArrowRight size={20} aria-hidden="true"/>
           </Link>;
-        })}</div> : <p className="fine-print">{group.title === "Active" ? "No active deliveries. New reservations will appear here." : "No past deliveries yet."}</p>}
-      </section>) : <Empty title="No deliveries yet">When a recipient reserves your food, the delivery record and pickup updates will appear here. Find your published food in Offers.</Empty>}
-
-    </div>;
+        })}</div> : <p className="fine-print">{group.empty}</p>}
+      </section>;
+    })}</div>;
 }
